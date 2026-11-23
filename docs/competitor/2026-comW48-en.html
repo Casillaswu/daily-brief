@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Competitor Weekly · 2026-W48 · PH iGaming</title>
+<style>
+:root{
+  --ink:#1f1d1a; --ink-2:#4a4742; --ink-3:#8a857d;
+  --paper:#fff; --paper-2:#f7f5f1;
+  --rule:#d9d4cb; --rule-2:#ebe6dd;
+  --hi:#fff3a6;
+  --pos:#c9e4cf; --pos-ink:#2f6b3b;
+  --neu:#e1dfd9; --neu-ink:#5b574e;
+  --neg:#f1c9c5; --neg-ink:#8a3a33;
+  --warn:#fce8c2; --warn-ink:#8a5f1a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{-webkit-text-size-adjust:100%;}
+html{scroll-behavior:smooth;}
+body{
+  background:#f0eee9;
+  font-family:Arial,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);min-height:100vh;font-size:13px;line-height:1.65;
+}
+a{color:inherit;}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;}
+.hi{background:var(--hi);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.shell{max-width:1320px;margin:0 auto;background:#fff;}
+
+.mast{background:#1f1d1a;color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.mast .mark{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.3em;border:1px solid rgba(255,255,255,.4);padding:6px 10px;flex:none;}
+.mast .ttl{flex:1;min-width:200px;}
+.mast .ttl h1{font-size:22px;font-weight:800;letter-spacing:-.01em;}
+.mast .ttl .sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;}
+.mast .logos{display:flex;gap:5px;flex:none;flex-wrap:wrap;}
+.mast .lang{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px;flex:none;}
+.mast .lang a,.mast .lang button{border:none;background:none;cursor:pointer;padding:5px 12px;border-radius:99px;color:rgba(255,255,255,.7);font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-decoration:none;line-height:1;}
+.mast .lang .active{background:#fff;color:var(--ink);}
+.logo{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid rgba(0,0,0,.06);flex:none;}
+.logo.closed{opacity:.4;text-decoration:line-through;}
+
+.subnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:11px;}
+.subnav b{color:var(--ink-3);letter-spacing:.16em;margin-right:6px;}
+.subnav a{color:var(--ink-2);text-decoration:none;padding:4px 10px;border:1px solid var(--rule);border-radius:99px;transition:all .15s;}
+.subnav a:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+.body{padding:8px 32px 32px;}
+
+.sec{margin-top:32px;scroll-margin-top:60px;}
+.sec-lbl{margin-bottom:10px;}
+.sec-lbl .chip{background:var(--ink);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:.06em;margin-right:8px;}
+.sec-lbl .en{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:700;}
+.sec-lbl h2{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:8px;}
+.sec-lbl .rule{height:2px;background:var(--ink);margin-top:10px;}
+.sec-deck{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.7;}
+
+.exec{margin-top:24px;}
+.exec h3{font-size:30px;font-weight:800;letter-spacing:-.015em;line-height:1.4;max-width:90%;}
+.exec h3 .line{display:block;}
+.exec h3 .line + .line{margin-top:6px;}
+.exec p.deck{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin-top:18px;max-width:80%;}
+.exec p.deck b{color:var(--ink);}
+.exec p.deck + p.deck{margin-top:12px;}
+.exec p.deck em{font-style:normal;color:var(--ink-3);font-size:11.5px;}
+.exec .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+.exec .axis{border-left:3px solid var(--ink);padding:8px 14px;font-size:12px;color:var(--ink-2);line-height:1.7;}
+.exec .axis b{color:var(--ink);display:block;margin-bottom:2px;}
+
+.kpi{margin-top:14px;border:1px solid var(--ink);display:grid;grid-template-columns:minmax(170px,1.2fr) .8fr .8fr 1.1fr 1fr 1.5fr;}
+.kpi .head{background:var(--paper-2);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-3);text-transform:uppercase;font-weight:800;border-bottom:2px solid var(--ink);padding:12px;}
+.kpi .cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 12px;font-size:12px;line-height:1.6;}
+.kpi .cell:nth-child(6n){border-right:none;}
+.kpi .name{display:flex;align-items:flex-start;gap:10px;flex-direction:column;}
+.kpi .name b{font-size:13px;display:block;}
+.kpi .name .grp{font-size:10px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;letter-spacing:.05em;display:block;margin-top:1px;}
+.kpi .name .status{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:800;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace;display:inline-block;margin-top:5px;}
+.kpi .name .status-hot{background:#1f1d1a;color:#fff;}
+.kpi .name .status-active{background:#fbe3b3;color:#8a5f1a;}
+.kpi .name .status-alert{background:var(--neg);color:var(--neg-ink);}
+.kpi .name .status-cold{background:#d6e4f0;color:#2A5FAA;}
+.kpi .name .status-closed{background:#2b2b2b;color:#bbb;}
+.kpi .cell.closed{color:var(--ink-3);font-style:italic;}
+.kpi .big{font-weight:800;font-size:16px;}
+.trend{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:3px;font-size:10.5px;font-weight:700;}
+.trend.up{background:var(--pos);color:var(--pos-ink);}
+.trend.down{background:var(--neg);color:var(--neg-ink);}
+.trend.flat{background:var(--neu);color:var(--neu-ink);}
+.trend.new{background:#1f1d1a;color:#fff;}
+.bar{height:8px;background:var(--rule-2);border-radius:2px;overflow:hidden;margin-top:6px;}
+.bar > i{display:block;height:100%;}
+.sev{padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;}
+.sev.high{background:var(--neg);color:var(--neg-ink);}
+.sev.mid{background:var(--neu);color:var(--neu-ink);}
+.sev.low{background:var(--pos);color:var(--pos-ink);}
+
+.strat{margin-top:14px;background:#1f1d1a;color:#fff;padding:26px 30px;}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;}
+.qa{display:grid;grid-template-columns:auto 1fr;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);}
+.qa.full{grid-column:1/-1;}
+.qa .q{font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.55);font-weight:700;text-transform:uppercase;white-space:nowrap;}
+.qa .q .qchip{display:inline-block;background:rgba(255,255,255,.12);color:#fff;padding:3px 8px;border-radius:3px;font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:11.5px;letter-spacing:.06em;margin-bottom:5px;}
+.qa .a{font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.92);}
+.qa .a b{color:#fff;}
+.qa .a p{margin-bottom:6px;}
+.qa .src{display:block;color:rgba(255,255,255,.45);font-size:10.5px;margin-top:6px;}
+.qa .src a{color:rgba(255,255,255,.6);}
+
+.radar{margin-top:14px;background:#1f1d1a;color:#fff;padding:24px;}
+.radar-formula{background:rgba(255,255,255,.05);padding:14px 16px;margin-bottom:14px;border-radius:4px;}
+.radar-formula h6{font-size:11px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;}
+.radar-formula table{width:100%;font-size:11.5px;color:rgba(255,255,255,.85);border-collapse:collapse;}
+.radar-formula td{padding:4px 8px;vertical-align:top;}
+.radar-formula td:first-child{font-weight:800;font-family:ui-monospace,Menlo,monospace;color:#fff;white-space:nowrap;width:130px;}
+.radar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.radar-head .lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:800;margin-bottom:4px;}
+.radar-head .sub{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.55;}
+.radar-head .self-pick{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.radar-head .self-pick .pick-lbl{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:800;}
+.vssel{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 32px 9px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><path d='M2 4 L5 7 L8 4' fill='none' stroke='white' stroke-width='1.5'/></svg>");background-repeat:no-repeat;background-position:right 10px center;}
+.vssel option{background:#1f1d1a;color:#fff;}
+.vsbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.vsbtns button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:4px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;}
+.vsbtns button:hover{background:rgba(255,255,255,.18);}
+.vsbtns button.active{background:#fff;color:var(--ink);}
+.vsbtns button i{display:inline-block;width:10px;height:10px;border-radius:50%;}
+.radar-body{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;}
+.radar-body .grid{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px 16px;font-size:12.5px;}
+.radar-body .grid span:nth-child(4n+1),.radar-body .grid span:nth-child(4n+3){color:rgba(255,255,255,.55);font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;}
+.radar-body .grid span:nth-child(4n+2),.radar-body .grid span:nth-child(4n+0){font-weight:700;}
+.radar-body .legend{display:flex;gap:18px;margin-top:18px;font-size:11.5px;}
+.radar-body .legend span{display:inline-flex;align-items:center;gap:6px;}
+.radar-body .legend i{width:12px;height:12px;display:inline-block;border-radius:2px;}
+.radar svg{width:100%;max-width:380px;display:block;margin:0 auto;}
+.radar-note{margin-top:12px;background:rgba(255,255,255,.05);border-left:3px solid rgba(255,255,255,.4);padding:10px 14px;font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.65;}
+.radar-note b{color:#fff;}
+
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-top:14px;}
+.mcard{border:1px solid var(--rule);border-top-width:4px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:9px;scroll-margin-top:60px;}
+.mcard .top{display:flex;align-items:center;gap:8px;}
+.mcard .top .meta{flex:1;}
+.mcard .top .meta b{font-size:12px;font-weight:700;display:block;}
+.mcard .top .meta span{font-size:10px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;}
+.mcard h4{font-size:14px;font-weight:700;line-height:1.5;}
+.mcard .detail{font-size:12px;line-height:1.7;color:var(--ink-2);}
+.mcard table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px;}
+.mcard table th{text-align:left;padding:4px 6px;font-weight:800;color:var(--ink-3);border-bottom:1px solid var(--rule);}
+.mcard table td{padding:5px 6px;border-bottom:1px solid var(--rule-2);vertical-align:top;}
+.mcard .warn{padding:8px 12px;background:var(--warn);border-left:3px solid var(--warn-ink);font-size:11.5px;color:var(--warn-ink);line-height:1.6;}
+.mcard .warn b{color:var(--warn-ink);}
+.mcard .social{padding:7px 12px;background:var(--paper-2);border-left:3px solid var(--ink-3);font-size:11px;color:var(--ink-2);line-height:1.6;}
+.mcard .src{font-size:11px;color:var(--ink-3);line-height:1.6;}
+.mcard .src a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--ink-3);}
+.mcard .impact{margin-top:auto;padding-top:8px;border-top:1px dashed var(--rule);font-size:11px;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;}
+.mcard .impact b{color:var(--ink);font-weight:700;}
+
+.tl{background:#fff;border:1px solid var(--rule);padding:4px 22px;margin-top:14px;}
+.trow{display:grid;grid-template-columns:80px 18px 90px 130px 1fr 60px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule-2);font-size:12.5px;}
+.trow:last-child{border-bottom:none;}
+.trow .d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-2);font-weight:700;}
+.trow .dot{width:10px;height:10px;border-radius:50%;justify-self:center;box-shadow:0 0 0 3px rgba(0,0,0,.06);}
+.trow .dot.warn{background:var(--neg-ink);}
+.trow .dot.pink{background:#c96442;}
+.trow .dot.blue{background:#2A5FAA;}
+.trow .dot.green{background:var(--pos-ink);}
+.trow .cat{font-family:ui-monospace,Menlo,monospace;background:var(--rule-2);color:var(--ink-2);padding:3px 8px;border-radius:3px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-align:center;}
+.trow .br{font-weight:800;font-size:12.5px;color:var(--ink);}
+.trow .desc{color:var(--ink-2);line-height:1.55;}
+.trow .wk{font-family:ui-monospace,Menlo,monospace;color:var(--ink-3);font-size:10.5px;text-align:right;}
+.tl-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--ink-2);}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px;}
+.tl-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+.impl-meth{margin-top:14px;background:var(--paper-2);border-left:3px solid var(--ink);padding:14px 18px;font-size:12px;line-height:1.75;color:var(--ink-2);}
+.impl-meth h6{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:.06em;margin-bottom:6px;}
+.impl-meth b{color:var(--ink);}
+.impl-meth ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-direction:column;gap:6px;}
+.impl-meth li{padding-left:14px;position:relative;}
+.impl-meth li::before{content:"·";position:absolute;left:2px;color:var(--ink-3);font-weight:800;}
+.impl{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl .col{background:#fff;border:1px solid var(--rule);border-top:4px solid;padding:22px 24px 24px;}
+.impl .col.threat{border-top-color:var(--neg-ink);}
+.impl .col.opp{border-top-color:var(--pos-ink);}
+.impl .col h5{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:18px;}
+.impl .col h5 .dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none;}
+.impl .col.threat h5 .dot{background:var(--neg-ink);}
+.impl .col.opp h5 .dot{background:var(--pos-ink);}
+.impl .col h5 .en{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.18em;color:var(--ink-3);font-weight:800;text-transform:uppercase;}
+.impl .col ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;}
+.impl .col li{display:block;padding:14px 16px;background:var(--paper-2);border-left:3px solid;font-size:12.5px;line-height:1.8;color:var(--ink-2);}
+.impl .col.threat li{border-left-color:var(--neg-ink);}
+.impl .col.opp li{border-left-color:var(--pos-ink);}
+.impl .col li b{color:var(--ink);}
+.impl .col li em{display:block;margin-top:6px;font-size:10.5px;color:var(--ink-3);font-style:normal;font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em;}
+
+.footer{margin-top:32px;display:grid;grid-template-columns:1.6fr 1fr;gap:14px;}
+.fcard{background:#fff;border:1px solid var(--rule);padding:20px 22px;}
+.fcard h5{font-size:13px;font-weight:800;margin-bottom:8px;}
+.fcard p{font-size:12px;line-height:1.75;color:var(--ink-2);margin-bottom:10px;}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 22px;align-items:start;}
+.srcs span{position:relative;display:block;padding-left:16px;font-size:11.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty;}
+.srcs i{position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%;}
+.srcs i.ok{background:var(--pos-ink);}
+.srcs i.partial{background:#c96442;}
+.srcs em{color:var(--ink-3);font-size:10px;font-style:normal;}
+.fcard ol{padding:0;list-style:none;}
+.fcard ol li{font-size:12px;line-height:1.75;color:var(--ink-2);padding:5px 0;display:flex;gap:8px;}
+.fcard ol li .n{color:#c96442;font-weight:700;font-family:ui-monospace,Menlo,monospace;flex:none;}
+.colophon{margin-top:24px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;flex-wrap:wrap;gap:8px;}
+.colophon b{color:var(--ink);letter-spacing:.16em;}
+
+@media (max-width:1023px){
+  .body{padding:8px 24px 28px;}
+  .mast{padding:18px 24px;}
+  .subnav{padding:8px 24px;font-size:10.5px;}
+  .kpi{grid-template-columns:1fr;}
+  .kpi .head{display:none;}
+  .kpi .cell{border-right:none;display:grid;grid-template-columns:120px 1fr;gap:8px;}
+  .kpi .cell::before{content:attr(data-lbl);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:800;}
+  .kpi .cell:nth-child(6n+1)::before{display:none;}
+  .kpi .name{grid-column:1/-1;}
+  .radar-body{grid-template-columns:1fr;}
+  .impl{grid-template-columns:1fr;gap:18px;}
+  .footer{grid-template-columns:1fr;}
+  .qa-grid{grid-template-columns:1fr;}
+  .qa.full{grid-column:auto;}
+  .trow{grid-template-columns:60px 14px 80px 1fr;grid-template-areas:"d dot cat br" "d dot cat desc";gap:6px 10px;}
+  .trow .d{grid-area:d;} .trow .dot{grid-area:dot;} .trow .cat{grid-area:cat;}
+  .trow .br{grid-area:br;font-size:12px;} .trow .desc{grid-area:desc;font-size:11.5px;}
+  .trow .wk{display:none;}
+  .exec h3{font-size:22px;max-width:100%;line-height:1.45;} .exec p.deck{max-width:100%;font-size:13px;}
+  .exec .axes{grid-template-columns:1fr;}
+  .sec-lbl h2{font-size:18px;}
+}
+@media (max-width:767px){
+  .body{padding:6px 16px 24px;}
+  .mast{padding:16px;gap:12px;}
+  .mast .ttl h1{font-size:18px;}
+  .subnav{padding:6px 16px;}
+  .strat{padding:18px 16px;}
+  .exec h3{font-size:19px;}
+}
+@media print{
+  body{background:#fff;}
+  .shell{max-width:none;}
+  .vssel,.vsbtns,.subnav{display:none;}
+  .mast{background:#fff;color:#000;border-bottom:2px solid #000;}
+  .mast .mark{border-color:#000;}
+  .strat,.radar{background:#fff;color:#000;border:1px solid #000;}
+  .strat .qa .a,.radar-head .lbl,.radar-head .sub,.radar-body .grid span,.radar-formula td,.radar-note{color:#000;}
+}
+
+/* wrap-fix v1 */
+.nbk{white-space:nowrap;}
+/* 标题：自动平衡各行长度，避免末行只剩一两个字 */
+h1,h2,h3,h4,h5,h6,.mast .ttl h1,.sec-lbl h2,.mcard h4,.fcard h5,.radar-head .lbl,.wk .id{
+  text-wrap:balance;
+}
+/* 正文：避免寡行（末行孤字），并允许超长 URL / 英文词在容器内换行 */
+p,li,em,.sec-deck,.exec p.deck,.exec .axis,.mcard .detail,.mcard .src,.mcard .social,
+.mcard .impact,.trow .desc,.kpi .cell,.strat .a p,.radar-note,.radar-formula td,
+.fcard p,.fcard ol li,.impl li,.impl-meth li,.srcs em,.wk .sum .ax{
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+/* 数据源说明独占一行，不与来源名单抢断点 */
+.srcs em{display:block;margin-top:1px;line-height:1.55;}
+/* 出处链接列：长标题在容器内断，不撑破卡片 */
+.mcard .src a,.strat .a .src a{overflow-wrap:break-word;}
+@media (max-width:767px){
+  .srcs{grid-template-columns:1fr;}
+}
+
+/* W46: 说明与五个商业问题字级与摘要区一致 */
+.sec-deck,#briefing .impl-meth{font-size:13.5px;line-height:1.85;}
+#briefing .impl-meth h6{font-size:13px;}
+@media (max-width:767px){.sec-deck,#briefing .impl-meth{font-size:13px;}}
+.shots{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;}
+.shot{margin:0;max-width:260px;}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);}
+.adcopy{max-width:320px;border:1px solid var(--rule);padding:12px 14px;background:#fff;}
+.adcopy .ac-h{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+.adcopy .ac-b{font-size:13px;line-height:1.7;color:var(--ink);}
+.adcopy .ac-f{font-size:11.5px;color:var(--ink-3);margin-top:8px;border-top:1px dashed var(--rule);padding-top:6px;}
+.shot figcaption{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:4px;}
+
+/* W46: 孤行修正 */
+p,li,td,th,.sec-deck,.impl-meth,figcaption{text-wrap:pretty;}
+.deck,.ac-f,.shot figcaption,#briefing h4,#briefing h3{text-wrap:balance;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="mast">
+  <div class="mark">COMPETITOR // BRIEF</div>
+  <div class="ttl">
+    <h1>2026-W48 · Philippine iGaming Competitor Weekly</h1>
+    <div class="sub">Data window: 11/16-11/23 look-back, 11/23-11/30 look-ahead · 8-brand watchlist</div>
+  </div>
+  <div class="lang" aria-label="Language">
+    <a href="2026-comW48.html">中</a>
+    <button class="active" aria-current="page">EN</button>
+  </div>
+  <div class="logos">
+    <span class="logo" style="background:#E89AAA" title="BingoPlus">BP</span>
+    <span class="logo" style="background:#2A5FAA" title="ArenaPlus">AP</span>
+    <span class="logo" style="background:#4F8C5C" title="GameZone">GZ</span>
+    <span class="logo" style="background:#B89968" title="CasinoPlus">C+</span>
+    <span class="logo" style="background:#D86B27" title="OKBet/OKGames">OK</span>
+    <span class="logo" style="background:#C2272D" title="Bet88">88</span>
+    <span class="logo" style="background:#4A4FB8" title="PlayTime/PT Gaming">PT</span>
+    <span class="logo" style="background:#8B7355" title="OKADA PLAY">OP</span>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Section navigation">
+  <b>Jump to</b>
+  <a href="#briefing">▲ TOP 5</a>
+  <a href="#promo">§02 Promo</a>
+  <a href="#pr">§03 Partners</a>
+  <a href="#product">§04 Product</a>
+  <a href="#marketing">§05 Media</a>
+  <a href="#voice">§06 Risk</a>
+  <a href="#strategic">§07 Insights</a>
+  <a href="#radar">App Radar</a>
+  <a href="#kpi">App Brand status</a>
+  <a href="#moves-sec">App Ad cards</a>
+  <a href="#timeline">App Timeline</a>
+  <a href="#implications">App Implications</a>
+</nav>
+
+<div class="body">
+
+  <section class="sec exec" id="briefing">
+    <div class="sec-lbl">
+      <span class="chip">▲</span><span class="en">Executive Briefing</span>
+      <h2>This week's competitive TOP 5</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="deck"><b>1. BingoPlus’s existing delay offer is reported again.</b> The Fast Withdrawal delay offer was public by mid-October and is checked here: eligible customers must claim after the applicable window; 100% of the withdrawal, capped at ₱5,000 (5 min e-wallet, 60 min bank card, 3 min VIP 6+). <b>Inference:</b> A coverage update on an existing promise, not a launch this week; full eligibility and execution unverified. Source: <a href="https://bingoplus.com/about/press/">BingoPlus official press</a> · <a href="#sig-01">§02 card 1</a></p>
+    <p class="deck"><b>2. ArenaPlus awards a ₱100M NBA MVP Bracket prize.</b> Ads on 11/20 show a ceremony for the grand-prize winner; 181 ads started 11/16-11/21 (about 350 at the top, 307 loaded), with weekly and welcome offers continuing. <b>Inference:</b> A giant prize as an acquisition story; entry terms and payout unread. W47's 5% ad is not in the loaded sample. Source: <a href="https://www.facebook.com/ads/library/?id=1845693556772013">Meta ad 1845693556772013</a> · <a href="#sig-02">§02 card 2</a></p>
+    <p class="deck"><b>3. GameZone's welcome now sells zero fees and no agent cut.</b> 12 new Vice Ganda ₱8,800 welcome ads on 11/16-11/18: Zero GCash/Maya Fees, No Agent Deductions, daily free Tongits tournaments. <b>Inference:</b> The rival is offline and agent-run card games; scope of zero fees unread. Source: <a href="https://www.facebook.com/ads/library/?id=1453492640314278">Meta ad 1453492640314278</a> · <a href="#sig-08">§02 card 8</a></p>
+    <p class="deck"><b>4. CasinoPlus and Evolution build localized live games.</b> Evolution says it is expanding the partnership from its Cebu studio, which already made Perya Super Color Game; CasinoPlus started 25 Meta ads in the same window. <b>Inference:</b> The moat moves from rewards to content; exclusivity and launch dates unread. Source: <a href="https://www.ggrasia.com/casino-plus-evolution-eye-more-live-casino-content-for-philippine-players">GGRAsia 11/17</a> · <a href="#sig-05">§04 card 5</a></p>
+    <p class="deck"><b>5. ArenaPlus's official advertiser links an odd domain.</b> One ad started 11/19 lands on www.arenaplussport.online; daily monitoring flagged the same domain three runs in a row. <b>Inference:</b> Misuse or new domain, neither confirmed; misuse would hurt trust in licensed operators. Source: <a href="https://www.facebook.com/ads/library/?id=1700920351430841">Meta ad 1700920351430841</a> · <a href="#sig-07">§06 card 7</a></p>
+    <div class="impl-meth" style="margin-top:14px">
+      <h6>Five business questions (fact and inference apart)</h6>
+      <ul>
+        <li><b>Who is winning new players?</b> Fact: ArenaPlus started 181 ads in a week, recruiting with a ₱100M bracket prize and the ₱8,100 welcome; GameZone relaunched the Vice Ganda ₱8,800 welcome; Bet88's X says 100% first deposit up to ₱8,888; PT Gaming's X says ₱2,980. <b>Inference: </b>The two DigiPlus brands advertise the most; GameZone's target is offline card players. OKBet and OKADA PLAY are not applicable or unchecked, so no conclusion.</li>
+        <li><b>Who is raising value from existing players?</b> Fact: This issue checks BingoPlus’s delay guarantee already public in October; ArenaPlus advertises Cash Out, parlays and chat; PT Gaming runs Saturday angpao drops and a Christmas raffle. <b>Inference: </b>Retention extends from rebates into money-flow experience and product features; BingoPlus's payout promise is the most direct.</li>
+        <li><b>Who is building a moat?</b> Fact: CasinoPlus works with Evolution on localized live games; DigiPlus set a three-year "gaming-as-a-service" goal built on proprietary games and offline links; ArenaPlus adds everyday KOLs. <b>Inference: </b>Content and proprietary games become the new moat; exclusivity terms and counts are undisclosed.</li>
+        <li><b>Who is changing brand positioning?</b> Fact: GameZone positions itself as a licensed, fee-free, no-agent-cut Tongits platform; OKBet uses vertical drama as owned content; BingoPlus keeps telling winner stories. <b>Inference: </b>GameZone's shift is the clearest: from an entertainment MV back to money-flow selling points.</li>
+        <li><b>What is the next Philippine market change?</b> Fact: The central bank is consulting on money-service rules; PAGCOR reopened its Casino Filipino privatization adviser tender (award still needs an executive order); the licensed-platform ID app targets December; MGF phase 2 starts 2027/01/01 (39 days away). <b>Inference: </b>Money-flow rules and PAGCOR's split of operator and regulator roles are the two lines to watch; neither produced binding text this week.</li>
+      </ul>
+    </div>
+    <div class="impl-meth">
+      <h6>Not read this issue</h6>
+      <ul>
+        <li>Onsite promo pages of the three DigiPlus brands (BingoPlus, ArenaPlus, GameZone): restrict access or blank; they need a Philippine IP, check not completed.</li>
+        <li>CasinoPlus returns Access Restricted and Bet88 a security-check page (not bypassed); OKBet's rewards centre shows no promotions and its "Top-Up 60% Rebate" terms were not read.</li>
+        <li>Full BingoPlus app terms and execution unverified; both brand public pages checked.</li>
+        <li>ArenaPlus's ₱100M bracket rules and ownership of arenaplussport.online: only Meta ads were read.</li>
+        <li>The BSP money-service draft: the draft page is an empty shell; the OKAngels episode and its views were not opened.</li>
+      </ul>
+    </div>
+  </section>
+
+    <section class="sec" id="promo">
+    <div class="sec-lbl">
+      <span class="chip">§02</span><span class="en">Promotions & CRM</span>
+      <h2>Promotions & membership</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">Each card records one event: terms read, operating judgement and evidence limits, with new-versus-background marked.</div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-01" style="border-top-color:#E89AAA">
+        <div class="top"><div class="meta"><b>BingoPlus</b><span>Promotions & CRM · payout promise</span></div><span class="sev high">High impact</span></div>
+        <div class="detail"><b>Date: </b>10/2026 · 11/18</div>
+        <div class="detail"><b>Headline: </b>BingoPlus’s existing delay offer is reported again; eligible claims capped at ₱5,000.</div>
+        <div class="detail"><b>October background, checked this issue.</b> BingoPlus’s press and newsroom pages are dated 10/12 and 10/13 and already describe the Delay Compensation Guarantee. We therefore use “public by mid-October”, without treating either page date as a verified first launch or effective date. 11/18 is the GGRAsia report date, not a new launch. An eligible Fast Withdrawal exceeding its applicable window still requires a claim following the notice; compensation equals 100% of the withdrawal, capped at ₱5,000 per transaction and subject to eligibility and terms. The listed windows are 5 minutes for e-wallets, 60 minutes for bank cards and 3 minutes for VIP Level 6+.</div>
+        <div class="detail"><b>Comparison with the prior issue.</b> W47 treated the lack of payout times in sampled creatives as an observation gap. This check finds a brand promise already public in October. It fills a coverage gap; it does not show a new launch or an industry-wide shift beginning this week.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>The existing promise is a comparison point for payout experience, not evidence of a new launch this week. Trust or retention effects require actual data; compensation is not classified as cash here.</div>
+        <div class="detail"><b>Evidence grade: </b>A (official public announcement) + B (media report); full app terms unverified</div>
+        <div class="detail"><b>Evidence limits: </b>What "eligible" means (new players only, amount or frequency limits); whether compensation is cash or bonus credit with rollover; whether it is BingoPlus-only or ArenaPlus and GameZone follow; whether PAGCOR treats it as a promotion.</div>
+        <div class="detail"><b>Sources: </b><a href="https://bingoplus.com/about/press/">BingoPlus official press (October announcement)</a> · <a href="https://bingoplus.com/en/news/">BingoPlus official newsroom (October background)</a> · <a href="https://www.ggrasia.com/bingoplus-offers-delay-compensation-guarantee-of-up-to-us79">BingoPlus offers 'Delay Compensation Guarantee' of up to US$79 - GGRAsia (11/18)</a></div>
+        <div class="social">⚠️ Official public pages checked; 11/18 remains the date of the GGRAsia report. Full app terms and actual compensation execution were not independently verified; this is not a guarantee for every withdrawal.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Test: Measure our actual payout times internally for a week (e-wallet and bank card apart); if they hold, publish them on the landing page without a compensation promise and watch the effect on sign-up conversion.</span></div>
+      </div>
+
+      <div class="mcard" id="sig-02" style="border-top-color:#2A5FAA">
+        <div class="top"><div class="meta"><b>ArenaPlus</b><span>Promotions & CRM · prize bracket</span></div><span class="sev high">High impact</span></div>
+        <div class="detail"><b>Date: </b>11/16-11/21</div>
+        <div class="detail"><b>Headline: </b>ArenaPlus awards a ₱100M NBA MVP Bracket prize; ~180 new ads in a week.</div>
+        <div class="detail"><b>New this week (Meta start dates 11/16-11/21).</b> Official advertiser page read 11/23: about 350 at the top, 307 loaded, 181 of them started 11/16-11/21 (26 on 11/16, 27 on 11/17, 14 on 11/18, 30 on 11/19, 78 on 11/20, 6 on 11/21). Two ads on 11/20 say ArenaPlus held an awarding ceremony for the winner of the "₱100 million NBA MVP Bracket" grand prize; one on 11/19 asks what viewers would do if they were the winner.</div>
+        <div class="detail"><b>Reward creatives in the same window.</b> Weekly offer "Weekly Bonus up to ₱60,000, Weekly Rebate up to ₱1,920" in 15 ads (from 11/17), copy still reading "Chance to Win ₱10,0000,000"; ₱8,100 welcome in 6 in-window ads; several new slot creatives (Wild West, Sugar Bang Bang 2 and others) still say 50000x and ₱88,888,888.</div>
+        <div class="detail"><b>Versus last week.</b> W47's single "5% Daily rebate" ad (1799881754496337) is not among the 307 loaded this issue; the 6 loaded 40% first-deposit ads all say 1.5%. About 43 were not loaded, so no removal is inferred.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>ArenaPlus uses a giant bracket prize as an acquisition story and a ceremony to prove someone actually won, while the welcome and weekly reward layers keep running. The cost of such a prize sits with one winner, but the reach is wide.</div>
+        <div class="detail"><b>Evidence grade: </b>A (Meta ad text, per-ad Library IDs)</div>
+        <div class="detail"><b>Evidence limits: </b>Entry terms for the ₱100M bracket (free or tied to deposits or bets) and how it was paid; whether the 5% ad was pulled or simply not loaded; weekly-offer eligibility (site needs a Philippine IP).</div>
+        <div class="detail"><b>Sources: </b><a href="https://www.facebook.com/ads/library/?id=1845693556772013">Meta Ad Library · ArenaPlus ₱100M MVP Bracket ceremony ad 1845693556772013</a> · <a href="https://www.facebook.com/ads/library/?id=1866525454353335">Meta Ad Library · ArenaPlus weekly ad 1866525454353335</a> · <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=257670834093707">Meta Ad Library · ArenaPlus (official advertiser)</a></div>
+        <div class="social">⚠️ Single-channel: official Meta advertiser only; bracket rules, winner identity and payout proof were not read; no media coverage found.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Observe: Do not copy a ₱100M-scale prize; next week read the bracket rules and payout details and see whether a second season or a mid-season NBA format follows.</span></div>
+        <div class="shots"><figure class="shot adcopy"><div class="ac-h"><b>ArenaPlus PH</b> · Sponsored · started 2026-11-20</div><div class="ac-b">ArenaPlus held an awarding ceremony for … winner of the ₱100 million NBA MVP Bracket grand prize.<br>A special moment celebrating her achievement and the people who shared it with her.<br>ArenaPlus Celebrates the ₱100M MVP Bracket Winner</div><div class="ac-f"></div><figcaption>Ad copy excerpt (Meta Ad Library text) · <a href="https://www.facebook.com/ads/library/?id=1845693556772013">source 1845693556772013</a></figcaption></figure></div>
+      </div>
+
+      <div class="mcard" id="sig-08" style="border-top-color:#4F8C5C">
+        <div class="top"><div class="meta"><b>GameZone</b><span>Promotions & CRM · welcome and fees</span></div><span class="sev mid">Mid impact</span></div>
+        <div class="detail"><b>Date: </b>11/16-11/19</div>
+        <div class="detail"><b>Headline: </b>GameZone relaunches the Vice Ganda welcome, selling zero fees and no agent cut.</div>
+        <div class="detail"><b>New this week (Meta start dates 11/16-11/18).</b> Official advertiser page read 11/23: 37 loaded, 14 in window, 12 of them a new Vice Ganda ₱8,800 welcome version whose image text reads "PAGCOR Licensed", "Zero GCash … Maya Fees" and "WHY PLAY TONGITS ON GAMEZONE? Daily Free Tournaments · More Ways to Play Tongits · No Agent Deductions"; some add daily free Tongits tournaments with wins up to 110k. The other 2 are "Tara G!" MV ads.</div>
+        <div class="detail"><b>Versus last week.</b> W47 read about 26 at the top with only MV ads in window and 3 old Vice Ganda welcome ads; this week the welcome creatives scale up again with two new selling points, fees and "no agent deductions".</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>GameZone frames its rival as Tongits run offline or through agents: licensed, fee-free and with no agent cut, aimed at card players not yet online. The pitch is friction in money flow, not reward size.</div>
+        <div class="detail"><b>Evidence grade: </b>A (Meta ad text)</div>
+        <div class="detail"><b>Evidence limits: </b>Whether "Zero Fees" covers withdrawals; which agents "No Agent Deductions" refers to (offline games or other platforms); rules for the 110k tournaments.</div>
+        <div class="detail"><b>Sources: </b><a href="https://www.facebook.com/ads/library/?id=1453492640314278">Meta Ad Library · GameZone Vice Ganda Tongits ad 1453492640314278</a> · <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=872328479505097">Meta Ad Library · GameZone (official advertiser)</a></div>
+        <div class="social">⚠️ Single-channel: official Meta advertiser; GameZone's site (blank page) and terms were not read.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Observe: Next week read the terms to confirm what zero fees covers; if our landing pages carry fees, make the fee note prominent rather than claiming "zero".</span></div>
+        <div class="shots"><figure class="shot adcopy"><div class="ac-h"><b>GameZone</b> · Sponsored · started 2026-11-18</div><div class="ac-b">Endorsed by Vice Ganda<br>Welcome Bonus 8800 · PAGCOR Licensed<br>Zero GCash … Maya Fees<br>WHY PLAY TONGITS ON GAMEZONE?<br>Daily Free Tournaments · More Ways to Play Tongits · No Agent Deductions</div><div class="ac-f"></div><figcaption>Ad copy excerpt (Meta Ad Library text) · <a href="https://www.facebook.com/ads/library/?id=1453492640314278">source 1453492640314278</a></figcaption></figure></div>
+      </div>
+
+    </div>
+  </section>
+
+    <section class="sec" id="pr">
+    <div class="sec-lbl">
+      <span class="chip">§03</span><span class="en">PR & Partnerships</span>
+      <h2>Brand, PR & partnerships</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">New this week and follow-ups kept apart.</div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-04" style="border-top-color:#2A5FAA">
+        <div class="top"><div class="meta"><b>ArenaPlus</b><span>PR & partnerships · KOLs (follow-up)</span></div><span class="sev low">Low impact</span></div>
+        <div class="detail"><b>Date: </b>11/19-11/20</div>
+        <div class="detail"><b>Headline: </b>ArenaPlus names a new KOL group; content skips rewards.</div>
+        <div class="detail"><b>Follow-up (teaser noted by daily monitoring in W47).</b> One ad on 11/19 reads "We've got some new faces joining ArenaPlus" and links to Instagram; named clips from 11/20: Charyzah on sports betting and golf formats, Eric on Messi and a horror story, Jessy playing "This or That", plus a pageantry-versus-basketball prompt. Most carry no reward amounts.</div>
+        <div class="detail"><b>Versus last week.</b> Daily monitoring on 11/16 noted the 11/14 "new faces / KOL Trend Part 1" teaser, unnamed and not escalated [trigger-2026-11-17]; names and content themes appear this week.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>ArenaPlus adds a layer of everyday KOLs beyond celebrity endorsers, carrying the brand through talk topics; the creatives are cheap and easy to rotate.</div>
+        <div class="detail"><b>Evidence grade: </b>A (Meta ad text)</div>
+        <div class="detail"><b>Evidence limits: </b>Full names, follower counts and contract terms; whether disclosure rules for endorsers apply under PAGCOR; spend.</div>
+        <div class="detail"><b>Sources: </b><a href="https://www.facebook.com/ads/library/?id=2187413005200282">Meta Ad Library · ArenaPlus new-faces teaser 2187413005200282</a> · <a href="https://www.facebook.com/ads/library/?id=914429521659021">Meta Ad Library · ArenaPlus KOL clip 914429521659021</a></div>
+        <div class="social">⚠️ Single-channel: Meta ads; the KOLs' own accounts and any partnership notice were not read.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Observe: Next week log these KOLs' accounts and engagement; if ArenaPlus keeps scaling, consider a 2-3 micro-KOL comparison test on our side.</span></div>
+      </div>
+
+      <div class="mcard" id="sig-06" style="border-top-color:#D86B27">
+        <div class="top"><div class="meta"><b>OKBet / OKGames</b><span>PR & partnerships · owned drama</span></div><span class="sev low">Low impact</span></div>
+        <div class="detail"><b>Date: </b>11/19-11/20</div>
+        <div class="detail"><b>Headline: </b>OKGames launches vertical drama OKAngels around a ₱100M plot.</div>
+        <div class="detail"><b>Brand-account updates (existing X snapshots).</b> The brand account says OKGames and OXIN Films collaborated on OKAngels, with a teaser on 11/19 and an episode-one announcement on 11/20, using “7 Angels. 1 Mansion. ₱100 Million at Stake.” This run did not independently open the YouTube video; premiere and viewing claims remain attributed to the brand.</div>
+        <div class="detail"><b>Register and observation limits.</b> PAGCOR’s 11/12 register lists Gavin Ventures, OKBet and www.okbet.com. This establishes that dated register entry, not current gambling transactions, resumed operations or unchanged licensing status. OKWish (10/1-12/11) and the drama remain content observations. No usable Meta delivery sample was obtained here; that does not establish complete advertising withdrawal or closure.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>These materials support observation of public brand content, not an upgrade to ACTIVE. The ₱100M is a brand-described plot premise, not a claimable prize. It does not establish resumed operations, user scale or acquisition results.</div>
+        <div class="detail"><b>Evidence grade: </b>A (11/12 official register) + existing brand X snapshots; operations unverified</div>
+        <div class="detail"><b>Evidence limits: </b>Cast, episode count and views; whether gambling imagery appears (no conclusion on ASC Circular 2026-008); whether it drives OKBet sign-ups.</div>
+        <div class="detail"><b>Sources: </b><a href="https://x.com/OKBetPHL/status/2123264895877615743">OKBet official X · OKAngels teaser (11/19)</a> · <a href="https://x.com/OKBetPHL/status/2123763308733874568">OKBet official X · OKAngels episode 1 live (11/20)</a> · <a href="https://x.com/OKBetPHL/status/2123004165622579421">OKBet official X · OKWish 2026 (11/18)</a> · <a href="https://www.pagcor.ph/regulatory/pdf/App%20Kits/List-of-Registered-Brands-and-Domain-Names-URLs-of-Licensed-Casinos-updated.pdf">PAGCOR brand/domain register, 11/12</a></div>
+        <div class="social">⚠️ Brand X material comes from existing snapshots and the post pages could not be reproduced this run. The official register verifies only the dated brand/domain entry. Deposits, withdrawals, gambling operations and the video were not tested.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Observe: Next week check episode 1 views and any sign-up links; without cost or result data, it does not enter our test list.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+    <section class="sec" id="product">
+    <div class="sec-lbl">
+      <span class="chip">§04</span><span class="en">Product & Gaming</span>
+      <h2>Product, games & platform</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-03" style="border-top-color:#2A5FAA">
+        <div class="top"><div class="meta"><b>ArenaPlus</b><span>Product & platform · sportsbook features</span></div><span class="sev mid">Mid impact</span></div>
+        <div class="detail"><b>Date: </b>11/17-11/21</div>
+        <div class="detail"><b>Headline: </b>ArenaPlus ads teach players Cash Out and parlays.</div>
+        <div class="detail"><b>New this week (Meta start date 11/21).</b> Two feature-education ads on 11/21: "Take Control with Cash Out" tells players to check whether a bet can be cashed out before the game ends; "Build Your Parlay" introduces Parlay Arena for combining picks. From 11/18 several ads say "Watch NBA games, get amazing odds", putting viewing, odds and slots in one line.</div>
+        <div class="detail"><b>Trigger signal.</b> Daily monitoring on 11/18 recorded ArenaPlus "Live NBA Chat / Real-Time Chat" creatives started 11/16-11/17 and a new subdomain omapp.arenaplus.net [trigger-2026-11-18]. Copy in this issue's loaded sample does not contain "chat" (the word is on the images), so the trigger's reading stands and is not counted again.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>The sportsbook now advertises product features, not only rewards: cash-out and parlays deepen per-match engagement and chat lengthens sessions. This is a retention and basket-size play.</div>
+        <div class="detail"><b>Evidence grade: </b>A (Meta ad text)</div>
+        <div class="detail"><b>Evidence limits: </b>Which markets Cash Out covers, fees and settlement rules; purpose of the omapp subdomain; whether chat is moderated.</div>
+        <div class="detail"><b>Sources: </b><a href="https://www.facebook.com/ads/library/?id=1175587411472452">Meta Ad Library · ArenaPlus Cash Out ad 1175587411472452</a> · <a href="https://www.facebook.com/ads/library/?id=2241759783353480">Meta Ad Library · ArenaPlus Parlay Arena ad 2241759783353480</a></div>
+        <div class="social">⚠️ Single-channel: Meta ads and daily monitoring; in-app feature pages were not read.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Observe: Do not run matching ads until we have the features; next week check whether ArenaPlus moves Cash Out into welcome creatives, as a reference for our sportsbook feature list.</span></div>
+      </div>
+
+      <div class="mcard" id="sig-05" style="border-top-color:#B89968">
+        <div class="top"><div class="meta"><b>CasinoPlus</b><span>Product & platform · localized content</span></div><span class="sev mid">Mid impact</span></div>
+        <div class="detail"><b>Date: </b>11/17-11/19</div>
+        <div class="detail"><b>Headline: </b>CasinoPlus and Evolution expand ties for localized live games.</div>
+        <div class="detail"><b>New this week (GGRAsia 11/17, Manila Times 11/19).</b> Evolution says it will expand its partnership with CasinoPlus, focused on live games localized for Filipino players, building on the Cebu studio it opened in 2025 as its first in Asia; the studio produced Perya Super Color Game, and the local range also includes Perya Speed Baccarat. CasinoPlus has offered Evolution slots since 2022 and live games since May 2023. Both say online and offline campaigns will continue.</div>
+        <div class="detail"><b>Versus last week.</b> An offline joint event was reported on 10/30 (background); this week's statement is product-level. CasinoPlus started 25 Meta ads on 11/17-11/18, copy still saying color game and real cash rewards.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>CasinoPlus takes local formats like the color game into joint development with a supplier, moving its moat from rewards to content; with exclusivity or a launch window, the DigiPlus brands would find it hard to match with rewards.</div>
+        <div class="detail"><b>Evidence grade: </b>B (trade and local media, both on company statements)</div>
+        <div class="detail"><b>Evidence limits: </b>New game names and launch dates; whether they are exclusive; whether CasinoPlus's 1.5% rebate was renewed (site returns 403).</div>
+        <div class="detail"><b>Sources: </b><a href="https://www.ggrasia.com/casino-plus-evolution-eye-more-live-casino-content-for-philippine-players">Casino Plus, Evolution eye more live-casino content for Philippines players - GGRAsia (11/17)</a> · <a href="https://www.manilatimes.net/2026/11/19/business/science-technology/global-tech-giant-evolution-casino-plus-team-up-to-build-live-games-tailored-for-filipino-players/2474142">Global tech giant Evolution, Casino Plus team up to build live games tailored for Filipino players | The Manila Times (11/19)</a></div>
+        <div class="social">Official Meta advertiser (25 ads) and two media outlets; CasinoPlus's own social posts were not read.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Observe: Next week check exclusivity and launch dates; in our supplier contracts, confirm whether localized content can come with a first-launch window.</span></div>
+      </div>
+
+      <div class="mcard" id="sig-09" style="border-top-color:#E89AAA">
+        <div class="top"><div class="meta"><b>DigiPlus</b><span>Product & platform · group strategy</span></div><span class="sev low">Low impact</span></div>
+        <div class="detail"><b>Date: </b>11/18</div>
+        <div class="detail"><b>Headline: </b>DigiPlus sets a three-year goal: a gaming-as-a-service ecosystem.</div>
+        <div class="detail"><b>New this week (Philstar 11/18).</b> DigiPlus says it will become a "gaming-as-a-service" ecosystem within three years: better player experience and penetration, localized content and personalized engagement to lift acquisition, retention and lifetime value; faster proprietary game launches that keep the full economics; an online-to-offline ecosystem with International Entertainment Corp. (New Coast Hotel and LaVie casinos); Brazil as its first international market and South Africa next.</div>
+        <div class="detail"><b>Financial background.</b> Nine-month net income ₱8.85B (-12%) and revenue ₱45.75B (-32%), already covered in W46.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>The leader bets future margin on proprietary games and offline links, consistent with this week's money-flow selling points across three brands: when growth slows, raise retention and lifetime value per player first.</div>
+        <div class="detail"><b>Evidence grade: </b>B (local media relay)</div>
+        <div class="detail"><b>Evidence limits: </b>Quantified targets; proprietary game share; handling of the Brazil business under the local ban (outside this brief).</div>
+        <div class="detail"><b>Sources: </b><a href="https://www.philstar.com/business/2026/11/18/2570772/digiplus-targets-gaming-service-ecosystem-3-years">DigiPlus targets gaming-as-a-service ecosystem in 3 years | Philstar.com (11/18)</a></div>
+        <div class="social">⚠️ Single-channel: Philstar relaying company statements; original filings not read.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Observe: Background, no action; if proprietary game counts are disclosed, compare with our content-buying pace.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+    <section class="sec" id="marketing">
+    <div class="sec-lbl">
+      <span class="chip">§05</span><span class="en">Media & Acquisition</span>
+      <h2>Marketing & communication trends (ads as evidence)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">This section uses ad-library data as supporting evidence. Meta Ad Library read 11/23, locked to official advertiser IDs, country Philippines, active ads: ArenaPlus 307 loaded (about 350 at the top), CasinoPlus 33, GameZone 37, BingoPlus 5. Per-ad IDs are in the appendix ad cards.</div>
+    <div class="moves">
+
+      <div class="mcard" style="border-top-color:#E89AAA">
+        <div class="top"><div class="meta"><b>BingoPlus · GameZone · ArenaPlus</b><span>Media &amp; communication trends · pitch moves to money flow</span></div><span class="sev mid">This issue, including October background</span></div>
+        <div class="detail"><b>Observation:</b> This issue compares material published at different times: BingoPlus’s delay offer was public by mid-October and reported by media on 11/18 (5 minutes e-wallet, 60 minutes bank card); GameZone started 12 welcome ads on 11/16-11/18 reading "Zero GCash … Maya Fees" and "No Agent Deductions"; ArenaPlus used ads on 11/21 to teach Cash Out and parlays. CasinoPlus took another line, localized content with Evolution.</div>
+        <div class="detail"><b>Operating meaning (judgement):</b> The sampled pitches include payout speed, fees and features; an existing promise and new creatives are not simultaneous launches, which players can compare directly and which rewards cannot easily match. This is inference, based on Meta, brand public pages and media reporting.</div>
+        <div class="detail"><b>Evidence grade:</b> A (Meta copy and BingoPlus public pages) + B (media); full terms excluded</div>
+        <div class="detail"><b>Evidence limits:</b> none of the terms were read; whether zero fees cover withdrawals and whether compensation is bonus credit are unverified; player reactions were not sampled.</div>
+        <div class="impact"><span><b>Proposal (for Client X):</b> test — measure our actual payout times for a week and publish them on landing pages once stable; no "zero fees" or compensation claims; compare sign-up conversion for two weeks before and after.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+    <section class="sec" id="voice">
+    <div class="sec-lbl">
+      <span class="chip">§06</span><span class="en">Player Voice & Risk</span>
+      <h2>Player voice & competitor risk</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">No player-side data was sampled this week (social and forums not read); this section holds one brand-safety risk and one payment-rule risk.</div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-07" style="border-top-color:#2A5FAA">
+        <div class="top"><div class="meta"><b>ArenaPlus</b><span>Player voice & risk · look-alike domain</span></div><span class="sev mid">Mid impact</span></div>
+        <div class="detail"><b>Date: </b>11/19</div>
+        <div class="detail"><b>Headline: </b>ArenaPlus's official advertiser runs an ad to an unofficial-looking domain.</div>
+        <div class="detail"><b>New this week (Meta start date 11/19).</b> In the loaded sample of ArenaPlus's official advertiser page (page 257670834093707), one ad (1700920351430841) lands on www.arenaplussport.online, not the arenaplus.ph / arenaplus.app / arenaplus.net domains recorded up to W47.</div>
+        <div class="detail"><b>Trigger signal.</b> Daily monitoring on 11/19, 11/20 and 11/21 recorded the same domain under the official ID three runs in a row (4 Weekly Bonus ads started 11/17), pending manual confirmation [trigger-2026-11-21]. This issue's sample adds the 11/19 ad.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>If it is misuse, even the leader's official ad channel can route players to a look-alike site, and fraud would hurt trust in licensed operators as a whole; if it is a new official domain, absence from PAGCOR's registered list would be a compliance question. Neither is confirmed.</div>
+        <div class="detail"><b>Evidence grade: </b>A (Meta ad text); ownership unverified</div>
+        <div class="detail"><b>Evidence limits: </b>Whether the domain is a new ArenaPlus domain or misuse; whether the ad account was compromised; whether it appears in PAGCOR's registered-domain list.</div>
+        <div class="detail"><b>Sources: </b><a href="https://www.facebook.com/ads/library/?id=1700920351430841">Meta Ad Library · ArenaPlus ad landing on arenaplussport.online 1700920351430841</a> · <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=257670834093707">Meta Ad Library · ArenaPlus (official advertiser)</a></div>
+        <div class="social">Official Meta advertiser plus three daily-monitor runs; domain WHOIS and landing-page content were not checked.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Test: Audit our ad-account permissions and landing-domain allowlist (zero cost) and put the official domain list into support scripts; next week check this domain against PAGCOR's registered-domain PDF.</span></div>
+      </div>
+
+      <div class="mcard" id="sig-010" style="border-top-color:#4A4FB8">
+        <div class="top"><div class="meta"><b>BSP (central bank)</b><span>Player voice & risk · payment rules</span></div><span class="sev low">Low impact</span></div>
+        <div class="detail"><b>Date: </b>11/17-11/18</div>
+        <div class="detail"><b>Headline: </b>Central bank plans tighter money-service rules; draft under consultation.</div>
+        <div class="detail"><b>New this week (BusinessWorld 11/17, Inquirer 11/18).</b> The Bangko Sentral ng Pilipinas (BSP) is consulting the industry on amended rules for money service businesses (MSBs); where capital falls short, the BSP may restrict expansion, new products and customer onboarding.</div>
+        <div class="detail"><b>Trigger signal.</b> Daily monitoring on 11/18 filed this as a weak hit under observation: not a gambling rule, but e-wallets are the main deposit channel for online gaming [trigger-2026-11-18]. The weekly keeps that reading and opens a card to view it alongside GameZone's "zero fees" and BingoPlus's payout guarantee on the same money-flow line.</div>
+        <div class="detail"><b>Operating meaning (judgement): </b>If money-flow rules tighten further, operators selling "zero fees, instant payout" would feel it first; this is inference, the draft was not read.</div>
+        <div class="detail"><b>Evidence grade: </b>B (local media)</div>
+        <div class="detail"><b>Evidence limits: </b>Whether GCash and Maya are covered; comment deadline; whether it relates to the payment-integrity draft tracked since W45 (comments closed 10/2, 52 days ago).</div>
+        <div class="detail"><b>Sources: </b><a href="https://business.inquirer.net/621505/bsp-to-tighten-regulations-on-money-service-firms">BSP to tighten regulations on money service firms - Inquirer (11/18)</a></div>
+        <div class="social">⚠️ Single-channel: media relay; the BSP draft page is an empty shell, so text, deadline and effective date were not read.</div>
+        <div class="impact"><span><b>Proposal (for Client X): </b>Observe: Next week read the BSP draft and deadline; list our deposit and withdrawal channels and prepare a fallback.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec" id="strategic">
+    <div class="sec-lbl">
+      <span class="chip">§07</span><span class="en">Insights &amp; Tracking</span>
+      <h2>Strategic insights & next-week tracking</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="axes">
+      <div class="axis"><b>Insight 1 · Market size：</b>No new industry GGR data this issue; W46's Q3 industry GGR of ₱83.72B (-11.41%) remains the latest baseline. DigiPlus nine-month revenue fell 32%, and its three-year goal rests on retention and proprietary games. <br>The market is still shrinking; the leader is turning to value per player rather than player count.</div>
+      <div class="axis"><b>Insight 2 · What players care about：</b>The pitches read together include BingoPlus’s October payout promise, GameZone’s current zero-fee creatives and ArenaPlus cash-out ads. These are not simultaneous launches, and no player-side data establish a shift in attention.<br>No player-side data was read; judging by operator pitches, payout speed and fees are now acquisition claims.</div>
+      <div class="axis"><b>Insight 3 · Unmet gaps：</b>W47 treated missing payout times in sampled creatives as a gap. BingoPlus had already publicised time limits and compensation in October, not first this week. Full app terms remain unread, and ArenaPlus and CasinoPlus samples still omit rollover multiples.<br>Publishing verifiable payout times and rollover examples is still a low-cost way for us to stand apart.</div>
+      <div class="axis"><b>Insight 4 · Offer structure：</b>Read this issue: ArenaPlus welcome ₱8,100, weekly up to ₱60,000, 40% first deposit with 1.5%; GameZone ₱8,800; Bet88 100% first deposit up to ₱8,888; PT Gaming ₱2,980 + 1.5% (X). Under current PAGCOR rules, cash rebates on bets or deposits for e-games operators are capped at 1.5% (casino tables and arcade-type games excluded), and cash back on net losses at 15%.<br>No visible increase in offer levels this week; the new competition sits outside the offer table.</div>
+      <div class="axis"><b>Insight 5 · Differentiation：</b>BingoPlus a payout promise; ArenaPlus a giant prize, features and KOLs; GameZone zero fees; CasinoPlus localized content; OKBet drama.<br>This week the differences run along two lines, money-flow experience and content.<br><b>Proposal:</b> measure our own payout times and publish them once they hold; audit ad accounts and landing domains, low cost against a wide risk.</div>
+      <div class="axis"><b>Next week: </b>BingoPlus delay-guarantee terms and whether other brands follow; ArenaPlus ₱100M bracket rules; whether the 5% ad was removed; Ownership of arenaplussport.online; Scope of GameZone's zero fees; CasinoPlus × Evolution new games and exclusivity; BSP money-service draft text; PAGCOR ID app December launch and DigiPlus onsite pages (Philippine IP needed).</div>
+    </div>
+  </section>
+
+  <section class="sec" id="radar">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">Capability Radar · 6 axes · 8 brands</span>
+      <h2>Six-axis capability radar (8 brands)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="radar">
+      <div class="radar-formula">
+        <h6>Scoring formula (100 per axis, weighted sub-items)</h6>
+        <table><tr><td>BRAND</td><td><b>Market share (revenue / traffic) 45%</b> + endorsers / IP 20% + player mentions 25% + historical-model PR 10%</td></tr><tr><td>UX</td><td>Site access 30% + sign-up / login 25% + payment / withdrawal signals 25% + UI clarity 20%</td></tr><tr><td>CONTENT</td><td>Exclusive games / IP 35% + localization 25% + events 25% + update cadence 15%</td></tr><tr><td>PRICING</td><td>Bonus appeal 30% + <b>compliance safety 30%</b> + terms clarity 25% + value players actually receive 15%</td></tr><tr><td>RETENTION</td><td>Ongoing promos 30% + VIP / win-back 25% + support / trust 25% + community 20%</td></tr><tr><td>REACH</td><td>TV / media 30% + social 25% + KOL / celebrities 20% + offline / payment touchpoints 15% + SEO / visibility 10%</td></tr></table>
+      </div>
+      <div class="radar-head">
+        <div>
+          <div class="lbl">Six-axis comparison (8 brands)</div>
+          <div class="sub">Pick the baseline at top right (default PlayTime) and a comparison brand below.<br><em style="color:rgba(255,255,255,.6);font-style:normal;">Baseline anchored to W22 SimilarWeb. All eight unchanged this week;</em></div>
+        </div>
+        <div class="self-pick">
+          <span class="pick-lbl">Baseline</span>
+          <select class="vssel" id="selfsel" aria-label="Baseline"></select>
+        </div>
+      </div>
+      <div class="vsbtns" id="vsbtns" aria-label="vs"></div>
+      <div class="radar-body">
+        <div class="left">
+          <div class="grid" id="radarGrid"></div>
+          <div class="legend">
+            <span><i style="background:#fff3a6"></i><b id="legendSelf">Baseline · PlayTime</b></span>
+            <span><i id="legendVsColor" style="background:#4F8C5C"></i><b id="legendVs">GameZone</b></span>
+          </div>
+        </div>
+        <svg viewBox="0 0 320 320" id="radarSvg" aria-label="6-axis capability radar">
+          <g id="rings"></g>
+          <g id="axes"></g>
+          <polygon id="polyVs" fill-opacity="0.35" stroke-width="2"></polygon>
+          <polygon id="polySelf" fill="#fff3a6" fill-opacity="0.42" stroke="#fff3a6" stroke-width="2.2"></polygon>
+          <g id="labels"></g>
+        </svg>
+      </div>
+      <div class="radar-note"><b>Historical frozen scores retained for all eight brands; not remeasured or re-scored this issue.</b> BingoPlus's payout compensation and GameZone's zero fees bear on promo and customer-experience axes, but with terms unread and no independent data a single item is not enough to move a 5-point step; OKBet, Bet88 and OKADA PLAY were incompletely read or not rechecked, so their axes read "insufficient evidence" with no guessed scores. A radar baseline rebuild (stage C) needs Reagan's approval.<br><br><b>BRAND sub-item worked check.</b> PlayTime BRAND 85 = market share 100 × 45% + endorsement / IP 80 × 20% + player mention rate 80 × 25% + historical-model PR 55 × 10% = 86.5, rounded to 85. BingoPlus BRAND 83 = market share 75 × 45% + endorsement / IP 95 × 20% + mention rate 85 × 25% + PR 85 × 10% = 82.5, within one 5-point step of the held value, held. ArenaPlus BRAND 60 = market share 50 × 45% + endorsement / IP 80 × 20% + mention rate 55 × 25% + PR 80 × 10% = 60.25, rounded to 60.<br><br><b>Triggers for the next re-score:</b> BingoPlus's compensation and dated-offer terms verified on site (affects PRICING); a PAGCOR explanation of the compensation; a manual decision on whether to re-rank GameZone / ArenaPlus market share on an MAU basis; other brands following with withdrawal compensation; confirmation of who owns ArenaPlus's new domain; the Palace acting on the PAGCOR decoupling recommendation.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="kpi">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">KPI matrix · 8 brands</span>
+      <h2>KPI matrix (8-brand watchlist)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">Status colours: 🔴 HOT (named / sanctioned by regulator) · 🟠 ACTIVE · 🟡 ALERT (anomaly / countdown) · 🔵 COLD (quiet). SOV retains historical internal estimates without a verified common denominator or calculation record. The eight entries sum to 43%, which is not a current voice or market-share finding, nor a share of this Meta sample. OKBet is listed separately as 🔵 WATCH, not upgraded to ACTIVE. Only register and brand-content observations are established, not current operations or complete closure; other brand statuses are unchanged.</div>
+    <div class="kpi">
+<div class="head">Brand</div><div class="head">Moves</div><div class="head">Historic SOV%<br>(unverified)</div><div class="head">Lead offer</div><div class="head">Jackpot</div><div class="head">Impact</div>
+
+
+
+
+      <div class="cell name"><b>BingoPlus</b><span class="grp">DigiPlus</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="Moves"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">20%</span><div class="bar"><i style="width:20%;background:#E89AAA"></i></div></div>
+      <div class="cell" data-lbl="Lead offer">Public by mid-October; 11/18 is the media date, not a launch. Eligible Fast Withdrawals require a claim for 100% compensation, capped at ₱5,000 (5 min e-wallet, 60 min bank card, 3 min VIP 6+, subject to terms). Meta read 11/23: 5 ads, 1 new in window (11/18 winner story); the two ALEX EALA LIVE ads continue</div>
+      <div class="cell" data-lbl="Jackpot">Baccarat tournament ₱41.3M (to 11/28, carried)</div>
+      <div class="cell" data-lbl="Impact">High — see <a href="#sig-01">§02 card 1</a></div>
+
+      <div class="cell name"><b>ArenaPlus</b><span class="grp">DigiPlus</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="Moves"><span class="big">3</span> <span class="trend up">▲ +3</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">9%</span><div class="bar"><i style="width:9%;background:#2A5FAA"></i></div></div>
+      <div class="cell" data-lbl="Lead offer">Read 11/23: about 350 at the top, 307 loaded, 181 started 11/16-11/21; ₱100M NBA MVP Bracket prize ceremony (11/20); weekly up to ₱60,000 and ₱8,100 welcome continue; Cash Out and parlay education ads (11/21); one ad lands on arenaplussport.online. W47's 5% ad is not in the loaded sample</div>
+      <div class="cell" data-lbl="Jackpot">NBA MVP Bracket grand prize ₱100M (awarded, ad claim)</div>
+      <div class="cell" data-lbl="Impact">High — see <a href="#sig-02">§02 card 2</a>, <a href="#sig-03">§04 card 3</a>, <a href="#sig-07">§06 card 7</a></div>
+
+      <div class="cell name"><b>CasinoPlus</b><span class="grp">Independent</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="Moves"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">4%</span><div class="bar"><i style="width:4%;background:#B89968"></i></div></div>
+      <div class="cell" data-lbl="Lead offer">Expanding localized live-game work with Evolution (GGRAsia 11/17, Manila Times 11/19). Meta read 11/23: about 35 at the top, 33 loaded, 25 new on 11/17-11/18, copy still color game and real cash rewards; still no 1.5% wording. Site promo page returned Access Restricted on 11/23</div>
+      <div class="cell" data-lbl="Jackpot">₱122.4M jackpot paid (handed over 9/9, carried)</div>
+      <div class="cell" data-lbl="Impact">Mid — see <a href="#sig-05">§04 card 5</a></div>
+
+      <div class="cell name"><b>PlayTime / PT Gaming</b><span class="grp">Independent</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="Moves"><span class="big">0</span> <span class="trend flat">▬ ±0</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">3%</span><div class="bar"><i style="width:3%;background:#4A4FB8"></i></div></div>
+      <div class="cell" data-lbl="Lead offer">Official X on 11/21 still says new-player ₱2,980 + 1.5% unlimited cashback + 2% slot return; #PTSabado angpao drop up to ₱100K (11/21 9 PM); 11/20 Christmas raffle open to any deposit amount. The site's 3.5% claim (W47) was not rechecked</div>
+      <div class="cell" data-lbl="Jackpot">Deposit Rush ₱2M; daily iPhone 18 Pro in November (site claim, carried)</div>
+      <div class="cell" data-lbl="Impact">Low — official X only; the 3.5% and 1.5% claims still disagree</div>
+
+      <div class="cell name"><b>GameZone</b><span class="grp">DigiPlus</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="Moves"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">2%</span><div class="bar"><i style="width:2%;background:#4F8C5C"></i></div></div>
+      <div class="cell" data-lbl="Lead offer">Read 11/23: 37 loaded, 14 in window, 12 a new Vice Ganda ₱8,800 welcome version (Zero GCash/Maya Fees, No Agent Deductions, daily free Tongits up to 110k), 2 "Tara G!" MV ads</div>
+      <div class="cell" data-lbl="Jackpot">Daily free Tongits up to 110k (ad claim)</div>
+      <div class="cell" data-lbl="Impact">Mid — see <a href="#sig-08">§02 card 8</a></div>
+
+      <div class="cell name"><b>OKBet / OKGames</b><span class="grp">Independent</span><span class="status status-cold">🔵 WATCH</span></div>
+      <div class="cell" data-lbl="Moves"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">2%</span><div class="bar"><i style="width:2%;background:#D86B27"></i></div></div>
+      <div class="cell" data-lbl="Lead offer">The 11/12 PAGCOR register lists the brand/domain. Watch-only content observations; operations and transactions unverified. Existing X snapshots claim an 11/20 OKAngels release and OKWish (10/1-12/11). “Top-Up 60% Rebate” terms unread. No usable Meta sample here does not establish complete ad withdrawal.</div>
+      <div class="cell" data-lbl="Jackpot">FIFA 2026 Spin for Glory ₱15,888,888 (carried)</div>
+      <div class="cell" data-lbl="Impact">Low — see <a href="#sig-06">§03 card 6</a>; WATCH is content observation, not resumed operations or closure.</div>
+
+      <div class="cell name"><b>Bet88</b><span class="grp">Independent</span><span class="status status-cold">🔵 COLD</span></div>
+      <div class="cell" data-lbl="Moves"><span class="big">0</span> <span class="trend flat">▬ ±0</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">2%</span><div class="bar"><i style="width:2%;background:#C2272D"></i></div></div>
+      <div class="cell" data-lbl="Lead offer">Official X on 11/18 says 100% first deposit up to ₱8,888, other posts are engagement; site returned a security-check page on 11/23 (not bypassed)</div>
+      <div class="cell" data-lbl="Jackpot">World Cup Prize Pool ₱4,900,000 (carried)</div>
+      <div class="cell" data-lbl="Impact">Low — official X only; welcome matches the prior record</div>
+
+      <div class="cell name"><b>OKADA PLAY</b><span class="grp">PhilWeb × Okada Manila</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="Moves"><span class="big">0</span> <span class="trend flat">▬ ±0</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">1%</span><div class="bar"><i style="width:1%;background:#8B7355"></i></div></div>
+      <div class="cell" data-lbl="Lead offer">No new brand-level data this issue; promo page and Meta advertiser not checked</div>
+      <div class="cell" data-lbl="Jackpot">— to be disclosed</div>
+      <div class="cell" data-lbl="Impact">Low — not checked (0 is a record, not an activity finding)</div>
+</div>
+    <div class="sec-deck"><b>Offer layer.</b> Welcome figures read this issue: ArenaPlus ₱8,100 and a 40% first deposit (with 1.5%, weekly up to ₱60,000), GameZone ₱8,800, Bet88 100% first deposit up to ₱8,888 (X), PT Gaming ₱2,980 + 1.5% (X). BingoPlus and CasinoPlus main creatives carry no amounts. This issue compares pitches outside the offer table: BingoPlus’s existing October payout promise and GameZone’s current zero-fee creatives, not simultaneous new launches. The three DigiPlus sites, CasinoPlus and Bet88 were blocked by region limits or protection, check not completed.</div>
+    <div class="sec-deck"><b>Meta Ad Library snapshot.</b> Read 11/23, locked to official advertiser IDs, country PH, active: ArenaPlus about 350 at the top, 307 loaded; CasinoPlus about 35, 33 loaded; GameZone 37 loaded; BingoPlus 5 loaded. Partial loads, so figures are floors and totals are not compared with W47. Per-ad IDs are in the appendix ad cards.</div>
+  </section>
+
+  <section class="sec" id="moves-sec">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">Weekly Moves</span>
+      <h2>Weekly ad cards (W48)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">Appendix: 4 ad cards backing §02-§06; Meta figures are evidenced by per-ad Library IDs; ArenaPlus was loaded until the count stopped rising (307 of about 350); totals not compared with last issue.</div>
+    <div class="moves" id="moveCards">
+
+      <div class="mcard" id="ad-01" style="border-top-color:#2A5FAA">
+        <div class="top"><span class="logo" style="background:#2A5FAA;width:26px;height:26px;font-size:10px">AP</span>
+          <div class="meta"><b>ArenaPlus</b><span>11/16-11/21</span></div>
+          <span class="sev high">High impact</span>
+        </div>
+        <h4>ArenaPlus started 181 ads in a week, <span class="hi">on several fronts.</span></h4>
+        <div class="detail">About 350 at the top, 307 loaded, 181 started 11/16-11/21. Identifiable groups (an ad can fall in several): NBA 40, weekly 15 (copy reads ₱10,0000,000), ₱8,100 welcome 6, horror 9, ₱100M MVP bracket 2, Cash Out and parlay 1 each, landing on arenaplussport.online 1; the rest are mostly slot refreshes and KOL clips.</div>
+        <div class="detail"><b>In-window Library IDs (179 stored samples):</b> <a href="https://www.facebook.com/ads/library/?id=1696448348573455">1696448348573455</a> · <a href="https://www.facebook.com/ads/library/?id=989519527039306">989519527039306</a> · <a href="https://www.facebook.com/ads/library/?id=1652883893248617">1652883893248617</a> · <a href="https://www.facebook.com/ads/library/?id=1400019108615800">1400019108615800</a> · <a href="https://www.facebook.com/ads/library/?id=1126967990042228">1126967990042228</a> · <a href="https://www.facebook.com/ads/library/?id=1942832767085273">1942832767085273</a> · <a href="https://www.facebook.com/ads/library/?id=1020225574430511">1020225574430511</a> · <a href="https://www.facebook.com/ads/library/?id=1866525454353335">1866525454353335</a> · <a href="https://www.facebook.com/ads/library/?id=2243414446557724">2243414446557724</a> · <a href="https://www.facebook.com/ads/library/?id=1752738342857068">1752738342857068</a> · <a href="https://www.facebook.com/ads/library/?id=2064579564231032">2064579564231032</a> · <a href="https://www.facebook.com/ads/library/?id=1475345764530192">1475345764530192</a> · <a href="https://www.facebook.com/ads/library/?id=1563110322500134">1563110322500134</a> · <a href="https://www.facebook.com/ads/library/?id=1649479396657351">1649479396657351</a> · <a href="https://www.facebook.com/ads/library/?id=1508018664551483">1508018664551483</a> · <a href="https://www.facebook.com/ads/library/?id=2194069914798871">2194069914798871</a> · <a href="https://www.facebook.com/ads/library/?id=1442038684664387">1442038684664387</a> · <a href="https://www.facebook.com/ads/library/?id=1700920351430841">1700920351430841</a> · <a href="https://www.facebook.com/ads/library/?id=1442216290875385">1442216290875385</a> · <a href="https://www.facebook.com/ads/library/?id=1437765768023401">1437765768023401</a> · <a href="https://www.facebook.com/ads/library/?id=2339152100209436">2339152100209436</a> · <a href="https://www.facebook.com/ads/library/?id=1346306740859281">1346306740859281</a> · <a href="https://www.facebook.com/ads/library/?id=1711623477152056">1711623477152056</a> · <a href="https://www.facebook.com/ads/library/?id=1030054080137939">1030054080137939</a> · <a href="https://www.facebook.com/ads/library/?id=2276583779555615">2276583779555615</a> · <a href="https://www.facebook.com/ads/library/?id=29229842993314003">29229842993314003</a> · <a href="https://www.facebook.com/ads/library/?id=1443309517336506">1443309517336506</a> · <a href="https://www.facebook.com/ads/library/?id=1652809420190734">1652809420190734</a> · <a href="https://www.facebook.com/ads/library/?id=2799096760492013">2799096760492013</a> · <a href="https://www.facebook.com/ads/library/?id=1845693556772013">1845693556772013</a> · <a href="https://www.facebook.com/ads/library/?id=1167653312445343">1167653312445343</a> · <a href="https://www.facebook.com/ads/library/?id=1798040818165809">1798040818165809</a> · <a href="https://www.facebook.com/ads/library/?id=1119251774256068">1119251774256068</a> · <a href="https://www.facebook.com/ads/library/?id=1718162619665593">1718162619665593</a> · <a href="https://www.facebook.com/ads/library/?id=1482701857052561">1482701857052561</a> · <a href="https://www.facebook.com/ads/library/?id=2896172447427114">2896172447427114</a> · <a href="https://www.facebook.com/ads/library/?id=2212049342711263">2212049342711263</a> · <a href="https://www.facebook.com/ads/library/?id=2768919846896640">2768919846896640</a> · <a href="https://www.facebook.com/ads/library/?id=1494913925934921">1494913925934921</a> · <a href="https://www.facebook.com/ads/library/?id=1441707290966371">1441707290966371</a> · <a href="https://www.facebook.com/ads/library/?id=1079195808484172">1079195808484172</a> · <a href="https://www.facebook.com/ads/library/?id=29265518266391111">29265518266391111</a> · <a href="https://www.facebook.com/ads/library/?id=1701971424834071">1701971424834071</a> · <a href="https://www.facebook.com/ads/library/?id=1039714049146828">1039714049146828</a> · <a href="https://www.facebook.com/ads/library/?id=1839824220503921">1839824220503921</a> · <a href="https://www.facebook.com/ads/library/?id=1085086117279336">1085086117279336</a> · <a href="https://www.facebook.com/ads/library/?id=2187198839339337">2187198839339337</a> · <a href="https://www.facebook.com/ads/library/?id=1405267544739739">1405267544739739</a> · <a href="https://www.facebook.com/ads/library/?id=2327166548126888">2327166548126888</a> · <a href="https://www.facebook.com/ads/library/?id=2917338981967195">2917338981967195</a> · <a href="https://www.facebook.com/ads/library/?id=3188137758047366">3188137758047366</a> · <a href="https://www.facebook.com/ads/library/?id=1449030196685300">1449030196685300</a> · <a href="https://www.facebook.com/ads/library/?id=2557714321380098">2557714321380098</a> · <a href="https://www.facebook.com/ads/library/?id=1011161888147681">1011161888147681</a> · <a href="https://www.facebook.com/ads/library/?id=1140204378787852">1140204378787852</a> · <a href="https://www.facebook.com/ads/library/?id=916332481474051">916332481474051</a> · <a href="https://www.facebook.com/ads/library/?id=1486497360104008">1486497360104008</a> · <a href="https://www.facebook.com/ads/library/?id=4590142884595207">4590142884595207</a> · <a href="https://www.facebook.com/ads/library/?id=2245940502938684">2245940502938684</a> · <a href="https://www.facebook.com/ads/library/?id=914429521659021">914429521659021</a> · <a href="https://www.facebook.com/ads/library/?id=1127854646671619">1127854646671619</a> · <a href="https://www.facebook.com/ads/library/?id=1132160886238944">1132160886238944</a> · <a href="https://www.facebook.com/ads/library/?id=1171419628907132">1171419628907132</a> · <a href="https://www.facebook.com/ads/library/?id=1145337107977490">1145337107977490</a> · <a href="https://www.facebook.com/ads/library/?id=1142428088746102">1142428088746102</a> · <a href="https://www.facebook.com/ads/library/?id=2102308057128032">2102308057128032</a> · <a href="https://www.facebook.com/ads/library/?id=1475813924521994">1475813924521994</a> · <a href="https://www.facebook.com/ads/library/?id=1665852715273935">1665852715273935</a> · <a href="https://www.facebook.com/ads/library/?id=1133647109408227">1133647109408227</a> · <a href="https://www.facebook.com/ads/library/?id=1882598672656402">1882598672656402</a> · <a href="https://www.facebook.com/ads/library/?id=1485950800078501">1485950800078501</a> · <a href="https://www.facebook.com/ads/library/?id=2725581997913435">2725581997913435</a> · <a href="https://www.facebook.com/ads/library/?id=1496273222402295">1496273222402295</a> · <a href="https://www.facebook.com/ads/library/?id=2741420012976721">2741420012976721</a> · <a href="https://www.facebook.com/ads/library/?id=2911355312577609">2911355312577609</a> · <a href="https://www.facebook.com/ads/library/?id=1434979704963896">1434979704963896</a> · <a href="https://www.facebook.com/ads/library/?id=1433634098481947">1433634098481947</a> · <a href="https://www.facebook.com/ads/library/?id=1703499271405079">1703499271405079</a> · <a href="https://www.facebook.com/ads/library/?id=1023880417428134">1023880417428134</a> · <a href="https://www.facebook.com/ads/library/?id=1646736867131206">1646736867131206</a> · <a href="https://www.facebook.com/ads/library/?id=40022888674025710">40022888674025710</a> · <a href="https://www.facebook.com/ads/library/?id=1705920841196818">1705920841196818</a> · <a href="https://www.facebook.com/ads/library/?id=2187413005200282">2187413005200282</a> · <a href="https://www.facebook.com/ads/library/?id=1676616127381683">1676616127381683</a> · <a href="https://www.facebook.com/ads/library/?id=1669124541587306">1669124541587306</a> · <a href="https://www.facebook.com/ads/library/?id=2108952446422561">2108952446422561</a> · <a href="https://www.facebook.com/ads/library/?id=1708539004225269">1708539004225269</a> · <a href="https://www.facebook.com/ads/library/?id=1648762823397789">1648762823397789</a> · <a href="https://www.facebook.com/ads/library/?id=1189927616801976">1189927616801976</a> · <a href="https://www.facebook.com/ads/library/?id=4589199571293655">4589199571293655</a> · <a href="https://www.facebook.com/ads/library/?id=1550835967089784">1550835967089784</a> · <a href="https://www.facebook.com/ads/library/?id=3094998390854250">3094998390854250</a> · <a href="https://www.facebook.com/ads/library/?id=4146509042311324">4146509042311324</a> · <a href="https://www.facebook.com/ads/library/?id=988985990461898">988985990461898</a> · <a href="https://www.facebook.com/ads/library/?id=2282957529217345">2282957529217345</a> · <a href="https://www.facebook.com/ads/library/?id=906397495816709">906397495816709</a> · <a href="https://www.facebook.com/ads/library/?id=29676963148567815">29676963148567815</a> · <a href="https://www.facebook.com/ads/library/?id=1457548369164591">1457548369164591</a> · <a href="https://www.facebook.com/ads/library/?id=2214143423315382">2214143423315382</a> · <a href="https://www.facebook.com/ads/library/?id=1161668536555161">1161668536555161</a> · <a href="https://www.facebook.com/ads/library/?id=29334216762900547">29334216762900547</a> · <a href="https://www.facebook.com/ads/library/?id=1795667581666273">1795667581666273</a> · <a href="https://www.facebook.com/ads/library/?id=1175587411472452">1175587411472452</a> · <a href="https://www.facebook.com/ads/library/?id=1175301835248027">1175301835248027</a> · <a href="https://www.facebook.com/ads/library/?id=4629350153990588">4629350153990588</a> · <a href="https://www.facebook.com/ads/library/?id=1800852511151694">1800852511151694</a> · <a href="https://www.facebook.com/ads/library/?id=1617892966207835">1617892966207835</a> · <a href="https://www.facebook.com/ads/library/?id=1155620040144984">1155620040144984</a> · <a href="https://www.facebook.com/ads/library/?id=2357955774966653">2357955774966653</a> · <a href="https://www.facebook.com/ads/library/?id=3025515291142640">3025515291142640</a> · <a href="https://www.facebook.com/ads/library/?id=1539744461509968">1539744461509968</a> · <a href="https://www.facebook.com/ads/library/?id=1788781608881262">1788781608881262</a> · <a href="https://www.facebook.com/ads/library/?id=1518548933658245">1518548933658245</a> · <a href="https://www.facebook.com/ads/library/?id=2241759783353480">2241759783353480</a> · <a href="https://www.facebook.com/ads/library/?id=1165247982646948">1165247982646948</a> · <a href="https://www.facebook.com/ads/library/?id=1683465650048830">1683465650048830</a> · <a href="https://www.facebook.com/ads/library/?id=1855805729092991">1855805729092991</a> · <a href="https://www.facebook.com/ads/library/?id=1842248776974299">1842248776974299</a> · <a href="https://www.facebook.com/ads/library/?id=1487127486689457">1487127486689457</a> · <a href="https://www.facebook.com/ads/library/?id=1624151549399176">1624151549399176</a> · <a href="https://www.facebook.com/ads/library/?id=1105790125807407">1105790125807407</a> · <a href="https://www.facebook.com/ads/library/?id=1153070350652147">1153070350652147</a> · <a href="https://www.facebook.com/ads/library/?id=1486740463551781">1486740463551781</a> · <a href="https://www.facebook.com/ads/library/?id=1427925642888827">1427925642888827</a> · <a href="https://www.facebook.com/ads/library/?id=1151859417780683">1151859417780683</a> · <a href="https://www.facebook.com/ads/library/?id=2519943651831233">2519943651831233</a> · <a href="https://www.facebook.com/ads/library/?id=4758434647736654">4758434647736654</a> · <a href="https://www.facebook.com/ads/library/?id=1105235662502845">1105235662502845</a> · <a href="https://www.facebook.com/ads/library/?id=1485198040177607">1485198040177607</a> · <a href="https://www.facebook.com/ads/library/?id=2278974419338787">2278974419338787</a> · <a href="https://www.facebook.com/ads/library/?id=2264337084496206">2264337084496206</a> · <a href="https://www.facebook.com/ads/library/?id=1672720007496272">1672720007496272</a> · <a href="https://www.facebook.com/ads/library/?id=1053028241141897">1053028241141897</a> · <a href="https://www.facebook.com/ads/library/?id=2348006345988785">2348006345988785</a> · <a href="https://www.facebook.com/ads/library/?id=1025177600611726">1025177600611726</a> · <a href="https://www.facebook.com/ads/library/?id=1186986507097653">1186986507097653</a> · <a href="https://www.facebook.com/ads/library/?id=1494748612579860">1494748612579860</a> · <a href="https://www.facebook.com/ads/library/?id=1514139780558115">1514139780558115</a> · <a href="https://www.facebook.com/ads/library/?id=1451704457073439">1451704457073439</a> · <a href="https://www.facebook.com/ads/library/?id=1878803663255458">1878803663255458</a> · <a href="https://www.facebook.com/ads/library/?id=1133891532730694">1133891532730694</a> · <a href="https://www.facebook.com/ads/library/?id=2111063136499289">2111063136499289</a> · <a href="https://www.facebook.com/ads/library/?id=2531337180609216">2531337180609216</a> · <a href="https://www.facebook.com/ads/library/?id=1878829156868946">1878829156868946</a> · <a href="https://www.facebook.com/ads/library/?id=1654078912586625">1654078912586625</a> · <a href="https://www.facebook.com/ads/library/?id=1662728045385875">1662728045385875</a> · <a href="https://www.facebook.com/ads/library/?id=1490265629655180">1490265629655180</a> · <a href="https://www.facebook.com/ads/library/?id=1904611070909719">1904611070909719</a> · <a href="https://www.facebook.com/ads/library/?id=1711053150554135">1711053150554135</a> · <a href="https://www.facebook.com/ads/library/?id=1138449775213487">1138449775213487</a> · <a href="https://www.facebook.com/ads/library/?id=29528949020069588">29528949020069588</a> · <a href="https://www.facebook.com/ads/library/?id=2126461771289262">2126461771289262</a> · <a href="https://www.facebook.com/ads/library/?id=1185889177105671">1185889177105671</a> · <a href="https://www.facebook.com/ads/library/?id=1132572906182548">1132572906182548</a> · <a href="https://www.facebook.com/ads/library/?id=2903106653399586">2903106653399586</a> · <a href="https://www.facebook.com/ads/library/?id=1182049868110970">1182049868110970</a> · <a href="https://www.facebook.com/ads/library/?id=2480199669177789">2480199669177789</a> · <a href="https://www.facebook.com/ads/library/?id=1463338165759928">1463338165759928</a> · <a href="https://www.facebook.com/ads/library/?id=1196665236635121">1196665236635121</a> · <a href="https://www.facebook.com/ads/library/?id=1498757702105944">1498757702105944</a> · <a href="https://www.facebook.com/ads/library/?id=1158476559960473">1158476559960473</a> · <a href="https://www.facebook.com/ads/library/?id=1114540781341594">1114540781341594</a> · <a href="https://www.facebook.com/ads/library/?id=4585934184974747">4585934184974747</a> · <a href="https://www.facebook.com/ads/library/?id=1898537707939211">1898537707939211</a> · <a href="https://www.facebook.com/ads/library/?id=1037186582744420">1037186582744420</a> · <a href="https://www.facebook.com/ads/library/?id=1494709429244492">1494709429244492</a> · <a href="https://www.facebook.com/ads/library/?id=1685797362957709">1685797362957709</a> · <a href="https://www.facebook.com/ads/library/?id=1113817994760850">1113817994760850</a> · <a href="https://www.facebook.com/ads/library/?id=1199508406081505">1199508406081505</a> · <a href="https://www.facebook.com/ads/library/?id=1120733094178480">1120733094178480</a> · <a href="https://www.facebook.com/ads/library/?id=1184513980919047">1184513980919047</a> · <a href="https://www.facebook.com/ads/library/?id=1692155639306765">1692155639306765</a> · <a href="https://www.facebook.com/ads/library/?id=1657245132761109">1657245132761109</a> · <a href="https://www.facebook.com/ads/library/?id=2171132016810789">2171132016810789</a> · <a href="https://www.facebook.com/ads/library/?id=1835412564169882">1835412564169882</a> · <a href="https://www.facebook.com/ads/library/?id=1187148037215464">1187148037215464</a> · <a href="https://www.facebook.com/ads/library/?id=1853193859202889">1853193859202889</a> · <a href="https://www.facebook.com/ads/library/?id=1700954538250557">1700954538250557</a> · <a href="https://www.facebook.com/ads/library/?id=1849480719533415">1849480719533415</a></div>
+        <div class="detail">⚠️ Basis: about 43 not loaded; groups come from copy matching, and image text (such as Live NBA Chat) is not counted.</div>
+        <div class="src">Sources: <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=257670834093707">Meta Ad Library · ArenaPlus (advertiser lock)</a></div>
+        <div class="impact"><span><b>Proposal (for Client X):</b> observe — see §02 card 2, §04 card 3, §03 card 4, §06 card 7.</span></div>
+      </div>
+
+      <div class="mcard" id="ad-02" style="border-top-color:#E89AAA">
+        <div class="top"><span class="logo" style="background:#E89AAA;width:26px;height:26px;font-size:10px">BP</span>
+          <div class="meta"><b>BingoPlus</b><span>11/18</span></div>
+          <span class="sev low">Low impact</span>
+        </div>
+        <h4>BingoPlus started 1 ad in window; <span class="hi">winner stories continue.</span></h4>
+        <div class="detail">5 loaded: one new "Pangarap ni Papa" winner story on 11/18; the two ALEX EALA LIVE ads (11/14) and two winner stories (11/11) continue. No Meta creative for the delay guarantee yet.</div>
+        <div class="detail"><b>In-window Library IDs:</b> <a href="https://www.facebook.com/ads/library/?id=1693579322282919">1693579322282919</a></div>
+        <div class="src">Sources: <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=100332105816384">Meta Ad Library · BingoPlus (advertiser lock)</a></div>
+        <div class="impact"><span><b>Proposal (for Client X):</b> observe — delay guarantee in §02 card 1.</span></div>
+      </div>
+
+      <div class="mcard" id="ad-03" style="border-top-color:#4F8C5C">
+        <div class="top"><span class="logo" style="background:#4F8C5C;width:26px;height:26px;font-size:10px">GZ</span>
+          <div class="meta"><b>GameZone</b><span>11/16-11/19</span></div>
+          <span class="sev mid">Mid impact</span>
+        </div>
+        <h4>GameZone started 14 ads; <span class="hi">12 are a new Vice Ganda welcome.</span></h4>
+        <div class="detail">37 loaded, 14 in window: 12 Vice Ganda ₱8,800 (Zero GCash/Maya Fees, No Agent Deductions, daily free Tongits up to 110k), 2 "Tara G!" MV.</div>
+        <div class="detail"><b>In-window Library IDs:</b> <a href="https://www.facebook.com/ads/library/?id=2121619598541246">2121619598541246</a> · <a href="https://www.facebook.com/ads/library/?id=1178429644860819">1178429644860819</a> · <a href="https://www.facebook.com/ads/library/?id=5643273339232004">5643273339232004</a> · <a href="https://www.facebook.com/ads/library/?id=1322774276613026">1322774276613026</a> · <a href="https://www.facebook.com/ads/library/?id=1479027104369430">1479027104369430</a> · <a href="https://www.facebook.com/ads/library/?id=1453492640314278">1453492640314278</a> · <a href="https://www.facebook.com/ads/library/?id=2653035988480343">2653035988480343</a> · <a href="https://www.facebook.com/ads/library/?id=2313587766129880">2313587766129880</a> · <a href="https://www.facebook.com/ads/library/?id=1138364582339777">1138364582339777</a> · <a href="https://www.facebook.com/ads/library/?id=2352030458914054">2352030458914054</a> · <a href="https://www.facebook.com/ads/library/?id=4654513478157025">4654513478157025</a> · <a href="https://www.facebook.com/ads/library/?id=4572142149665912">4572142149665912</a> · <a href="https://www.facebook.com/ads/library/?id=1888847222309782">1888847222309782</a> · <a href="https://www.facebook.com/ads/library/?id=1120246227286185">1120246227286185</a></div>
+        <div class="src">Sources: <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=872328479505097">Meta Ad Library · GameZone (advertiser lock)</a></div>
+        <div class="impact"><span><b>Proposal (for Client X):</b> observe — see §02 card 8.</span></div>
+      </div>
+
+      <div class="mcard" id="ad-04" style="border-top-color:#B89968">
+        <div class="top"><span class="logo" style="background:#B89968;width:26px;height:26px;font-size:10px">CP</span>
+          <div class="meta"><b>CasinoPlus</b><span>11/17-11/18</span></div>
+          <span class="sev low">Low impact</span>
+        </div>
+        <h4>CasinoPlus started 25 ads; <span class="hi">copy stays on the color game.</span></h4>
+        <div class="detail">About 35 at the top, 33 loaded; 25 new on 11/17-11/18, the 13 with readable copy say color game and real cash rewards and land on the site; still no 1.5% wording.</div>
+        <div class="detail"><b>In-window Library IDs:</b> <a href="https://www.facebook.com/ads/library/?id=1895538738528686">1895538738528686</a> · <a href="https://www.facebook.com/ads/library/?id=1439800221556055">1439800221556055</a> · <a href="https://www.facebook.com/ads/library/?id=1869954257511630">1869954257511630</a> · <a href="https://www.facebook.com/ads/library/?id=1103304709193540">1103304709193540</a> · <a href="https://www.facebook.com/ads/library/?id=1717735079872354">1717735079872354</a> · <a href="https://www.facebook.com/ads/library/?id=4382919431998750">4382919431998750</a> · <a href="https://www.facebook.com/ads/library/?id=2198576050760439">2198576050760439</a> · <a href="https://www.facebook.com/ads/library/?id=1537095268255698">1537095268255698</a> · <a href="https://www.facebook.com/ads/library/?id=1068143116230861">1068143116230861</a> · <a href="https://www.facebook.com/ads/library/?id=1151949027306521">1151949027306521</a> · <a href="https://www.facebook.com/ads/library/?id=1466039098929023">1466039098929023</a> · <a href="https://www.facebook.com/ads/library/?id=2613269585858785">2613269585858785</a> · <a href="https://www.facebook.com/ads/library/?id=1672130890970281">1672130890970281</a> · <a href="https://www.facebook.com/ads/library/?id=2630055830795945">2630055830795945</a> · <a href="https://www.facebook.com/ads/library/?id=1750631523071196">1750631523071196</a> · <a href="https://www.facebook.com/ads/library/?id=1161517559683850">1161517559683850</a> · <a href="https://www.facebook.com/ads/library/?id=2016639672361102">2016639672361102</a> · <a href="https://www.facebook.com/ads/library/?id=2697773757328659">2697773757328659</a> · <a href="https://www.facebook.com/ads/library/?id=1799120621376681">1799120621376681</a> · <a href="https://www.facebook.com/ads/library/?id=999190592663880">999190592663880</a> · <a href="https://www.facebook.com/ads/library/?id=2164146627806917">2164146627806917</a> · <a href="https://www.facebook.com/ads/library/?id=1615293076429529">1615293076429529</a> · <a href="https://www.facebook.com/ads/library/?id=1457081633064575">1457081633064575</a> · <a href="https://www.facebook.com/ads/library/?id=1445165307791914">1445165307791914</a> · <a href="https://www.facebook.com/ads/library/?id=1133878659235199">1133878659235199</a></div>
+        <div class="src">Sources: <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=103445969093285">Meta Ad Library · Casino Plus (advertiser lock)</a></div>
+        <div class="impact"><span><b>Proposal (for Client X):</b> observe — see §04 card 5.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec" id="timeline">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">Timeline · last two weeks</span>
+      <h2>Timeline (two weeks, newest first)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="tl">
+      <div class="trow"><span class="d">11/21</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">ArenaPlus</span><span class="desc">Meta: Cash Out and Parlay Arena feature-education ads (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/21</span><span class="dot blue"></span><span class="cat">Social</span><span class="br">PlayTime</span><span class="desc">Official X still says ₱2,980 + 1.5% unlimited cashback + 2%; #PTSabado angpao up to ₱100K (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/20</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">ArenaPlus</span><span class="desc">Meta: 78 ads started in one day; ₱100M NBA MVP Bracket ceremony; named KOL clips (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/20</span><span class="dot green"></span><span class="cat">Content</span><span class="br">OKBet</span><span class="desc">Vertical drama "OKAngels" episode 1 live (with OXIN Films) (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/20</span><span class="dot orange"></span><span class="cat">Regulator</span><span class="br">PAGCOR</span><span class="desc">Reopened the Casino Filipino privatization adviser tender; award still needs an executive order (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/19</span><span class="dot orange"></span><span class="cat">Risk</span><span class="br">ArenaPlus</span><span class="desc">Official advertiser runs one ad to arenaplussport.online (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/19</span><span class="dot green"></span><span class="cat">Partnership</span><span class="br">CasinoPlus</span><span class="desc">Manila Times: localized live games with Evolution (first reported by GGRAsia 11/17) (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/18</span><span class="dot green"></span><span class="cat">Product</span><span class="br">BingoPlus</span><span class="desc">GGRAsia reports October’s existing delay offer: eligible claims 100%, capped at ₱5,000 (W48 coverage update)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/18</span><span class="dot orange"></span><span class="cat">Results</span><span class="br">DigiPlus</span><span class="desc">Philstar: three-year shift to a gaming-as-a-service ecosystem (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/18</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">GameZone</span><span class="desc">Meta: new Vice Ganda welcome version with zero fees and no agent cut (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/17</span><span class="dot orange"></span><span class="cat">Regulator</span><span class="br">BSP</span><span class="desc">Consultation on amended money-service business rules (W48)</span><span class="wk">W48</span></div>
+      <div class="trow"><span class="d">11/15</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">GameZone</span><span class="desc">Meta: 4 new "Tara G!" MV ads, 3 landing on a music link page (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/15</span><span class="dot blue"></span><span class="cat">Social</span><span class="br">PlayTime</span><span class="desc">Official X still says ₱2,980 + 1.5% unlimited cashback + 2% slot return; the site says 3.5% (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/14</span><span class="dot green"></span><span class="cat">Partnership</span><span class="br">BingoPlus</span><span class="desc">Meta: ALEX EALA LIVE entertainment partner ad and tennis trivia for tickets (event 12/8) (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/14</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">CasinoPlus</span><span class="desc">Meta: 7 new ads headlined Enjoy the Moment, But Stay in Control; still no 1.5% wording (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/13</span><span class="dot orange"></span><span class="cat">Results</span><span class="br">PhilWeb</span><span class="desc">Q3 revenue ₱443.0M (+152.9%), net income ₱64.2M, platform business 63.5% (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/11</span><span class="dot orange"></span><span class="cat">Regulator</span><span class="br">PAGCOR</span><span class="desc">Advisory on an alleged National Database of Restricted Persons leak; PAGCOR-CERT verifying (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/11</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">ArenaPlus</span><span class="desc">Meta: Luis Manzano "SET A LIMIT, STICK TO IT" responsible-gambling ads (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/11</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">BingoPlus</span><span class="desc">Meta: 6 winner-story videos with "Enjoy within your limits" (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/09</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">ArenaPlus</span><span class="desc">Meta: 117 ads started in one day: welcome ₱8,100, daily, weekly, 40% first deposit; one says 5% daily rebate (W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">11/05</span><span class="dot orange"></span><span class="cat">Regulator</span><span class="br">CoA</span><span class="desc">PAGCOR 2025 audit: licensed sites reachable or taking bets from abroad (W46 window, added in W47)</span><span class="wk">W47</span></div>
+      <div class="trow"><span class="d">10/02</span><span class="dot"></span><span class="cat">Rule</span><span class="br">BSP</span><span class="desc">Payment-integrity draft comment deadline (52 days ago); no formal circular seen</span><span class="wk">W38→W45</span></div>
+      <div class="trow"><span class="d">09/30</span><span class="dot"></span><span class="cat">Regulator</span><span class="br">PAGCOR</span><span class="desc">B2B accreditation grace period ended (54 days ago); no further extension, no delisting seen</span><span class="wk">W30→W45</span></div>
+      <div class="trow"><span class="d">07/01</span><span class="dot"></span><span class="cat">Regulator</span><span class="br">PAGCOR</span><span class="desc">Minimum guarantee fee phase 1 in force; phase 2 steps up 2027/01/01 (39 days away)</span><span class="wk">W27→W45</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="implications">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">Implications · Threats / Opportunities</span>
+      <h2>Implications (threats / opportunities)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="impl-meth">
+      <h6>Entry parameters (all internal estimates)</h6>
+      <ul>
+        <li><b>ARPU anchored at ₱805, with room to revise down:</b>Carried from W46: Maybank estimates DigiPlus spend per active user at about ₱805 a month; the entry model uses ₱805 as base, ₱1,250 as the optimistic case and ₱725 as the conservative case. No new ARPU data this issue.</li>
+        <li><b>Acquisition cost and promo spend:</b>ArenaPlus started 181 ads in a week and GameZone's welcome scaled up again, so the leader shows no sign of easing acquisition spend; the conservative case still assumes higher acquisition cost.</li>
+        <li><b>Player scale reference:</b>Carried from W46: DigiPlus Q3 MAU 5.9M.</li>
+        <li><b>Rebate caps follow regulation:</b>Cash rebates on bets or deposits 1.5% (casino tables and arcade-type games excluded); cash back on net losses 15%.</li>
+        <li><b>Creative-level limit:</b>ASC Circular 2026-008, in force since 2026/06/24, bars ads from showing or mentioning casino games and equipment.</li>
+        <li><b>Deadlines:</b>The B2B accreditation grace ended 9/30, 54 days ago, with no decommission list public; BSP comments closed 10/2, 52 days ago, with no formal circular seen; MGF phase 2 starts 2027/01/01, 39 days away.</li>
+      </ul>
+    </div>
+    <div class="impl">
+      <div class="col threat"><h5><span class="dot"></span>Threats<span class="en">Threats</span></h5><ul>
+        <li><b>The leader now promises payout times.</b>BingoPlus compensates late payouts up to ₱5,000. <em>Cost of inaction (internal estimate): not quantified; if players start comparing payout times, having no public figure puts us behind.</em></li>
+        <li><b>The leader is running layered rewards and big prizes harder.</b>ArenaPlus: 181 ads in a week and a ₱100M bracket prize. <em>Cost of inaction (internal estimate): the W45 estimate carries, not measured this week: new-player conversion may be 10-20% lower.</em></li>
+        <li><b>Look-alike domain risk.</b>An unofficial-looking domain appeared under an official advertiser. <em>Cost of inaction: not quantified; fraud on look-alike sites lowers trust in licensed operators as a whole.</em></li>
+        <li><b>Content moat.</b>CasinoPlus and Evolution on localized live games. <em>Cost of inaction: not quantified; an exclusivity window would keep the same content from us.</em></li>
+      </ul></div>
+      <div class="col opp"><h5><span class="dot"></span>Opportunities<span class="en">Opportunities</span></h5><ul>
+        <li><b>Measure and publish payout times</b>(internal estimate ~₱0-₱20K / one-off). Measure for a week, publish on landing pages once stable. <em>Reminder: no compensation promise; figures must be verifiable.</em></li>
+        <li><b>Audit ad accounts and landing domains</b>(zero cost). Account permissions, a landing-domain allowlist, and the official domain list in support scripts.</li>
+        <li><b>Bring fee notes forward</b>(internal estimate ~₱10K-₱30K redesign / one-off). State fees plainly where they exist; do not claim "zero".</li>
+        <li><b>Publish rollover multiples with worked examples</b>(internal estimate ~₱30K-₱80K / one-off, carried from W46). <em>Reminder: examples must match the terms word for word.</em></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="fcard">
+      <h5>Methodology + sources</h5>
+      <p>8-brand watchlist plus industry, regulatory and legislative moves. W48 follows the layout in use since W46: events are collected first (compared with the prior issue’s event baseline) and Meta serves as corroboration only; §02-§06 hold one event per card. Card 1 comes from GGRAsia; cards 2-4, 7 and 8 from the Meta Ad Library; card 5 from GGRAsia and the Manila Times; card 6 from OKBet's official X; card 9 from Philstar; card 10 from the Inquirer.</p>
+      <p><b>✅ Meta Ad Library snapshot:</b> read 2026-11-23 (about 04:15-04:45 UTC), locked to official advertiser IDs, country PH, active ads. ArenaPlus about 350 at the top, 307 loaded (181 in window); CasinoPlus about 35, 33 loaded (25 in window); GameZone 37 loaded (14 in window); BingoPlus 5 loaded (1 in window). Per-ad IDs are in the appendix ad cards.</p>
+      <p><b>⚠️ Images:</b> no ad images were captured this issue (scheduled run, no download approval), so ad-copy excerpts are used; creatives showing real endorsers (Vice Ganda, KOLs) are not captured in any case.</p>
+      <p><b>⚠️ Site checks:</b> Chrome exits from Armenia. BingoPlus and ArenaPlus return restrict access, GameZone a blank page; CasinoPlus returns Access Restricted; Bet88 returns a security-check page (not bypassed); OKBet's rewards centre shows no promotions. These are region limits and protection, not scraping failures; Firecrawl was not run this issue (it only runs under the local launchd). PlayTime is locked, so only its official X was read.</p>
+      <p><b>✅ Source canonical check:</b> two GGRAsia pieces, the Manila Times, aseangaming and Philstar were opened in Chrome; Philstar redirected from philstar.com to the www version, whose canonical is the www URL now used in the text; the others did not redirect. Link text uses the page title. X posts come from the daily-monitor snapshot and were not opened one by one in the browser.</p>
+      <p><b>⚠️ Social signals:</b> OKBet, PT Gaming and Bet88 official X read (daily-monitor snapshot); Reddit, Threads and public Facebook groups were not sampled; other cards are marked single-channel.</p>
+      <p>Running-state anchors (anchor-table basis): the B2B accreditation grace ended 9/30, 54 days ago; BSP comments closed 10/2, 52 days ago; MGF phase 2 starts 2027/01/01, 39 days away; CasinoPlus 1.5% counted from its 2026-07-31 expiry; sports gap counted from 2026-07-19; CasinoPlus fine counted from 2026-08-24, no change in window. Week counts follow the clock_check table.</p>
+      <p>Trigger signals and adoption: Philippine daily-monitor HITs in the past 7 days were the 11/17 and 11/18 Q5c runs (ArenaPlus HEAVY HANDS, Live NBA Chat) and an 11/18 weak Q1 hit (BSP MSB), plus a look-alike domain observation on 11/19-11/21. HEAVY HANDS and GameZone's "Tara G!" were covered in W47 and HEAVY HANDS copy is absent from this issue's loaded sample, so no repeat card; Live NBA Chat folds into card 3; BSP MSB becomes card 10; the domain observation becomes card 7 because this issue read a second such ad in the official advertiser sample; OKAngels was under observation in daily monitoring and gets a card because the premiere is live. PAGCOR's reopened Casino Filipino adviser tender goes into the timeline and the five business questions only.</p>
+      <p>Data window: 11/16-11/23 look-back, 11/23-11/30 look-ahead.</p>
+      <div class="srcs"><span><i class="ok"></i>Meta Ad Library 11/23<em>ArenaPlus, BingoPlus, GameZone, CasinoPlus official advertisers</em></span><span><i class="ok"></i>GGRAsia / Manila Times / Philstar / aseangaming / Inquirer<em>delay guarantee, Evolution partnership, DigiPlus three-year goal, PAGCOR tender, BSP draft</em></span><span><i class="ok"></i>OKBet / PT Gaming / Bet88 official X (daily-monitor snapshot)</span><span><i></i>⚠️ DigiPlus, CasinoPlus and Bet88 onsite pages need a Philippine IP; source list is a draft, coverage unconfirmed</span></div>
+    </div>
+    <div class="fcard">
+      <h5>Next issue (W49 · 2026-11-30) tracking list</h5>
+      <ol><li><span class="n">1</span>BingoPlus delay-guarantee app terms: eligibility, form of compensation; whether ArenaPlus and GameZone follow</li><li><span class="n">2</span>ArenaPlus ₱100M bracket rules and payout; whether the 5% ad was removed</li><li><span class="n">3</span>Ownership of arenaplussport.online against PAGCOR's registered-domain list</li><li><span class="n">4</span>Scope of GameZone's zero fees and rules for the 110k tournaments</li><li><span class="n">5</span>CasinoPlus × Evolution new game names, launch dates and exclusivity</li><li><span class="n">6</span>BSP money-service draft text and deadline</li><li><span class="n">7</span>Whether PAGCOR's licensed-platform ID app launches in December; DigiPlus, CasinoPlus and Bet88 onsite pages (Philippine IP needed)</li></ol>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <span><b>COMPETITOR // BRIEF</b> · 2026-W48 · PH iGaming · 8-brand watchlist</span>
+    <span>Data window 11/16-11/23 look-back · 11/23-11/30 look-ahead</span>
+  </div>
+</div>
+</div>
+
+<script>
+const RADAR_LABELS = ['BRAND','UX','CONTENT','PRICING','RETENTION','REACH'];
+const RADAR_LABELS_ZH = ['','','','','',''];
+
+const BRANDS = {
+  bingoplus:  { name:'BingoPlus',           color:'#E89AAA', scores:[83,75,86,70,78,85] },
+  arenaplus:  { name:'ArenaPlus',           color:'#2A5FAA', scores:[60,70,70,65,60,75] },
+  gamezone:   { name:'GameZone',            color:'#4F8C5C', scores:[35,70,65,75,70,50] },
+  casinoplus: { name:'CasinoPlus',          color:'#B89968', scores:[75,70,75,60,70,60] },
+  okbet:      { name:'OKBet / OKGames',     color:'#D86B27', scores:[50,60,60,60,60,60] },
+  bet88:      { name:'Bet88',               color:'#C2272D', scores:[50,60,65,60,65,55] },
+  playtime:   { name:'PlayTime / PT Gaming',color:'#4A4FB8', scores:[85,70,70,65,70,65] },
+  okadaplay:  { name:'OKADA PLAY',          color:'#8B7355', scores:[32,25,30,25,20,50] }
+};
+let selfId = 'playtime';
+let vsId = 'gamezone';
+const cx=160, cy=160, R=130;
+const angle = i => (Math.PI*2*i)/6 - Math.PI/2;
+
+function ringPolygon(rr){
+  return Array.from({length:6},(_,i)=>`${cx+rr*Math.cos(angle(i))},${cy+rr*Math.sin(angle(i))}`).join(' ');
+}
+function polyPoints(values){
+  return values.map((v,i)=>{const r=(v/100)*R;return `${cx+r*Math.cos(angle(i))},${cy+r*Math.sin(angle(i))}`;}).join(' ');
+}
+function labelPos(i,off=22){
+  const x = cx + (R+off)*Math.cos(angle(i));
+  const y = cy + (R+off)*Math.sin(angle(i)) + 4;
+  return {x,y};
+}
+
+function initRadar(){
+  const ringsG = document.getElementById('rings');
+  [1,.75,.5,.25].forEach((s,i)=>{
+    const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    p.setAttribute('points',ringPolygon(R*s));
+    p.setAttribute('fill', i===0 ? 'rgba(255,255,255,.04)' : 'none');
+    p.setAttribute('stroke','rgba(255,255,255,.18)');
+    ringsG.appendChild(p);
+  });
+  const axesG = document.getElementById('axes');
+  for(let i=0;i<6;i++){
+    const x=cx+R*Math.cos(angle(i)), y=cy+R*Math.sin(angle(i));
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',x);l.setAttribute('y2',y);
+    l.setAttribute('stroke','rgba(255,255,255,.1)');
+    axesG.appendChild(l);
+  }
+  const labG = document.getElementById('labels');
+  RADAR_LABELS.forEach((lbl,i)=>{
+    const p=labelPos(i,18);
+    const t1=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t1.setAttribute('x',p.x);t1.setAttribute('y',p.y-6);t1.setAttribute('text-anchor','middle');
+    t1.setAttribute('fill','#fff');t1.setAttribute('font-size','11');t1.setAttribute('font-weight','800');
+    t1.textContent=lbl;
+    labG.appendChild(t1);
+    const t2=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t2.setAttribute('x',p.x);t2.setAttribute('y',p.y+6);t2.setAttribute('text-anchor','middle');
+    t2.setAttribute('fill','rgba(255,255,255,.6)');t2.setAttribute('font-size','9');
+    t2.textContent=RADAR_LABELS_ZH[i];
+    labG.appendChild(t2);
+  });
+  const selfSel = document.getElementById('selfsel');
+  Object.entries(BRANDS).forEach(([id,d])=>{
+    const opt = document.createElement('option');
+    opt.value = id; opt.textContent = d.name;
+    if(id===selfId) opt.selected = true;
+    selfSel.appendChild(opt);
+  });
+  selfSel.addEventListener('change', e => { selfId = e.target.value; render(); });
+
+  const vsbtns = document.getElementById('vsbtns');
+  Object.entries(BRANDS).forEach(([id,d])=>{
+    const b = document.createElement('button');
+    b.dataset.id = id;
+    b.innerHTML = `<i style="background:${d.color}"></i>${d.name}`;
+    if(id===vsId) b.classList.add('active');
+    b.onclick = () => {
+      vsId = id;
+      document.querySelectorAll('#vsbtns button').forEach(x => x.classList.toggle('active', x.dataset.id===id));
+      render();
+    };
+    vsbtns.appendChild(b);
+  });
+
+  render();
+}
+function render(){
+  const self = BRANDS[selfId];
+  const vs = BRANDS[vsId];
+  const polySelf = document.getElementById('polySelf');
+  const polyVs = document.getElementById('polyVs');
+  polySelf.setAttribute('points', self.closed ? '' : polyPoints(self.scores));
+  polyVs.setAttribute('points', vs.closed ? '' : polyPoints(vs.scores));
+  polyVs.setAttribute('fill', vs.closed ? 'none' : vs.color);
+  polyVs.setAttribute('stroke', vs.closed ? 'none' : vs.color);
+  document.getElementById('legendSelf').textContent='Baseline · '+self.name;
+  document.getElementById('legendVs').textContent=vs.name;
+  document.getElementById('legendVsColor').style.background=vs.closed?'#555':vs.color;
+  const grid = document.getElementById('radarGrid');
+  grid.innerHTML='';
+  RADAR_LABELS.forEach((lbl,i)=>{
+    const sv = self.closed ? 'N/A' : self.scores[i];
+    const vv = vs.closed ? 'N/A' : vs.scores[i];
+    const lead = (!self.closed && !vs.closed && vs.scores[i] > self.scores[i]);
+    grid.innerHTML += `<span>${lbl}</span><span>${sv}</span><span>vs</span><span style="color:${lead?'var(--neg)':'var(--pos)'}">${vv}</span>`;
+  });
+}
+initRadar();
+</script>
+</body>
+</html>

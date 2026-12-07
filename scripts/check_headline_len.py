@@ -31,6 +31,10 @@ CAP_CN = {'lead': 61, 'signal': 34, 'col': 21, 'xpulse': 34}
 #   旧值 18（=36 字元）把 50-56 字元标题判成「两行饱满」，线上实际末行只剩 12-22%（W40 EN 5 个孤行）
 CAP_EN = {'lead': 62, 'signal': 34, 'col': 22, 'xpulse': 34}
 MAX_LINES = {'lead': 1, 'signal': 2, 'col': 2, 'xpulse': 2}
+# col2 / col1：区块只有 2 张或 1 张卡时的实际卡宽（见 check() 内说明、_design-notes §7.27）
+for _c in (CAP_CN, CAP_EN):
+    _c['col2'] = _c['signal']; _c['col1'] = _c['lead']
+MAX_LINES.update({'col2': 2, 'col1': 2})
 MIN_LAST_FILL = 0.38  # 末行至少要填满这个比例，否则算孤行
 
 
@@ -66,8 +70,14 @@ def check(path: Path) -> int:
         for x in re.findall(r'<h4>(.+?)</h4>', xp.group(1), re.DOTALL):
             rows.append(('xpulse', txt(x)))
         c = c[:xp.start()] + c[xp.end():]
-    for x in re.findall(r'<div class="card[^"]*">.*?<h4>(.+?)</h4>', c, re.DOTALL):
-        rows.append(('col', txt(x)))
+    # 2026-12-07（W49）：.grid-auto 是 repeat(auto-fit, minmax(340px, 1fr))，卡数决定卡宽——
+    #   >=3 张 → 三栏 318px（col）；刚好 2 张 → 两栏 504px（与 signal 同宽，记 col2）；只有 1 张 → 整行约 1050px（记 col1）。
+    #   W49 §3、§8 各 2 张卡，标题吃 col 的 318px 门槛被判「两行饱满」，线上实测是单行加末行 6–9% 的孤行。
+    for sec in re.split(r'(?=<section class="section")', c):
+        hs = re.findall(r'<div class="card[^"]*">.*?<h4>(.+?)</h4>', sec, re.DOTALL)
+        kind = 'col' if ('grid-auto' not in sec or len(hs) >= 3) else ('col2' if len(hs) == 2 else 'col1')
+        for x in hs:
+            rows.append((kind, txt(x)))
 
     bad = []
     for kind, s in rows:

@@ -826,6 +826,24 @@ W40 推上线后实测（viewport 1286px、col 卡宽 330px）：EN 5 个 col �
 |---|---|---|
 | col（330px） | ≤ 44 字元（建议 ≤ 41 留余量） | 60–88 字元 |
 
+### 7.27 区块只有 2 张或 1 张卡时，卡宽不是 318px（2026-12-07 W49 线上实测）
+
+**问题**：W49 推上线后实测，§3、§8 各只有 2 张卡，CN 3 个、EN 3 个标题是「单行加末行 6–25%」的孤行，`check_headline_len.py` 却全判合格。
+
+**根因**：`.grid-auto` 是 `repeat(auto-fit, minmax(340px, 1fr))`，卡数决定卡宽，脚本却一律用三栏的 318px 门槛：
+
+| 区块内卡数 | 实际排法 | 卡宽（viewport 1163 / 1317） | 标题长度比照 |
+|---|---|---|---|
+| ≥ 3 张 | 三栏 | 318 / 330px | col：CN ≤ 21 或 29–42 当量；EN ≤ 44 或 60–88 字元 |
+| 刚好 2 张 | 两栏 | 504 / 522px | signal：CN ≤ 34 或 47–68 当量；EN ≤ 68 或 94–136 字元 |
+| 只有 1 张 | 整行 | 约 1050px | lead：CN ≤ 61 当量；EN ≤ 124 字元（单行为佳） |
+
+所以「30–40 当量两行饱满」的标题放进 2 张卡的区块，会变成一行多一点。**写标题前先数该区块有几张卡**；砍卡、补卡让区块跨过 2↔3 张时，该区块所有标题都要重量。
+
+**修正（2026-12-07）**：脚本按 `<section>` 数卡，2 张记 `col2`（吃 signal 容量）、1 张记 `col1`（吃 lead 容量）。回放 W49 修前版本可抓到这批孤行。🌍 市场变化同样适用（最多 3 张，常见 2 张）。
+
+**W49 实测合格的写法**（504px 卡宽单行）：CN「InfernoPlay 接上聚合商 QTech，后者上周刚获 PAGCOR 认证。」；EN「GAMRS launches GELERT to block illegal gambling payments.」（57 字元，末行 86%）、「InfernoPlay signs with QTech a week after its PAGCOR accreditation.」（66 字元，94%，已贴近上限）。
+
 ### 7.26 卡片配图（2026-11-15 W46 起，Reagan 同意）
 
 1. **新闻卡**：用原文的 og:image，存成 480×270 WebP（品质 55–72），放 `assets/YYYY-Www/` 与 `docs/assets/YYYY-Www/`，相对路径引用；图下标「图：媒体名」（EN：`Image: 媒体名`）。build 脚本的 `IMGS`（url → 档名、来源）负责接卡。

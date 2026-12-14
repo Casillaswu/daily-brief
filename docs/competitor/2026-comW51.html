@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>竞品周报 · 2026-W51 · 菲律宾 iGaming</title>
+<style>
+:root{
+  --ink:#1f1d1a; --ink-2:#4a4742; --ink-3:#8a857d;
+  --paper:#fff; --paper-2:#f7f5f1;
+  --rule:#d9d4cb; --rule-2:#ebe6dd;
+  --hi:#fff3a6;
+  --pos:#c9e4cf; --pos-ink:#2f6b3b;
+  --neu:#e1dfd9; --neu-ink:#5b574e;
+  --neg:#f1c9c5; --neg-ink:#8a3a33;
+  --warn:#fce8c2; --warn-ink:#8a5f1a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{-webkit-text-size-adjust:100%;}
+html{scroll-behavior:smooth;}
+body{
+  background:#f0eee9;
+  font-family:Arial,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);min-height:100vh;font-size:13px;line-height:1.65;
+}
+a{color:inherit;}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;}
+.hi{background:var(--hi);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.shell{max-width:1320px;margin:0 auto;background:#fff;}
+
+.mast{background:#1f1d1a;color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.mast .mark{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.3em;border:1px solid rgba(255,255,255,.4);padding:6px 10px;flex:none;}
+.mast .ttl{flex:1;min-width:200px;}
+.mast .ttl h1{font-size:22px;font-weight:800;letter-spacing:-.01em;}
+.mast .ttl .sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;}
+.mast .logos{display:flex;gap:5px;flex:none;flex-wrap:wrap;}
+.mast .lang{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px;flex:none;}
+.mast .lang a,.mast .lang button{border:none;background:none;cursor:pointer;padding:5px 12px;border-radius:99px;color:rgba(255,255,255,.7);font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-decoration:none;line-height:1;}
+.mast .lang .active{background:#fff;color:var(--ink);}
+.logo{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid rgba(0,0,0,.06);flex:none;}
+.logo.closed{opacity:.4;text-decoration:line-through;}
+
+.subnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:11px;}
+.subnav b{color:var(--ink-3);letter-spacing:.16em;margin-right:6px;}
+.subnav a{color:var(--ink-2);text-decoration:none;padding:4px 10px;border:1px solid var(--rule);border-radius:99px;transition:all .15s;}
+.subnav a:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+.body{padding:8px 32px 32px;}
+
+.sec{margin-top:32px;scroll-margin-top:60px;}
+.sec-lbl{margin-bottom:10px;}
+.sec-lbl .chip{background:var(--ink);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:.06em;margin-right:8px;}
+.sec-lbl .en{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:700;}
+.sec-lbl h2{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:8px;}
+.sec-lbl .rule{height:2px;background:var(--ink);margin-top:10px;}
+.sec-deck{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.7;}
+
+.exec{margin-top:24px;}
+.exec h3{font-size:30px;font-weight:800;letter-spacing:-.015em;line-height:1.4;max-width:90%;}
+.exec h3 .line{display:block;}
+.exec h3 .line + .line{margin-top:6px;}
+.exec p.deck{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin-top:18px;max-width:80%;}
+.exec p.deck b{color:var(--ink);}
+.exec p.deck + p.deck{margin-top:12px;}
+.exec p.deck em{font-style:normal;color:var(--ink-3);font-size:11.5px;}
+.exec .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+.exec .axis{border-left:3px solid var(--ink);padding:8px 14px;font-size:12px;color:var(--ink-2);line-height:1.7;}
+.exec .axis b{color:var(--ink);display:block;margin-bottom:2px;}
+
+.kpi{margin-top:14px;border:1px solid var(--ink);display:grid;grid-template-columns:minmax(170px,1.2fr) .8fr .8fr 1.1fr 1fr 1.5fr;}
+.kpi .head{background:var(--paper-2);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-3);text-transform:uppercase;font-weight:800;border-bottom:2px solid var(--ink);padding:12px;}
+.kpi .cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 12px;font-size:12px;line-height:1.6;}
+.kpi .cell:nth-child(6n){border-right:none;}
+.kpi .name{display:flex;align-items:flex-start;gap:10px;flex-direction:column;}
+.kpi .name b{font-size:13px;display:block;}
+.kpi .name .grp{font-size:10px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;letter-spacing:.05em;display:block;margin-top:1px;}
+.kpi .name .status{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:800;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace;display:inline-block;margin-top:5px;}
+.kpi .name .status-hot{background:#1f1d1a;color:#fff;}
+.kpi .name .status-active{background:#fbe3b3;color:#8a5f1a;}
+.kpi .name .status-alert{background:var(--neg);color:var(--neg-ink);}
+.kpi .name .status-cold{background:#d6e4f0;color:#2A5FAA;}
+.kpi .name .status-closed{background:#2b2b2b;color:#bbb;}
+.kpi .cell.closed{color:var(--ink-3);font-style:italic;}
+.kpi .big{font-weight:800;font-size:16px;}
+.trend{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:3px;font-size:10.5px;font-weight:700;}
+.trend.up{background:var(--pos);color:var(--pos-ink);}
+.trend.down{background:var(--neg);color:var(--neg-ink);}
+.trend.flat{background:var(--neu);color:var(--neu-ink);}
+.trend.new{background:#1f1d1a;color:#fff;}
+.bar{height:8px;background:var(--rule-2);border-radius:2px;overflow:hidden;margin-top:6px;}
+.bar > i{display:block;height:100%;}
+.sev{padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;}
+.sev.high{background:var(--neg);color:var(--neg-ink);}
+.sev.mid{background:var(--neu);color:var(--neu-ink);}
+.sev.low{background:var(--pos);color:var(--pos-ink);}
+
+.strat{margin-top:14px;background:#1f1d1a;color:#fff;padding:26px 30px;}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;}
+.qa{display:grid;grid-template-columns:auto 1fr;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);}
+.qa.full{grid-column:1/-1;}
+.qa .q{font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.55);font-weight:700;text-transform:uppercase;white-space:nowrap;}
+.qa .q .qchip{display:inline-block;background:rgba(255,255,255,.12);color:#fff;padding:3px 8px;border-radius:3px;font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:11.5px;letter-spacing:.06em;margin-bottom:5px;}
+.qa .a{font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.92);}
+.qa .a b{color:#fff;}
+.qa .a p{margin-bottom:6px;}
+.qa .src{display:block;color:rgba(255,255,255,.45);font-size:10.5px;margin-top:6px;}
+.qa .src a{color:rgba(255,255,255,.6);}
+
+.radar{margin-top:14px;background:#1f1d1a;color:#fff;padding:24px;}
+.radar-formula{background:rgba(255,255,255,.05);padding:14px 16px;margin-bottom:14px;border-radius:4px;}
+.radar-formula h6{font-size:11px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;}
+.radar-formula table{width:100%;font-size:11.5px;color:rgba(255,255,255,.85);border-collapse:collapse;}
+.radar-formula td{padding:4px 8px;vertical-align:top;}
+.radar-formula td:first-child{font-weight:800;font-family:ui-monospace,Menlo,monospace;color:#fff;white-space:nowrap;width:130px;}
+.radar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.radar-head .lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:800;margin-bottom:4px;}
+.radar-head .sub{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.55;}
+.radar-head .self-pick{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.radar-head .self-pick .pick-lbl{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:800;}
+.vssel{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 32px 9px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><path d='M2 4 L5 7 L8 4' fill='none' stroke='white' stroke-width='1.5'/></svg>");background-repeat:no-repeat;background-position:right 10px center;}
+.vssel option{background:#1f1d1a;color:#fff;}
+.vsbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.vsbtns button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:4px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;}
+.vsbtns button:hover{background:rgba(255,255,255,.18);}
+.vsbtns button.active{background:#fff;color:var(--ink);}
+.vsbtns button i{display:inline-block;width:10px;height:10px;border-radius:50%;}
+.radar-body{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;}
+.radar-body .grid{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px 16px;font-size:12.5px;}
+.radar-body .grid span:nth-child(4n+1),.radar-body .grid span:nth-child(4n+3){color:rgba(255,255,255,.55);font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;}
+.radar-body .grid span:nth-child(4n+2),.radar-body .grid span:nth-child(4n+0){font-weight:700;}
+.radar-body .legend{display:flex;gap:18px;margin-top:18px;font-size:11.5px;}
+.radar-body .legend span{display:inline-flex;align-items:center;gap:6px;}
+.radar-body .legend i{width:12px;height:12px;display:inline-block;border-radius:2px;}
+.radar svg{width:100%;max-width:380px;display:block;margin:0 auto;}
+.radar-note{margin-top:12px;background:rgba(255,255,255,.05);border-left:3px solid rgba(255,255,255,.4);padding:10px 14px;font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.65;}
+.radar-note b{color:#fff;}
+
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-top:14px;}
+.mcard{border:1px solid var(--rule);border-top-width:4px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:9px;scroll-margin-top:60px;}
+.mcard .top{display:flex;align-items:center;gap:8px;}
+.mcard .top .meta{flex:1;}
+.mcard .top .meta b{font-size:12px;font-weight:700;display:block;}
+.mcard .top .meta span{font-size:10px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;}
+.mcard h4{font-size:14px;font-weight:700;line-height:1.5;}
+.mcard .detail{font-size:12px;line-height:1.7;color:var(--ink-2);}
+.mcard table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px;}
+.mcard table th{text-align:left;padding:4px 6px;font-weight:800;color:var(--ink-3);border-bottom:1px solid var(--rule);}
+.mcard table td{padding:5px 6px;border-bottom:1px solid var(--rule-2);vertical-align:top;}
+.mcard .warn{padding:8px 12px;background:var(--warn);border-left:3px solid var(--warn-ink);font-size:11.5px;color:var(--warn-ink);line-height:1.6;}
+.mcard .warn b{color:var(--warn-ink);}
+.mcard .social{padding:7px 12px;background:var(--paper-2);border-left:3px solid var(--ink-3);font-size:11px;color:var(--ink-2);line-height:1.6;}
+.mcard .src{font-size:11px;color:var(--ink-3);line-height:1.6;}
+.mcard .src a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--ink-3);}
+.mcard .impact{margin-top:auto;padding-top:8px;border-top:1px dashed var(--rule);font-size:11px;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;}
+.mcard .impact b{color:var(--ink);font-weight:700;}
+
+.tl{background:#fff;border:1px solid var(--rule);padding:4px 22px;margin-top:14px;}
+.trow{display:grid;grid-template-columns:80px 18px 90px 130px 1fr 60px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule-2);font-size:12.5px;}
+.trow:last-child{border-bottom:none;}
+.trow .d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-2);font-weight:700;}
+.trow .dot{width:10px;height:10px;border-radius:50%;justify-self:center;box-shadow:0 0 0 3px rgba(0,0,0,.06);}
+.trow .dot.warn{background:var(--neg-ink);}
+.trow .dot.pink{background:#c96442;}
+.trow .dot.blue{background:#2A5FAA;}
+.trow .dot.green{background:var(--pos-ink);}
+.trow .cat{font-family:ui-monospace,Menlo,monospace;background:var(--rule-2);color:var(--ink-2);padding:3px 8px;border-radius:3px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-align:center;}
+.trow .br{font-weight:800;font-size:12.5px;color:var(--ink);}
+.trow .desc{color:var(--ink-2);line-height:1.55;}
+.trow .wk{font-family:ui-monospace,Menlo,monospace;color:var(--ink-3);font-size:10.5px;text-align:right;}
+.tl-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--ink-2);}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px;}
+.tl-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+.impl-meth{margin-top:14px;background:var(--paper-2);border-left:3px solid var(--ink);padding:14px 18px;font-size:12px;line-height:1.75;color:var(--ink-2);}
+.impl-meth h6{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:.06em;margin-bottom:6px;}
+.impl-meth b{color:var(--ink);}
+.impl-meth ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-direction:column;gap:6px;}
+.impl-meth li{padding-left:14px;position:relative;}
+.impl-meth li::before{content:"·";position:absolute;left:2px;color:var(--ink-3);font-weight:800;}
+.impl{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl .col{background:#fff;border:1px solid var(--rule);border-top:4px solid;padding:22px 24px 24px;}
+.impl .col.threat{border-top-color:var(--neg-ink);}
+.impl .col.opp{border-top-color:var(--pos-ink);}
+.impl .col h5{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:18px;}
+.impl .col h5 .dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none;}
+.impl .col.threat h5 .dot{background:var(--neg-ink);}
+.impl .col.opp h5 .dot{background:var(--pos-ink);}
+.impl .col h5 .en{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.18em;color:var(--ink-3);font-weight:800;text-transform:uppercase;}
+.impl .col ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;}
+.impl .col li{display:block;padding:14px 16px;background:var(--paper-2);border-left:3px solid;font-size:12.5px;line-height:1.8;color:var(--ink-2);}
+.impl .col.threat li{border-left-color:var(--neg-ink);}
+.impl .col.opp li{border-left-color:var(--pos-ink);}
+.impl .col li b{color:var(--ink);}
+.impl .col li em{display:block;margin-top:6px;font-size:10.5px;color:var(--ink-3);font-style:normal;font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em;}
+
+.footer{margin-top:32px;display:grid;grid-template-columns:1.6fr 1fr;gap:14px;}
+.fcard{background:#fff;border:1px solid var(--rule);padding:20px 22px;}
+.fcard h5{font-size:13px;font-weight:800;margin-bottom:8px;}
+.fcard p{font-size:12px;line-height:1.75;color:var(--ink-2);margin-bottom:10px;}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 22px;align-items:start;}
+.srcs span{position:relative;display:block;padding-left:16px;font-size:11.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty;}
+.srcs i{position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%;}
+.srcs i.ok{background:var(--pos-ink);}
+.srcs i.partial{background:#c96442;}
+.srcs em{color:var(--ink-3);font-size:10px;font-style:normal;}
+.fcard ol{padding:0;list-style:none;}
+.fcard ol li{font-size:12px;line-height:1.75;color:var(--ink-2);padding:5px 0;display:flex;gap:8px;}
+.fcard ol li .n{color:#c96442;font-weight:700;font-family:ui-monospace,Menlo,monospace;flex:none;}
+.colophon{margin-top:24px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;flex-wrap:wrap;gap:8px;}
+.colophon b{color:var(--ink);letter-spacing:.16em;}
+
+@media (max-width:1023px){
+  .body{padding:8px 24px 28px;}
+  .mast{padding:18px 24px;}
+  .subnav{padding:8px 24px;font-size:10.5px;}
+  .kpi{grid-template-columns:1fr;}
+  .kpi .head{display:none;}
+  .kpi .cell{border-right:none;display:grid;grid-template-columns:120px 1fr;gap:8px;}
+  .kpi .cell::before{content:attr(data-lbl);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:800;}
+  .kpi .cell:nth-child(6n+1)::before{display:none;}
+  .kpi .name{grid-column:1/-1;}
+  .radar-body{grid-template-columns:1fr;}
+  .impl{grid-template-columns:1fr;gap:18px;}
+  .footer{grid-template-columns:1fr;}
+  .qa-grid{grid-template-columns:1fr;}
+  .qa.full{grid-column:auto;}
+  .trow{grid-template-columns:60px 14px 80px 1fr;grid-template-areas:"d dot cat br" "d dot cat desc";gap:6px 10px;}
+  .trow .d{grid-area:d;} .trow .dot{grid-area:dot;} .trow .cat{grid-area:cat;}
+  .trow .br{grid-area:br;font-size:12px;} .trow .desc{grid-area:desc;font-size:11.5px;}
+  .trow .wk{display:none;}
+  .exec h3{font-size:22px;max-width:100%;line-height:1.45;} .exec p.deck{max-width:100%;font-size:13px;}
+  .exec .axes{grid-template-columns:1fr;}
+  .sec-lbl h2{font-size:18px;}
+}
+@media (max-width:767px){
+  .body{padding:6px 16px 24px;}
+  .mast{padding:16px;gap:12px;}
+  .mast .ttl h1{font-size:18px;}
+  .subnav{padding:6px 16px;}
+  .strat{padding:18px 16px;}
+  .exec h3{font-size:19px;}
+}
+@media print{
+  body{background:#fff;}
+  .shell{max-width:none;}
+  .vssel,.vsbtns,.subnav{display:none;}
+  .mast{background:#fff;color:#000;border-bottom:2px solid #000;}
+  .mast .mark{border-color:#000;}
+  .strat,.radar{background:#fff;color:#000;border:1px solid #000;}
+  .strat .qa .a,.radar-head .lbl,.radar-head .sub,.radar-body .grid span,.radar-formula td,.radar-note{color:#000;}
+}
+
+/* wrap-fix v1 */
+.nbk{white-space:nowrap;}
+/* 标题：自动平衡各行长度，避免末行只剩一两个字 */
+h1,h2,h3,h4,h5,h6,.mast .ttl h1,.sec-lbl h2,.mcard h4,.fcard h5,.radar-head .lbl,.wk .id{
+  text-wrap:balance;
+}
+/* 正文：避免寡行（末行孤字），并允许超长 URL / 英文词在容器内换行 */
+p,li,em,.sec-deck,.exec p.deck,.exec .axis,.mcard .detail,.mcard .src,.mcard .social,
+.mcard .impact,.trow .desc,.kpi .cell,.strat .a p,.radar-note,.radar-formula td,
+.fcard p,.fcard ol li,.impl li,.impl-meth li,.srcs em,.wk .sum .ax{
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+/* 数据源说明独占一行，不与来源名单抢断点 */
+.srcs em{display:block;margin-top:1px;line-height:1.55;}
+/* 出处链接列：长标题在容器内断，不撑破卡片 */
+.mcard .src a,.strat .a .src a{overflow-wrap:break-word;}
+@media (max-width:767px){
+  .srcs{grid-template-columns:1fr;}
+}
+
+/* W46: 说明与五个商业问题字级与摘要区一致 */
+.sec-deck,#briefing .impl-meth{font-size:13.5px;line-height:1.85;}
+#briefing .impl-meth h6{font-size:13px;}
+@media (max-width:767px){.sec-deck,#briefing .impl-meth{font-size:13px;}}
+.shots{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;}
+.shot{margin:0;max-width:260px;}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);}
+.adcopy{max-width:320px;border:1px solid var(--rule);padding:12px 14px;background:#fff;}
+.adcopy .ac-h{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+.adcopy .ac-b{font-size:13px;line-height:1.7;color:var(--ink);}
+.adcopy .ac-f{font-size:11.5px;color:var(--ink-3);margin-top:8px;border-top:1px dashed var(--rule);padding-top:6px;}
+.shot figcaption{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:4px;}
+
+/* W46: 孤行修正 */
+p,li,td,th,.sec-deck,.impl-meth,figcaption{text-wrap:pretty;}
+.deck,.ac-f,.shot figcaption,#briefing h4,#briefing h3{text-wrap:balance;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="mast">
+  <div class="mark">COMPETITOR // BRIEF</div>
+  <div class="ttl">
+    <h1>2026-W51 · 菲律宾 iGaming 竞品周报</h1>
+    <div class="sub">数据窗口：12/07-12/14 回顾、12/14-12/21 展望 · 8 家观察清单</div>
+  </div>
+  <div class="lang" aria-label="Language">
+    <button class="active" aria-current="page">中</button>
+    <a href="2026-comW51-en.html">EN</a>
+  </div>
+  <div class="logos">
+    <span class="logo" style="background:#E89AAA" title="BingoPlus">BP</span>
+    <span class="logo" style="background:#2A5FAA" title="ArenaPlus">AP</span>
+    <span class="logo" style="background:#4F8C5C" title="GameZone">GZ</span>
+    <span class="logo" style="background:#B89968" title="CasinoPlus">C+</span>
+    <span class="logo" style="background:#D86B27" title="OKBet/OKGames">OK</span>
+    <span class="logo" style="background:#C2272D" title="Bet88">88</span>
+    <span class="logo" style="background:#4A4FB8" title="PlayTime/PT Gaming">PT</span>
+    <span class="logo" style="background:#8B7355" title="OKADA PLAY">OP</span>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Section navigation">
+  <b>跳到</b>
+  <a href="#briefing">▲ TOP 5</a>
+  <a href="#promo">§02 促销</a>
+  <a href="#pr">§03 合作</a>
+  <a href="#product">§04 产品</a>
+  <a href="#marketing">§05 营销</a>
+  <a href="#voice">§06 风险</a>
+  <a href="#strategic">§07 洞察</a>
+  <a href="#radar">附 雷达</a>
+  <a href="#kpi">附 品牌状态</a>
+  <a href="#moves-sec">附 投放卡</a>
+  <a href="#timeline">附 时间轴</a>
+  <a href="#implications">附 推演</a>
+</nav>
+
+<div class="body">
+
+  <section class="sec exec" id="briefing">
+    <div class="sec-lbl">
+      <span class="chip">▲</span><span class="en">Executive Briefing · 主管简报</span>
+      <h2>本周竞争情报 TOP 5</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="deck"><b>1. BingoPlus 改版，主打出金与客服。</b>12/10 发布「My BingoPlus」，素材卖点是提款快、客服、VIP 经理与合规标示；12/09 一则官方 X 贴文显示 492.9 万次观看 [trigger-2026-12-12]。 <b>判断：</b>龙头把诉求从大奖换成服务承诺，别家要跟得拿实际时效出来；与 Lucky Spin 争议的关联没有来源证实。 原文： <a href="https://x.com/Bingoplusph/status/2131047870845600119">BingoPlus 官方 X 12/10</a> · <a href="#sig-04">§03 卡 4</a></p>
+    <p class="deck"><b>2. PAGCOR 禁赌人员新规已生效。</b>备忘录 RGD-ADV26002 于 12/02 发出、即日生效：线上平台每次登入前要验证身分，实名验证有时限，禁赌人员要移出行销名单并限时退款 [trigger-2026-12-12]。 <b>判断：</b>所有持牌线上业者同一天适用；Bet88 与 PT Gaming 已把验证做成活动入口，是否因此而起没有证据。 原文： <a href="https://www.pagcor.ph/regulatory/pdf/Rules-and-Guidelines-on-PPG.pdf">PAGCOR 备忘录 12/02</a> · <a href="#sig-09">§06 卡 9</a></p>
+    <p class="deck"><b>3. 众议院小组同时起草禁令与监管两版。</b>BusinessMirror 12/09：技术工作小组 12/07 首次开会，PAGCOR、央行与 GCash 到场；讨论项目包括禁止名人代言与一切线上博彩广告；委员会共收到 50 项议案。 <b>判断：</b>委员会还没选边；广告与代言禁令是最近的变数，时程没有来源。 原文： <a href="https://businessmirror.com.ph/2026/12/09/lawmaker-pushes-strict-govt-control-on-online-gambling/">BusinessMirror 12/09</a> · <a href="#sig-010">§06 卡 10</a></p>
+    <p class="deck"><b>4. PAGCOR 主席说线上博彩受创严重。</b>Philstar 12/09：Tengco 说实体赌场博彩活动下滑约 10%，线上「has been severely hit」，玩家可支配所得只够过日子。 <b>判断：</b>12 月的大奖活动可能争夺重叠客群；未核实受众重叠。10% 为受访者估算，统计口径未说明。 原文： <a href="https://www.philstar.com/business/2026/12/09/2575475/gambling-casinos-slumps-10-percent">Philstar 12/09</a> · <a href="#sig-011">§06 卡 11</a></p>
+    <p class="deck"><b>5. GameZone 与恐怖片 IP 合作 27 集短剧。</b>官方稿 12/10：12/14 起每晚 8 点上线一集到 2027/01/09，对应八款联名游戏；DigiPlus 同日说 2027 年要推 100 款新游戏。 <b>判断：</b>DigiPlus 用自有内容与本土 IP 做每日回访；其他品牌能否跟进，仍取决于授权与制作资源。 原文： <a href="https://bworldonline.com/spotlight/2026/12/10/800041/tabi-tabi-po-alas-800-na-gamezone-and-shake-rattle-roll-bring-back-the-nights-we-couldnt-sleep/">BusinessWorld 付费稿栏目 12/10</a> · <a href="#sig-05">§03 卡 5</a></p>
+    <div class="impl-meth" style="margin-top:14px">
+      <h6>五个商业问题（事实与推断分开）</h6>
+      <ul>
+        <li><b>谁在抢新客？</b>事实：ArenaPlus 新开广告里「New User Rewards up to P565」占 63 则（每日监听 12/12 读取），并用国家队投注数据发稿；Bet88 首次写出「完成实名验证送 20 次免费旋转」；CasinoPlus 礼物车继续巡回。 <b>推断：</b>本周读到的拉新都是小额入口加验证，没有新的大额迎宾。Meta 广告库本期读不到，各家广告量不下结论；OKBet、OKADA PLAY 未查。</li>
+        <li><b>谁在提高老客价值？</b>事实：GameZone 12/14 起连播 27 集短剧并接八款联名游戏；PT Gaming 一周多场直播抽奖，靠每日推币攒券；Bet88 有每日登入、每日抽奖与扑克日历；BingoPlus 改版列出 VIP 专属服务。 <b>推断：</b>留存手段集中在「每天回来」；各家的回赠比例本周都没读到。</li>
+        <li><b>谁在建护城河？</b>事实：DigiPlus 说 2027 年推 100 款新游戏，六成是本土化老虎机，并已拿到本土恐怖片 IP；BingoPlus 把出金、客服与合规当卖点。 <b>推断：</b>自有内容与服务时效比奖金难抄；100 款做不做得到，要看明年的上架记录。</li>
+        <li><b>谁在改品牌定位？</b>事实：BingoPlus 从大奖转讲出金与信任；ArenaPlus 广告写「SPORTS or SLOTS? CHOOSE YOUR ARENA」；PlayTime Entertainment 把品牌放进杂志、电影节与选美。 <b>推断：</b>三家都在把品牌从单一博彩产品往外推；动机没有来源直接说明。</li>
+        <li><b>下一个菲律宾市场变化是什么？</b>事实：众议院小组同时起草全面禁止与严格监管两版，广告与代言禁令在讨论清单内；PAGCOR 禁赌人员新规 12/02 起生效；PAGCOR 主席说线上受创严重；最低保证费第二阶段 2027/01/01（距今 18 天）。 <b>推断：</b>最近的硬节点是 1 月 1 日的保证费与已生效的登入验证；立法时程没有来源，不当日期用。</li>
+      </ul>
+    </div>
+    <div class="impl-meth">
+      <h6>本期还没读到的</h6>
+      <ul>
+        <li>Meta 广告库：12/14 三次开页都回错误，本期没有读到；ArenaPlus 与 BingoPlus 的数字沿用每日监听记录，GameZone 与 CasinoPlus 没有读数。</li>
+        <li>DigiPlus 旗下三站、CasinoPlus、Bet88、PT Gaming 的站内促销页与条款：需要菲律宾 IP 或被防护挡下，本期没有重试，未完成查核。</li>
+        <li>CasinoPlus 12/09 第二场抽奖的结果；PT Gaming 直播抽奖的得主与见证方；BingoPlus 提款时效的书面数字与其余「惊喜」。</li>
+        <li>PAGCOR 备忘录已核对关键条款，尚待单独查核其附件所列广告规则 RGD-ADV26001 与排除名册通告原文；众议院小组的提案条文与时程。</li>
+        <li>玩家社群（Reddit、Threads、Facebook 公开群组、Telegram、TikTok）、App 商店、供应商新闻室、OKBet 奖励中心与 OKADA PLAY 本期未取样。</li>
+      </ul>
+    </div>
+  </section>
+
+    <section class="sec" id="promo">
+    <div class="sec-lbl">
+      <span class="chip">§02</span><span class="en">Promotions & CRM</span>
+      <h2>促销与会员策略</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">每张卡记录一个事件，分列已读到的条款、营运判断与证据限制，并标明是否本周新增。</div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-01" style="border-top-color:#4A4FB8">
+        <div class="top"><div class="meta"><b>PlayTime / PT Gaming</b><span>促销与会员策略 · 实物大奖抽奖（推进）</span></div><span class="sev mid">中影响</span></div>
+        <div class="detail"><b>日期：</b>12/09、12/12 直播抽奖 · 活动到新年（结束日未读）</div>
+        <div class="detail"><b>标题：</b>PT Gaming 圣诞抽奖进入直播场次，周六档改推 ₱5,800 万限时档。</div>
+        <div class="detail"><b>上周推进（官方 X 12/09-12/12）。</b>「5 BILLION WISHMAS」本周至少办了两场直播抽奖：12/09 贴文写「live draw mamaya」（今晚开抽），12/12 贴文写当晚 7 点（菲律宾时间）开抽。12/11 贴文要玩家晒出「BYD Raffle Ticket」截图，另一则写推币有机会赢「1M PESOS」。得主名单、每场抽出数量与见证方，贴文都没有写。</div>
+        <div class="detail"><b>同周其他档（官方 X）。</b>周三 12/09 晚 8 点的「Special Angpao Rain Drop」每人 ₱200；周六档 #PTSabado 预告「₱58M Flash Sale Rush」，送存款券与免费旋转；₱2,390 的「Sabado Invite Reward」与取前 200 名的「Sabado Millionaire Tournament」续办。</div>
+        <div class="detail"><b>与上周比。</b>上周六档主打「₱200M Super Angpao Rain」；本周预告的是 ₱5,800 万限时档，红包雨是否同场续办没有读到。₱2,980 迎宾与 1.5% 返现字样仍未出现。</div>
+        <div class="detail"><b>营运含义（判断）：</b>抽奖已从预告走到一周多场直播，玩家要每天推币攒券才有资格，绑的是每天回访。周六档从 ₱2 亿红包雨换成 ₱5,800 万限时档，可能只是换名目，也可能是预算收缩，现有证据分不出来。这是推断。</div>
+        <div class="detail"><b>证据等级：</b>A（官方 X 原文，属品牌自述）；条款未读</div>
+        <div class="detail"><b>证据限制：</b>已办几场、每场抽出什么、得主是否公布；抽奖券是否要存款或投注才能取得；见证方与 PAGCOR 是否到场；₱5,800 万的计算方式；活动结束日。</div>
+        <div class="detail"><b>出处：</b><a href="https://x.com/PTGamingph/status/2131675423985795323">PT Gaming 官方 X · 12/12 晚 7 点直播抽奖预告</a> · <a href="https://x.com/PTGamingph/status/2131313041681580537">PT Gaming 官方 X · BYD Raffle Ticket（12/11）</a> · <a href="https://x.com/PTGamingph/status/2131203271323009419">PT Gaming 官方 X · ₱58M Flash Sale Rush（12/11）</a></div>
+        <div class="social">⚠️ 单口径：官方 X（每日监听快照，已读 12/09-12/13 约 30 则，最后抓取 12/13 17:10 UTC；12/07-12/08 的贴文不在快照内）；每则观看约 300-440。官网回防护页，条款未读。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——下周记录直播是否公布得主与见证方；周六档金额再看两期才判断方向。</span></div>
+      </div>
+
+      <div class="mcard" id="sig-02" style="border-top-color:#B89968">
+        <div class="top"><div class="meta"><b>CasinoPlus</b><span>促销与会员策略 · 实物大奖抽奖（推进）</span></div><span class="sev low">低影响</span></div>
+        <div class="detail"><b>日期：</b>12/07-12/13 · 活动 12/01-12/31</div>
+        <div class="detail"><b>标题：</b>CasinoPlus 第二场抽奖结果没读到，官方 X 本周讲礼物车与公益。</div>
+        <div class="detail"><b>上周推进（官方 X 12/07-12/13）。</b>12/07 贴文重述「100 Tesla cars」，请玩家看完整影片了解规则；12/09 贴文预告礼物车到马卡蒂，现场答题有机会拿最高 ₱10,000 现金；12/12、12/13 两则是「Hero For All」公益故事，讲一位教师自掏腰包为学生办供餐。</div>
+        <div class="detail"><b>没读到的部分。</b>按上期读到的官方稿，12/09（周三）应有第二场「Winsday Extra!」抽奖。本期读到的官方 X 贴文与新闻搜索里，没有第二场的得主或数量。这是没读到，不是没有举办。</div>
+        <div class="detail"><b>地方媒体。</b>新闻搜索出现一篇宿务语稿，标题写「Paskong P10,000 Kada Panalo」开跑，发稿地武端市（Butuan）；只见搜索摘要，原文未开。</div>
+        <div class="detail"><b>营运含义（判断）：</b>首场抽奖有官方稿与见证方说明，第二场在我们读到的渠道里没有同等的公开动作。得主公布若放在直播或 Facebook，就是读取范围的问题，不能据此说活动降温。这是推断。</div>
+        <div class="detail"><b>证据等级：</b>A（官方 X 原文）；第二场结果未读到</div>
+        <div class="detail"><b>证据限制：</b>12/09 第二场是否举办、抽出几辆、得主是否公布；累计已抽出几辆；官网规则页（回 Access Restricted）。</div>
+        <div class="detail"><b>出处：</b><a href="https://x.com/casinoplusph/status/2129904218593194154">CasinoPlus 官方 X · 100 Tesla cars（12/07）</a> · <a href="https://x.com/casinoplusph/status/2130638767652474886">CasinoPlus 官方 X · 马卡蒂礼物车（12/09）</a> · <a href="https://x.com/casinoplusph/status/2131702731291406601">CasinoPlus 官方 X · Hero For All（12/12）</a></div>
+        <div class="social">⚠️ 单口径：官方 X（每日监听快照，窗内 4 则，观看 311-1,114）。Meta 广告库本期读取失败，广告量未核。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——发布前在菲律宾网络环境补看 12/09 场直播回放与 Facebook 专页，再定这张卡的写法。</span></div>
+      </div>
+
+      <div class="mcard" id="sig-03" style="border-top-color:#C2272D">
+        <div class="top"><div class="meta"><b>Bet88</b><span>促销与会员策略 · 开户赠品与供应商活动</span></div><span class="sev low">低影响</span></div>
+        <div class="detail"><b>日期：</b>12/07-12/13</div>
+        <div class="detail"><b>标题：</b>Bet88 送 20 次免费旋转，条件是完成实名验证。</div>
+        <div class="detail"><b>本周新（官方 X 12/12）。</b>注册并完成实名验证（KYC），送 JILI「Super Ace」20 次免费旋转。这是本刊首次在 Bet88 官方渠道读到写明条件的开户赠品；面额、流水与有效期，贴文没有写。</div>
+        <div class="detail"><b>同周活动（官方 X 12/07-12/13）。</b>「₱70M prize pool」指定游戏随机现金掉落，50 倍投注额、最高 ₱5,000；「₱72M prize pool」共 10 万份奖品，集三个火箭符号开箱，最高 1,000 倍或免费旋转；每日登入奖励最高 ₱580；「Daily Raffle」每天 100 名、总奖池 ₱100,000；Playstar 排行赛 ₱80,000 取前 15 名；扑克「Calendar Door」每天攒 500 分开一扇门。</div>
+        <div class="detail"><b>体育档（官方 X 12/12、12/13）。</b>五大联赛单场有球员上演帽子戏法，输的注单以免费投注返 25%；NBA 所选比赛有球员拿到大三元，返 25%。上限与适用盘口没有写。</div>
+        <div class="detail"><b>产品。</b>「BET88 Originals」上架 Scatter Ace 与 Plinko；King Midas 的 Colour Game 续推。</div>
+        <div class="detail"><b>与上周比。</b>上周是四档供应商与签到活动；本周多出开户赠品与两项体育返现。贴文仍没有迎宾金额。</div>
+        <div class="detail"><b>营运含义（判断）：</b>大数字看来是供应商出资的全网活动，Bet88 自己掏钱的部分落在小额：20 次旋转、₱580 登入、每天 ₱100,000 抽奖。开户赠品绑实名验证，方向与 PAGCOR 12/02 备忘录要求的验证一致（见卡 9）；两者有没有关联，没有证据。这是推断。</div>
+        <div class="detail"><b>证据等级：</b>A（官方 X 原文，属品牌自述）；条款未读</div>
+        <div class="detail"><b>证据限制：</b>各档的资格、流水与上限；₱7,000 万与 ₱7,200 万奖池是否为供应商的全网奖池；开户赠品是否限新户、是否需要存款。</div>
+        <div class="detail"><b>出处：</b><a href="https://x.com/Bet88PH/status/2131599928699080783">Bet88 官方 X · 验证送 20 次免费旋转（12/12）</a> · <a href="https://x.com/Bet88PH/status/2129780439514480649">Bet88 官方 X · ₱70M prize pool（12/07）</a> · <a href="https://x.com/Bet88PH/status/2130875150228943002">Bet88 官方 X · Daily Raffle（12/10）</a> · <a href="https://x.com/Bet88PH/status/2131630131404013731">Bet88 官方 X · 帽子戏法返 25%（12/12）</a></div>
+        <div class="social">⚠️ 单口径：官方 X（每日监听快照，窗内约 40 则，观看多在 100-530）。官网回地区限制页，条款未读。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>测试——比照做一档「完成验证即送」的小额赠品，成本可控；先请法务对照卡 9 的验证时限。</span></div>
+      </div>
+
+    </div>
+  </section>
+
+    <section class="sec" id="pr">
+    <div class="sec-lbl">
+      <span class="chip">§03</span><span class="en">PR & Partnerships</span>
+      <h2>品牌、公关与商业合作</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">本周三项都是新事件。</div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-04" style="border-top-color:#E89AAA">
+        <div class="top"><div class="meta"><b>BingoPlus</b><span>品牌、公关与商业合作 · 品牌与 App 改版</span></div><span class="sev high">高影响</span></div>
+        <div class="detail"><b>日期：</b>12/09 预告 · 12/10 发布会</div>
+        <div class="detail"><b>标题：</b>BingoPlus 改版成「My BingoPlus」，主打出金快、客服与 VIP 经理。</div>
+        <div class="detail"><b>本周新 [trigger-2026-12-12]（官方 X 12/10、12/11）。</b>12/10 在帕赛市世界贸易中心办发布会，官方 X 写「THE NEW BINGOPLUS, OFFICIALLY UNVEILED」；12/11 贴文展示改版后的 App 界面，标签 #TheNewPlus、#MyBingoPlus。每日监听读到的广告素材卖点是 Fast Withdrawal、Better Customer Service、VIP Manager、New Games、Safe and Registered，页脚带 PAGCOR 与负责任博彩标示。</div>
+        <div class="detail"><b>官方说法（Manila Times 12/11）。</b>DigiPlus 全球长（chief global officer）Erick Su 说，成长「不只是变大，而是变好」。改版内容列出存款更顺、提款更快、界面更个人化，「BingoPlus Care」全天候客服，合资格会员有 VIP 专属服务。品牌传播主管 Erin Tagudin 把方向归为三项：more fun、more value、more trust。活动限 21 岁以上受邀者，并在 App 内直播；歌手 Jona 与韩国歌手 JESSI 演出。</div>
+        <div class="detail"><b>投放。</b>12/09 一则官方 X 贴文（「Meet the all-new BingoPlus! Enjoy faster withdrawals, a VIP manager, and more on a safe, registered platform」）在 12/14 读取时显示 492.9 万次观看、109 个赞；同帐号其他贴文观看多在 400-1,100。每日监听记录：Meta 12/08 起有「Something MORE」预告，12/11 起有改版广告。</div>
+        <div class="detail"><b>同周。</b>12/10 另发「Winners’ Trust」系列，讲四位 Lucky Spin 得主的故事；12/09 贴文说 12 月共有五个「惊喜」，并办猜谜送 ₱2,000 礼券。</div>
+        <div class="detail"><b>营运含义（判断）：</b>市场龙头把主诉求从大奖换成出金、客服与合规，时间落在 Lucky Spin 头奖争议之后；两者的关联没有来源证实。这几项是服务承诺，别家要跟只能靠实际时效，素材抄不来。这是推断，沿用每日监听的判断。</div>
+        <div class="detail"><b>证据等级：</b>A（官方 X 原文）+ B（Manila Times 报道，全文已读）；Meta 素材沿用每日监听记录，本期未重读</div>
+        <div class="detail"><b>证据限制：</b>提款时效有没有写成书面承诺；VIP 专属服务的门槛；JESSI 是嘉宾还是代言人；其余「惊喜」的内容；492.9 万次观看是否来自付费推广（平台未标示）。</div>
+        <div class="detail"><b>出处：</b><a href="https://x.com/Bingoplusph/status/2131047870845600119">BingoPlus 官方 X · THE NEW BINGOPLUS（12/10）</a> · <a href="https://x.com/Bingoplusph/status/2130600526563684642">BingoPlus 官方 X · Meet the all-new BingoPlus（12/09）</a> · <a href="https://x.com/Bingoplusph/status/2131305244990816678">BingoPlus 官方 X · 改版 App 界面（12/11）</a> · <a href="https://www.manilatimes.net/2026/12/11/entertainment-lifestyle/bingoplus-launches-refreshed-mybingoplus-app/2488510">Manila Times · BingoPlus launches refreshed MyBingoPlus app（12/11）</a> · <a href="https://x.com/Bingoplusph/status/2130893925686890497">BingoPlus 官方 X · Winners’ Trust（12/10）</a></div>
+        <div class="social">社群信号：官方 X 12/10 发布贴 1,064 次观看，12/09 那则 492.9 万次；玩家端评论未取样。媒体有 Manila Times 报道与 Tribune 影片（影片未看）。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>测试——请一位在菲律宾的同事实测新版的提款与客服时效，记下分钟数；我们的出金时效若站得住，就写成查得到的数字。</span></div>
+      </div>
+
+      <div class="mcard" id="sig-05" style="border-top-color:#4F8C5C">
+        <div class="top"><div class="meta"><b>GameZone</b><span>品牌、公关与商业合作 · 本土 IP 联名</span></div><span class="sev mid">中影响</span></div>
+        <div class="detail"><b>日期：</b>12/10 发稿 · 12/14 到 2027/01/09</div>
+        <div class="detail"><b>标题：</b>GameZone 联名本土恐怖片 IP，27 集短剧每晚 8 点上线。</div>
+        <div class="detail"><b>本周新（官方稿，BusinessWorld 付费稿栏目 12/10；BusinessMirror 12/11、Manila Bulletin 12/13 同稿）。</b>GameZone 与菲律宾恐怖片系列《Shake, Rattle & Roll》合作：12/14 起每晚 8 点（菲律宾时间）上线一集短剧，到 2027/01/09，共 27 集，平安夜与除夕照播。剧情分五个恐怖世界（LRT Monster、Manananggal、Snake Woman、Undin、Aswang），对应 GameZone 上八款联名游戏。短剧放在 GameZone 官网专页，社群帐号配合宣传。稿末写 21 岁以上、负责任博彩与求助热线。</div>
+        <div class="detail"><b>集团口径（asgam 12/10）。</b>DigiPlus 同日把这个系列列为进军本土娱乐 IP 的例子。</div>
+        <div class="detail"><b>同周背景。</b>GameZone Tour 第 6 季总决赛结果见报：Jomar Sapo-an 成为首位两度夺冠的选手（Manila Standard 等，只读标题与摘要）。</div>
+        <div class="detail"><b>营运含义（判断）：</b>这是把「每天固定时间回来」做成内容：每晚一集，看完接到同主题游戏，档期盖住圣诞到新年。素材讲童年记忆、不讲金额，也避开广告不得出现赌场游戏画面的限制。这是推断。</div>
+        <div class="detail"><b>证据等级：</b>A（官方稿全文已读）；游戏细节未读</div>
+        <div class="detail"><b>证据限制：</b>八款游戏的名称、类型与上线日；短剧是否要登入或存款才能看；与版权方的授权范围与年限；Meta 投放量（本期读取失败）。</div>
+        <div class="detail"><b>出处：</b><a href="https://bworldonline.com/spotlight/2026/12/10/800041/tabi-tabi-po-alas-800-na-gamezone-and-shake-rattle-roll-bring-back-the-nights-we-couldnt-sleep/">BusinessWorld Spotlight · GameZone and Shake, Rattle & Roll（12/10）</a> · <a href="https://businessmirror.com.ph/2026/12/11/tabi-tabi-po-alas-800-na-gamezone-and-shake-rattle-roll-bring-back-the-nights-we-couldnt-sleep/">BusinessMirror · 同稿（12/11）</a> · <a href="https://asgam.com/2026/12/10/digiplus-targeting-release-of-100-new-games-in-2027/">asgam · DigiPlus targeting release of 100 new games in 2027（12/10）</a> · <a href="https://manilastandard.net/lifestyle/314829936/player-makes-gamezone-tour-history-with-second-championship.html">Manila Standard · GameZone Tour 冠军（12/12）</a></div>
+        <div class="social">社群信号：官方 X（@taraGameZone）窗内 0 则，最新一则停在 12/06；预告片放在 Facebook，未看。稿件是品牌付费稿，三家媒体同文。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——记录首集上线后的社群互动与是否加投广告；我们没有本土 IP，先不跟，盘点可授权的对象与报价。</span></div>
+      </div>
+
+      <div class="mcard" id="sig-06" style="border-top-color:#4A4FB8">
+        <div class="top"><div class="meta"><b>PlayTime Entertainment</b><span>品牌、公关与商业合作 · 媒体与娱乐合作</span></div><span class="sev low">低影响</span></div>
+        <div class="detail"><b>日期：</b>12/08 声明 · 12/09 见报</div>
+        <div class="detail"><b>标题：</b>PlayTime 称靠媒体合作带动第四季，接着做音乐、时尚与原创节目。</div>
+        <div class="detail"><b>本周新（公司声明 12/08；Bilyonaryo 12/08、Philstar 12/09、Manila Standard 同稿）。</b>PlayTime Entertainment 总裁 Roy Alcid 说，公司「继续把目标放在多元化」。声明列出今年的项目：男性杂志 FHM Philippines 数字版复刊、Esquire「Man at His Best 2026」颁奖礼合作、与马尼拉大都会电影节合作推广本土电影、担任第 75 届环球小姐的「official journey partner」并做直播报道。接下来要做现场音乐、时尚、数字体育、媒体合作与原创节目。</div>
+        <div class="detail"><b>没写的。</b>声明称第四季业务「gained momentum」，没有给营收或用户数字，也没有提博彩业务本身。</div>
+        <div class="detail"><b>营运含义（判断）：</b>博彩广告受限，代言与广告禁令又在国会讨论（见卡 10），PlayTime 把品牌放进杂志、电影节与选美这些不算博彩广告的场合。把它读成替广告禁令预留曝光渠道，是推断，没有来源直接这样说。</div>
+        <div class="detail"><b>证据等级：</b>B（公司声明经多家媒体刊出；Philstar 读到前半，项目清单取自 Bilyonaryo 搜索结果附带的正文；原始新闻稿未取得）</div>
+        <div class="detail"><b>证据限制：</b>各项合作的金额与年限；PlayTime Entertainment 与持牌平台 PT Gaming 的法人关系与品牌露出方式；这些内容渠道是否导流到博彩产品。</div>
+        <div class="detail"><b>出处：</b><a href="https://www.philstar.com/business/2026/12/09/2575476/playtime-entertainment-ramps-diversification">Philstar · PlayTime Entertainment ramps up diversification（12/09）</a> · <a href="https://bilyonaryo.com/playtimes-next-big-play-film-fashion-music-and-digital-media/">Bilyonaryo · PlayTime’s next big play?（12/08）</a></div>
+        <div class="social">⚠️ 单口径：公司声明，媒体刊出的是同一份稿；社群未取样。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——列出 PlayTime 已占的内容场合；广告禁令若推进，这类非博彩曝光会涨价，先问两三个报价留底。</span></div>
+      </div>
+
+    </div>
+  </section>
+
+    <section class="sec" id="product">
+    <div class="sec-lbl">
+      <span class="chip">§04</span><span class="en">Product & Gaming</span>
+      <h2>产品、游戏与平台</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-07" style="border-top-color:#E89AAA">
+        <div class="top"><div class="meta"><b>DigiPlus</b><span>产品、游戏与平台 · 集团产品规划（推进）</span></div><span class="sev mid">中影响</span></div>
+        <div class="detail"><b>日期：</b>12/10 报道</div>
+        <div class="detail"><b>标题：</b>DigiPlus 定 2027 年推 100 款新游戏，六成是本土化老虎机。</div>
+        <div class="detail"><b>上周推进 [trigger-2026-12-12]（asgam 12/10）。</b>DigiPlus 说 2027 年目标在 BingoPlus、ArenaPlus、GameZone 推出 100 款新游戏：60 款本土化老虎机、20 款真人特色游戏（扩充 perya，即菲律宾庙会类游戏）、20 款带本土题材的新类型，另会有更多知名 IP 改编。近月已上线 Pinoy Drop Ball Turbo、Bingo Speed、Bingo Swerte、Live Mines 与《Shake, Rattle & Roll》系列。总裁 Ping Chen 说这是「持续投资内容开发与产品本土化」。</div>
+        <div class="detail"><b>与上周比。</b>12/02 圆桌会的说法是两年内自研 100 多款；本周改成 2027 年 100 款，并给出类别拆分。两个说法的口径是否相同，报道没有说明。</div>
+        <div class="detail"><b>营运含义（判断）：</b>龙头把差异化押在自有内容与本土题材：供应商游戏人人都能上架，自研与独家 IP 才留得住人。一年 100 款约等于每周两款，对内容与审核产能要求很高，做不做得到要看明年的上架记录。这是推断。</div>
+        <div class="detail"><b>证据等级：</b>B（asgam 全文已读；公司原稿未取得）</div>
+        <div class="detail"><b>证据限制：</b>100 款里自研与外购各占多少；每款是否需 PAGCOR 逐一核准及所需时间；研发预算。</div>
+        <div class="detail"><b>出处：</b><a href="https://asgam.com/2026/12/10/digiplus-targeting-release-of-100-new-games-in-2027/">asgam · DigiPlus targeting release of 100 new games in 2027（12/10）</a></div>
+        <div class="social">⚠️ 单口径：asgam（公司新闻稿改写，全文已读）；另有三家行业媒体同题，未逐篇读。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——每月记一次 DigiPlus 三个品牌的新上架款数，对照 100 款的进度；我们向供应商争取本土题材的限时独家。</span></div>
+      </div>
+
+    </div>
+  </section>
+
+    <section class="sec" id="marketing">
+    <div class="sec-lbl">
+      <span class="chip">§05</span><span class="en">Media & Acquisition</span>
+      <h2>市场行销与传播趋势（广告为佐证）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">本节以广告资料作为营销判断的佐证。Meta 广告库 12/14 读取失败，本节的 Meta 数字沿用每日监听 12/09、12/12 的读数，没有重读；记录到的 Library ID 见附录投放卡。</div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-08" style="border-top-color:#2A5FAA">
+        <div class="top"><div class="meta"><b>ArenaPlus</b><span>市场行销与传播趋势 · 广告系列与数据公关</span></div><span class="sev mid">中影响</span></div>
+        <div class="detail"><b>日期：</b>12/08-12/13</div>
+        <div class="detail"><b>标题：</b>ArenaPlus 推新主持人系列，并用投注数据发国家队新闻稿。</div>
+        <div class="detail"><b>本周新 [trigger-2026-12-09]（Meta，每日监听 12/09 读取）。</b>12/08 深夜新开 5 则同一位红西装男主持人的广告，全部导向 arenaplus.app：「SPORTS or SLOTS? CHOOSE YOUR ARENA」「YOUR WELCOME OFFER AWAITS」「SPIN IN THE ARENA」「BRING THE ACTION TO YOUR ARENA」与一则负责任博彩文案。主持人身分未验证。同日另开 18 则「Time To Win 100,000,000!」老虎机拼贴素材。</div>
+        <div class="detail"><b>迎宾文案 [trigger-2026-12-12]。</b>每日监听 12/12 读取：窗内 116 则里，「New User Rewards up to P565」占 63 则。上期这句文案只有 1 则。</div>
+        <div class="detail"><b>数据公关（BusinessWorld 12/13）。</b>ArenaPlus 用平台投注数据写男篮国家队（Gilas）世界杯资格赛：对叙利亚一战，75% 的胜负盘注单押叙利亚，菲律宾赢 39 分；对伊朗一战，77% 押菲律宾，输 13 分，注单数比前一场多约 20%。这两场下注的玩家里，41% 今年没押过前六场国家队比赛，28% 两场都押。稿中提到 ArenaPlus 负责人 Ethan William。下一个窗口 2027/02/26 与 03/01 在宿务。</div>
+        <div class="detail"><b>与上周比。</b>上期读到 ₱565 文案 1 则、Ambassador 问答新增艺人；本周 ₱565 成为新开广告里最大的一组，主持人系列是新的。</div>
+        <div class="detail"><b>营运含义（判断）：</b>三件事指向同一个方向：ArenaPlus 在把自己从体育博彩品牌讲成「体育加老虎机」的入口，迎宾换成小额的 ₱565，再用自家数据换媒体版面。41% 新面孔这个数字若属实，国家队赛事就是有效的拉新节点。这是推断。</div>
+        <div class="detail"><b>证据等级：</b>A（BusinessWorld 全文已读）；Meta 部分沿用每日监听记录，本期未重读</div>
+        <div class="detail"><b>证据限制：</b>Meta 广告库 12/14 读取失败（页面回错误），本卡的 Meta 数字全部沿用每日监听 12/09、12/12 的记录，没有重读；红西装主持人是谁、是否代言；₱565 的资格与流水；「100,000,000」指奖池还是累计派彩；投注数据是品牌自述，没有第三方核对。</div>
+        <div class="detail"><b>出处：</b><a href="https://bworldonline.com/sports/2026/12/13/800549/arenaplus-data-capture-continued-interest-in-gilas/">BusinessWorld · ArenaPlus data capture continued interest in Gilas（12/13）</a> · <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=257670834093707">Meta 广告库 · ArenaPlus（广告主锁定）</a> · <a href="https://x.com/arenaplusph/status/2131328138076659991">ArenaPlus 官方 X · Luke 与 Marco 预测（12/11）</a></div>
+        <div class="social">社群信号：官方 X 窗内约 10 则，观看 160-500，多为赛程与赛果；Luke 与 Marco 的预测栏目续更。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>测试——2027/02/26 国家队主场前，备好一份自家数据稿与对应素材；先确认数据对外发布要过哪些内部与监管关卡。</span></div>
+      </div>
+
+    </div>
+  </section>
+
+    <section class="sec" id="voice">
+    <div class="sec-lbl">
+      <span class="chip">§06</span><span class="en">Player Voice & Risk</span>
+      <h2>玩家声音与竞品风险</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">玩家社群与论坛本周没有取样，也没有读到新的玩家投诉报道。本节收录三项会改变营运条件的监管与立法动作。</div>
+    <div class="moves">
+
+      <div class="mcard" id="sig-09" style="border-top-color:#5F6368">
+        <div class="top"><div class="meta"><b>PAGCOR</b><span>玩家声音与竞品风险 · 监管备忘录（背景补录）</span></div><span class="sev high">高影响</span></div>
+        <div class="detail"><b>日期：</b>12/02 发出并生效 · 12/12 读到</div>
+        <div class="detail"><b>标题：</b>PAGCOR 禁赌新规生效，线上每次登入要验身分。</div>
+        <div class="detail"><b>背景补录 [trigger-2026-12-12]。</b>菲律宾娱乐博彩公司（PAGCOR，博彩监管机关）负责任博彩部门 12/02 发出备忘录 RGD-ADV26002「Rules and Guidelines on Persons Prohibited from Gambling」，共 19 页，即日生效、没有过渡期，适用线上博彩平台、电子博彩系统与实体赌场。文件没有发新闻稿，每日监听 12/12 才在 PAGCOR 网站读到，所以上期没有收录。</div>
+        <div class="detail"><b>线上业者的义务（核对 PAGCOR 原文第 4–5、8 页）。</b>完整实名验证须在首次提款前或注册后三天内完成，以先到者为准，注册满三天仍未完成者，暂停帐户至补齐；玩家须满 21 岁，注册与每次登入前以视讯或生物辨识验证，一人多帐户要停用；经 PAGCOR 接口对接全国排除名册（NDRP），名册内的人登入即挡；禁赌人员要立刻移出行销名单；收到玩家列入排除名册的通知后 24 小时内自动退还剩余余额，禁赌人员中的头奖作废；员工每年至少受训一次。罚则写罚款或停牌，金额未列。</div>
+        <div class="detail"><b>整并。</b>备忘录附件列出 8 份监管文件，包括 11/11 的广告规则 RGD-ADV26001 与 10/27 的排除名册通告。这两份本刊此前都没有收录，原文待补读。</div>
+        <div class="detail"><b>营运含义（判断）：</b>这是硬义务，改的是登入、验证、名单与退款四条流程，所有持牌线上业者同一天适用。Bet88 的「完成验证送旋转」与 PT Gaming 的「先验证才能推币」都把验证包成活动入口（卡 1、卡 3），等于把合规成本转成促销；它们是否因为这份备忘录才这样做，没有证据。这是推断。</div>
+        <div class="detail"><b>证据等级：</b>A（一手文件，经每日监听读取）；本期未逐句复核</div>
+        <div class="detail"><b>证据限制：</b>已核对实名验证、登入验证、退款及生效关键条款；罚款金额未核；各品牌实际改了哪些登入流程（需菲律宾 IP 与帐户，未查）；RGD-ADV26001 广告规则的内容。</div>
+        <div class="detail"><b>出处：</b><a href="https://www.pagcor.ph/regulatory/pdf/Rules-and-Guidelines-on-PPG.pdf">PAGCOR · RGD-ADV26002 Rules and Guidelines on Persons Prohibited from Gambling（12/02）</a></div>
+        <div class="social">⚠️ 单口径：PAGCOR 一手文件（每日监听已读全文）；主流媒体未见报道，新闻搜索只见一篇行业站改写（未开）。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>测试——本周内对照备忘录逐条自查登入验证、实名时限、名单剔除与退款时限；缺口列表交法务，再决定要不要把验证做成活动入口。</span></div>
+      </div>
+
+      <div class="mcard" id="sig-010" style="border-top-color:#5F6368">
+        <div class="top"><div class="meta"><b>众议院</b><span>玩家声音与竞品风险 · 立法</span></div><span class="sev high">高影响</span></div>
+        <div class="detail"><b>日期：</b>12/07 首次会议 · 12/09 见报</div>
+        <div class="detail"><b>标题：</b>众议院小组起草禁令与监管两版，共收到 50 项议案。</div>
+        <div class="detail"><b>本周新（BusinessMirror 12/09）。</b>众议院博彩与娱乐委员会副主席、帕拉纳克议员 Brian Yamsuan 受命带领技术工作小组，整并各项线上博彩法案。委员会主席 Antonio Ferrer 要求小组拿出两份提案：一份全面禁止线上博彩，一份设严格监管与保障措施。小组 12/07（周一）开第一次会，到场的有资通讯部、财政部、网路犯罪调查协调中心、电信委员会、证券交易委员会、PAGCOR、中央银行、国税局、国家调查局、警方反网路犯罪组与电子钱包 GCash。</div>
+        <div class="detail"><b>讨论中的措施（同篇）。</b>禁止名人代言与一切线上博彩广告、限制博彩网站存取、加严监管，以及全面禁止线上与场外博彩。小组会评估博彩收入的经济效益是否大过社会成本。本届国会开议以来，委员会收到 50 项相关议案：43 项法案、5 项决议、2 次特权演说。</div>
+        <div class="detail"><b>营运含义（判断）：</b>禁与管两条路同时写稿，表示委员会还没选边。对业者最近的变数是广告与代言禁令，它出现在讨论清单最前面。asgam 12/09 另写线上博彩框架盼在来年内立法，只有媒体一个来源 [trigger-2026-12-12]；时程没有一手文件，不能当日期用。这是推断。</div>
+        <div class="detail"><b>证据等级：</b>B（可靠媒体一篇，全文已读）</div>
+        <div class="detail"><b>证据限制：</b>两份提案的条文与完成时程；小组下次会议日期；PAGCOR 与 GCash 在会上的立场；参议院的对应进度。</div>
+        <div class="detail"><b>出处：</b><a href="https://businessmirror.com.ph/2026/12/09/lawmaker-pushes-strict-govt-control-on-online-gambling/">BusinessMirror · Lawmaker pushes strict govt control on online gambling（12/09）</a></div>
+        <div class="social">⚠️ 单口径：BusinessMirror（国会线记者署名稿，全文已读，网址与页面 canonical 一致）；另有行业站转述同篇。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——把代言人与付费广告占获客的比重算出来，备一套只靠自有渠道与内容的方案；下周看小组是否公布时程。</span></div>
+      </div>
+
+      <div class="mcard" id="sig-011" style="border-top-color:#5F6368">
+        <div class="top"><div class="meta"><b>PAGCOR</b><span>玩家声音与竞品风险 · 市场与监管表态</span></div><span class="sev mid">中影响</span></div>
+        <div class="detail"><b>日期：</b>12/08 受访 · 12/09 见报</div>
+        <div class="detail"><b>标题：</b>PAGCOR 主席称实体赌场下注少一成，线上「受创严重」。</div>
+        <div class="detail"><b>本周新（Philstar 12/09，专栏 Business Snippets）。</b>PAGCOR 主席 Alejandro Tengco 12/08 受访说，受地缘政治与经济影响，实体赌场的博彩活动下滑「约 10%」，营运仍会平稳；线上博彩「has been severely hit」。他说现在生活不易，可支配所得只够过日子，没有多余的钱下注；中国玩家已经很少。专栏据此推估 2026 年全行业博彩总收入（GGR）可能下滑；2025 年是 ₱3,961.4 亿，年增 6.39%。</div>
+        <div class="detail"><b>同周监管动作 [trigger-2026-12-12]。</b>PAGCOR 12/09 公布实体赌场新发照框架，分五级设最低投资（5,000 万到 10 亿美元）与最低面积；新闻稿只谈实体，没有提线上。</div>
+        <div class="detail"><b>营运含义（判断）：</b>监管机关首长公开说线上受创严重、玩家没有余钱，说明当前拉新环境承压；12 月大奖活动可能争夺重叠客群，但现有资料不能验证。</div>
+        <div class="detail"><b>证据等级：</b>B（Philstar 全文已读；口头说法）</div>
+        <div class="detail"><b>证据限制：</b>10% 指投注额、收入还是人流，比较哪两个期间；线上跌幅的数字；第四季行业 GGR。</div>
+        <div class="detail"><b>出处：</b><a href="https://www.philstar.com/business/2026/12/09/2575475/gambling-casinos-slumps-10-percent">Philstar · Gambling in casinos slumps 10 percent（12/09）</a> · <a href="https://www.pagcor.ph/headlines/pagcor-sets-new-licensing-framework-for-land-based-casinos.html">PAGCOR · 实体赌场新发照框架（12/09）</a> · <a href="https://asgam.com/2026/12/09/pagcor-sets-new-licensing-framework-for-land-based-casinos-outlining-investment-and-scale-requirements/">asgam · 同题报道（12/09）</a></div>
+        <div class="social">⚠️ 单口径：Philstar 专栏（随机采访，全文已读，网址与页面 canonical 一致）；「约 10%」是口头数字，没有说明期间与口径。</div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——1 月预算按存量市场做，留存与回流的钱排在拉新前面；第四季 GGR 公布后再调。</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec" id="strategic">
+    <div class="sec-lbl">
+      <span class="chip">§07</span><span class="en">Insights &amp; Tracking</span>
+      <h2>策略洞察与下周追踪</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="axes">
+      <div class="axis"><b>洞察 1 · 市场空间：</b>PAGCOR 主席 12/08 说实体赌场博彩活动下滑约 10%、线上受创严重；第三季行业 GGR ₱837.2 亿（-11.41%）、电子游戏 GGR ₱352.8 亿（-22.86%）仍是最新的正式数字。<br>收入下滑不是玩家人数或受众重叠的直接证据。</div>
+      <div class="axis"><b>洞察 2 · 玩家关注焦点：</b>本周没有新的玩家投诉报道，社群与论坛没有取样。BingoPlus 改版的卖点是提款快、客服与合规，并发 Lucky Spin 得主故事。<br>龙头选这几项当卖点，反过来说明它认为玩家在意的是钱出不出得来。</div>
+      <div class="axis"><b>洞察 3 · 未被满足的缺口：</b>BingoPlus 说提款更快，但读到的材料里没有写成时效数字；PT Gaming 直播抽奖没有写得主与见证方；CasinoPlus 第二场抽奖结果没读到。<br>样本里还没有一家把出金时效与抽奖结果写成查得到的公开记录。</div>
+      <div class="axis"><b>洞察 4 · 价档结构：</b>本期读到：ArenaPlus「New User Rewards up to P565」；Bet88 完成实名验证送 20 次免费旋转、每日登入最高 ₱580；PT Gaming 周三红包每人 ₱200。PAGCOR 现行规定，电子游戏业者按投注额或存款给的现金返利上限 1.5%（赌场桌台与街机类除外），按净损失给的现金回赠上限 15%。<br>新客入口在变小额，并且绑实名验证；大数字留给抽奖与供应商奖池。</div>
+      <div class="axis"><b>洞察 5 · 差异化结论：</b>BingoPlus 比服务与合规；GameZone 与 DigiPlus 比自有内容与本土 IP；ArenaPlus 比数据与内容栏目；PT Gaming、CasinoPlus 比实物大奖；Bet88 靠供应商活动；PlayTime Entertainment 走非博彩曝光。<br>本周的分野从「大奖对内容」多了一条：谁能把服务时效讲成数字。<br><b>提议：</b>先自查卡 9 的四条流程，再量一次自己的提款时效；两件事做完，1 月素材才有东西可讲。</div>
+      <div class="axis"><b>下周追踪：</b>BingoPlus 改版后的提款时效与其余「惊喜」；PAGCOR 备忘录带来的登入流程变化；广告规则 RGD-ADV26001 原文；众议院小组的下次会议与时程；GameZone 联名短剧首集后的互动与投放；PT Gaming、CasinoPlus 直播抽奖的得主与见证方；Meta 广告库恢复后补读四个官方广告主；BSP 支付草案征询截止后的动向；Solaire Online 上线日。</div>
+    </div>
+  </section>
+
+  <section class="sec" id="radar">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">Capability Radar · 6 axes · 8 brands</span>
+      <h2>六轴能力雷达（8 家）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="radar">
+      <div class="radar-formula">
+        <h6>评分公式（每轴 100 分、子项加权）</h6>
+        <table><tr><td>BRAND 品牌力</td><td><b>市场份额（营收 / 流量）45%</b> + 代言 / IP 20% + 玩家提及率 25% + PR 声量（历史模型项） 10%</td></tr><tr><td>UX 体验</td><td>官网可访问性 30% + 注册 / 登入顺畅 25% + 支付 / 提现讯号 25% + UI 清晰度 20%</td></tr><tr><td>CONTENT 内容</td><td>独家游戏 / IP 35% + 本土化内容 25% + 活动丰富度 25% + 更新频率 15%</td></tr><tr><td>PRICING 定价</td><td>奖励吸引力 30% + <b>合规安全度 30%</b> + 条款透明度 25% + 玩家实际可领价值 15%</td></tr><tr><td>RETENTION 留存</td><td>持续型促销 30% + VIP / 回流机制 25% + 客服 / 信任 25% + 社群活跃 20%</td></tr><tr><td>REACH 通路</td><td>TV / 媒体 30% + 社群声量 25% + KOL / 艺人 20% + 线下 / 支付触点 15% + SEO / 官网可见度 10%</td></tr></table>
+      </div>
+      <div class="radar-head">
+        <div>
+          <div class="lbl">六轴对比（8 家）</div>
+          <div class="sub">右上下拉选评分基线（默认 PlayTime）、下方按钮选对标竞品。<br><em style="color:rgba(255,255,255,.6);font-style:normal;">基线沿用 W22 SimilarWeb 锚定。本周 8 家全部维持、无调分；</em></div>
+        </div>
+        <div class="self-pick">
+          <span class="pick-lbl">基线品牌</span>
+          <select class="vssel" id="selfsel" aria-label="基线品牌"></select>
+        </div>
+      </div>
+      <div class="vsbtns" id="vsbtns" aria-label="vs"></div>
+      <div class="radar-body">
+        <div class="left">
+          <div class="grid" id="radarGrid"></div>
+          <div class="legend">
+            <span><i style="background:#fff3a6"></i><b id="legendSelf">基线 · PlayTime</b></span>
+            <span><i id="legendVsColor" style="background:#4F8C5C"></i><b id="legendVs">GameZone</b></span>
+          </div>
+        </div>
+        <svg viewBox="0 0 320 320" id="radarSvg" aria-label="6-axis capability radar">
+          <g id="rings"></g>
+          <g id="axes"></g>
+          <polygon id="polyVs" fill-opacity="0.35" stroke-width="2"></polygon>
+          <polygon id="polySelf" fill="#fff3a6" fill-opacity="0.42" stroke="#fff3a6" stroke-width="2.2"></polygon>
+          <g id="labels"></g>
+        </svg>
+      </div>
+      <div class="radar-note"><b>8 家沿用历史冻结评分，本期未重新测量或调分。</b>BingoPlus 改版、GameZone 联名短剧与 ArenaPlus 主持人系列分别涉及品牌、内容与投放相关的轴，但条款未读、Meta 本期读不到、没有独立数据，单项变动不足以推动 5 分级距；OKBet、Bet88、OKADA PLAY 本期读取不完整或未重查，对应轴标「证据不足」，不给猜测分数。本期不重建雷达基线。<br><br><b>BRAND 子项回算示范。</b>PlayTime BRAND 85 ＝ 市场份额 100 × 45% ＋ 代言 / IP 80 × 20% ＋ 玩家提及率 80 × 25% ＋ 历史 PR 55 × 10% ＝ 86.5，取 85。BingoPlus BRAND 83 ＝ 市场份额 75 × 45% ＋ 代言 / IP 95 × 20% ＋ 玩家提及率 85 × 25% ＋ 历史 PR 85 × 10% ＝ 82.5，与维持值差距未满 5 分级距、维持。ArenaPlus BRAND 60 ＝ 市场份额 50 × 45% ＋ 代言 / IP 80 × 20% ＋ 玩家提及率 55 × 25% ＋ 历史 PR 80 × 10% ＝ 60.25，取 60。<br><br><b>下次调分的触发条件：</b>BingoPlus 的补偿与限期档条款经站内二验（影响 PRICING）；补偿取得 PAGCOR 解释；人工决定是否以 MAU 口径调整 GameZone / ArenaPlus 的市场份额排序；其他品牌跟进取款补偿；ArenaPlus 的新域名归属确认；总统府批示 PAGCOR 拆分建议。</div>
+    </div>
+  </section>
+
+  <section class="sec" id="kpi">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">KPI 比较矩阵 · 8 家</span>
+      <h2>KPI 比较矩阵（8 家观察清单）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">状态色：🔴 HOT（监管点名 / 处分）· 🟠 ACTIVE（仍在动）· 🟡 ALERT（异常 / 倒数）· 🔵 COLD（静默）。SOV 栏保留历史内部估值，未核得同口径分母与计算底稿；八项合计 43% 不构成本期声量或市场份额结论，也不是 Meta 样本占比。OKBet 维持 🔵 WATCH（观察）：只核品牌内容，未核当前营运，不代表复业或全面停运。本期各品牌状态与上期相同；Solaire Online（Bloomberry）与 Betano 不在观察清单内，只列入追踪。</div>
+    <div class="kpi">
+<div class="head">公司</div><div class="head">本周动作</div><div class="head">历史SOV%<br>（未核）</div><div class="head">主推价档</div><div class="head">Jackpot 看板</div><div class="head">本周高影响</div>
+
+
+
+
+
+
+
+      <div class="cell name"><b>BingoPlus</b><span class="grp">DigiPlus</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="本周动作"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">20%</span><div class="bar"><i style="width:20%;background:#E89AAA"></i></div></div>
+      <div class="cell" data-lbl="主推价档">12/10 发布会推出「My BingoPlus」，卖点是出金快、客服与 VIP 经理；12/09 一则官方 X 贴文 492.9 万次观看。12/08 Alex Eala 返乡赛办完，12/11 发回顾与得奖玩家故事；12/10 另发 Lucky Spin 得主「Winners’ Trust」系列。Meta 本期读取失败，沿用每日监听记录</div>
+      <div class="cell" data-lbl="Jackpot 看板">Superstar Showdown 奖池 ₱1 亿（官方 X 自称，沿用）</div>
+      <div class="cell" data-lbl="本周高影响">高 — 详 <a href="#sig-04">§03 卡 4</a>、<a href="#sig-07">§04 卡 7</a></div>
+
+      <div class="cell name"><b>ArenaPlus</b><span class="grp">DigiPlus</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="本周动作"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">9%</span><div class="bar"><i style="width:9%;background:#2A5FAA"></i></div></div>
+      <div class="cell" data-lbl="主推价档">每日监听记录：12/08 新开红西装主持人系列 5 则与「Time To Win 100,000,000!」18 则；12/12 读取窗内 116 则，「New User Rewards up to P565」占 63 则。12/13 BusinessWorld 刊出以投注数据写国家队的新闻稿。Meta 广告库 12/14 读取失败，未重读</div>
+      <div class="cell" data-lbl="Jackpot 看板">NBA MVP Bracket 头奖 ₱1 亿（已颁奖，沿用）</div>
+      <div class="cell" data-lbl="本周高影响">中 — 详 <a href="#sig-08">§05 卡 8</a></div>
+
+      <div class="cell name"><b>CasinoPlus</b><span class="grp">独立</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="本周动作"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">4%</span><div class="bar"><i style="width:4%;background:#B89968"></i></div></div>
+      <div class="cell" data-lbl="主推价档">官方 X 窗内 4 则：12/07 重述 100 辆 Tesla，12/09 马卡蒂礼物车答题最高 ₱10,000 现金，12/12-12/13 公益故事。12/09 第二场抽奖结果没读到。Meta 本期读取失败；官网促销页上期回 Access Restricted，本期未重试</div>
+      <div class="cell" data-lbl="Jackpot 看板">自称奖池 ₱30 亿；100 辆 Tesla 上期已抽出 10 辆（沿用）</div>
+      <div class="cell" data-lbl="本周高影响">低 — 详 <a href="#sig-02">§02 卡 2</a></div>
+
+      <div class="cell name"><b>PlayTime / PT Gaming</b><span class="grp">独立</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="本周动作"><span class="big">2</span> <span class="trend up">▲ +2</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">3%</span><div class="bar"><i style="width:3%;background:#4A4FB8"></i></div></div>
+      <div class="cell" data-lbl="主推价档">官方 X：「5 BILLION WISHMAS」12/09、12/12 直播抽奖，得主与见证方未写；周三红包每人 ₱200；周六档预告 ₱58M Flash Sale Rush。PlayTime Entertainment（与 PT Gaming 的法人关系未核实） 12/08 发声明讲媒体与娱乐合作。官网上期回防护页，本期未重试</div>
+      <div class="cell" data-lbl="Jackpot 看板">5 Billion WishMas（官方 X 自称，条款未读）</div>
+      <div class="cell" data-lbl="本周高影响">中 — 详 <a href="#sig-01">§02 卡 1</a>、<a href="#sig-06">§03 卡 6</a></div>
+
+      <div class="cell name"><b>GameZone</b><span class="grp">DigiPlus</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="本周动作"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">2%</span><div class="bar"><i style="width:2%;background:#4F8C5C"></i></div></div>
+      <div class="cell" data-lbl="主推价档">12/10 官方稿：与《Shake, Rattle & Roll》合作 27 集短剧，12/14 起每晚 8 点上线到 2027/01/09，对应八款联名游戏。Tour 第 6 季冠军见报。官方 X 窗内 0 则；Meta 本期读取失败</div>
+      <div class="cell" data-lbl="Jackpot 看板">每日免费 Tongits 赛最高 110k（广告自称，沿用）</div>
+      <div class="cell" data-lbl="本周高影响">中 — 详 <a href="#sig-05">§03 卡 5</a></div>
+
+      <div class="cell name"><b>OKBet / OKGames</b><span class="grp">独立</span><span class="status status-cold">🔵 WATCH</span></div>
+      <div class="cell" data-lbl="本周动作"><span class="big">0</span> <span class="trend flat">▬ ±0</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">2%</span><div class="bar"><i style="width:2%;background:#D86B27"></i></div></div>
+      <div class="cell" data-lbl="主推价档">官方 X：《OKAngels》第 4 集预告（12/11 一贴，观看约 60）。奖励中心本期未重读；Meta 无投放（本渠道不适用）；营运与交易未核</div>
+      <div class="cell" data-lbl="Jackpot 看板">Payday reward ₱120,000（上期页面字样，沿用）</div>
+      <div class="cell" data-lbl="本周高影响">低 — WATCH 只指内容观察，不代表复业或全停</div>
+
+      <div class="cell name"><b>Bet88</b><span class="grp">独立</span><span class="status status-cold">🔵 COLD</span></div>
+      <div class="cell" data-lbl="本周动作"><span class="big">1</span> <span class="trend up">▲ +1</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">2%</span><div class="bar"><i style="width:2%;background:#C2272D"></i></div></div>
+      <div class="cell" data-lbl="主推价档">官方 X 窗内约 40 则：12/12 写明「注册并完成实名验证送 20 次免费旋转」；另有 ₱70M 与 ₱72M 奖池活动、每日登入最高 ₱580、每天 ₱100,000 抽奖、帽子戏法与大三元各返 25%；Originals 上架 Scatter Ace。官网上期回地区限制页，本期未重试</div>
+      <div class="cell" data-lbl="Jackpot 看板">₱72M prize pool（官方 X 自称，出资方未写）</div>
+      <div class="cell" data-lbl="本周高影响">低 — 详 <a href="#sig-03">§02 卡 3</a></div>
+
+      <div class="cell name"><b>OKADA PLAY</b><span class="grp">PhilWeb × Okada Manila</span><span class="status status-active">🟠 ACTIVE</span></div>
+      <div class="cell" data-lbl="本周动作"><span class="big">0</span> <span class="trend flat">▬ ±0</span></div>
+      <div class="cell" data-lbl="SOV%"><span class="big">1%</span><div class="bar"><i style="width:1%;background:#8B7355"></i></div></div>
+      <div class="cell" data-lbl="主推价档">本期无品牌自身新数据；官方促销页与 Meta 广告主未查</div>
+      <div class="cell" data-lbl="Jackpot 看板">— 待披露</div>
+      <div class="cell" data-lbl="本周高影响">低 — 本期未查（记录 0，非活动量结论）</div>
+</div>
+    <div class="sec-deck"><b>价档面。</b>本期读到的数字：ArenaPlus「New User Rewards up to P565」（每日监听 12/12 读取，63 则）；Bet88 完成实名验证送 20 次免费旋转、每日登入最高 ₱580、每天 ₱100,000 抽奖；PT Gaming 周三红包每人 ₱200、周六档预告 ₱58M Flash Sale Rush；CasinoPlus 礼物车答题最高 ₱10,000 现金。BingoPlus 改版素材不写金额。各站站内页本期未重试，条款都没有读到。</div>
+    <div class="sec-deck"><b>Meta 广告库。</b>12/14 三次开页都回错误，本期没有读到。每日监听的读数（口径是它各自的窗口，不是本刊的一周）：12/08 BingoPlus 窗内 3 则、ArenaPlus 77 则；12/09 BingoPlus 7 则、ArenaPlus 122 则；12/12 BingoPlus 9 则、ArenaPlus 116 则（其中 ₱565 文案 63 则）。GameZone 与 CasinoPlus 本周没有读数。数字不与 W50 比较。</div>
+  </section>
+
+  <section class="sec" id="moves-sec">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">Weekly Moves</span>
+      <h2>本周投放卡（W51）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">附录：2 张投放卡。Meta 广告库本期读取失败，卡内数字与 Library ID 都取自每日监听记录，不报各家总量，不与上期比较。</div>
+    <div class="moves" id="moveCards">
+
+      <div class="mcard" id="ad-01" style="border-top-color:#2A5FAA">
+        <div class="top"><span class="logo" style="background:#2A5FAA;width:26px;height:26px;font-size:10px">AP</span>
+          <div class="meta"><b>ArenaPlus</b><span>12/08-12/12（每日监听读取）</span></div>
+          <span class="sev mid">中影响</span>
+        </div>
+        <h4>ArenaPlus 主持人系列 5 则，<span class="hi">₱565 文案 63 则。</span></h4>
+        <div class="detail">每日监听 12/09 读取：12/08 深夜新开同一位红西装男主持人 5 则，全部导向 arenaplus.app；同日新开「Time To Win 100,000,000!」18 则（下列只存 1 个样本 ID）。12/12 读取：窗内 116 则、载入 221 则（页首约 370 笔），「New User Rewards up to P565」占 63 则。</div>
+        <div class="detail"><b>每日监听记录的 Library ID（6 则）：</b><a href="https://www.facebook.com/ads/library/?id=1463422525494351">1463422525494351</a> · <a href="https://www.facebook.com/ads/library/?id=2462515810823733">2462515810823733</a> · <a href="https://www.facebook.com/ads/library/?id=4732233860432237">4732233860432237</a> · <a href="https://www.facebook.com/ads/library/?id=1514564100828896">1514564100828896</a> · <a href="https://www.facebook.com/ads/library/?id=2804092160011487">2804092160011487</a> · <a href="https://www.facebook.com/ads/library/?id=1397863328923801">1397863328923801</a></div>
+        <div class="detail">⚠️ 口径提醒：Meta 广告库 12/14 读取失败，以上数字与 ID 都没有重读；₱565 的 63 则没有逐则 ID；素材图没有逐则看。</div>
+        <div class="src">出处：<a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=257670834093707">Meta 广告库 · ArenaPlus（广告主锁定）</a></div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——见 §05 卡 8。</span></div>
+      </div>
+
+      <div class="mcard" id="ad-02" style="border-top-color:#E89AAA">
+        <div class="top"><span class="logo" style="background:#E89AAA;width:26px;height:26px;font-size:10px">BP</span>
+          <div class="meta"><b>BingoPlus</b><span>12/08-12/11（每日监听读取）</span></div>
+          <span class="sev mid">中影响</span>
+        </div>
+        <h4>BingoPlus 改版广告 12/11 开刊，<span class="hi">先投预告。</span></h4>
+        <div class="detail">每日监听读取：12/08 开刊「Something MORE」预告 1 则（图上文字「IT ALL ADDS UP. SOON.」「More confidence / More prizes / More entertainment」）；12/11 开刊改版广告 1 则（Fast Withdrawal、Better Customer Service、VIP Manager、New Games、Safe and Registered）与「JESSI｜BingoPlus」活动照 2 则。12/12 读取：窗内 9 则、载入 18 则（页首约 20 笔）。</div>
+        <div class="detail"><b>每日监听记录的 Library ID：</b><a href="https://www.facebook.com/ads/library/?id=1204218725617718">1204218725617718</a> · <a href="https://www.facebook.com/ads/library/?id=1436896355192528">1436896355192528</a> · <a href="https://www.facebook.com/ads/library/?id=3450417961796574">3450417961796574</a> · <a href="https://www.facebook.com/ads/library/?id=996666699830659">996666699830659</a></div>
+        <div class="detail">⚠️ 口径提醒：Meta 广告库 12/14 读取失败，以上没有重读。</div>
+        <div class="src">出处：<a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=PH&amp;view_all_page_id=100332105816384">Meta 广告库 · BingoPlus（广告主锁定）</a></div>
+        <div class="impact"><span><b>提议（对 客户 X）：</b>观察——见 §03 卡 4。</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec" id="timeline">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">Timeline · 近两周大事记</span>
+      <h2>时间轴（双周倒序）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="tl">
+      <div class="trow"><span class="d">12/13</span><span class="dot blue"></span><span class="cat">公关</span><span class="br">ArenaPlus</span><span class="desc">BusinessWorld 刊出以投注数据写国家队资格赛的新闻稿（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/12</span><span class="dot blue"></span><span class="cat">促销</span><span class="br">Bet88</span><span class="desc">官方 X：注册并完成实名验证送 20 次免费旋转（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/12</span><span class="dot blue"></span><span class="cat">促销</span><span class="br">PlayTime</span><span class="desc">官方 X：「5 BILLION WISHMAS」晚 7 点直播抽奖；12/09 也有一场（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot orange"></span><span class="cat">品牌</span><span class="br">BingoPlus</span><span class="desc">发布会推出「My BingoPlus」，主打出金、客服与 VIP 经理 [trigger-2026-12-12]（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot green"></span><span class="cat">合作</span><span class="br">GameZone</span><span class="desc">官方稿：与《Shake, Rattle & Roll》合作 27 集短剧，12/14 起每晚 8 点（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot orange"></span><span class="cat">产品</span><span class="br">DigiPlus</span><span class="desc">asgam：2027 年目标推 100 款新游戏 [trigger-2026-12-12]（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/09</span><span class="dot orange"></span><span class="cat">立法</span><span class="br">众议院</span><span class="desc">BusinessMirror：技术工作小组同时起草全面禁止与严格监管两版，12/07 首次开会（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/09</span><span class="dot orange"></span><span class="cat">市场</span><span class="br">PAGCOR</span><span class="desc">Philstar：主席称实体赌场博彩活动下滑约 10%、线上受创严重（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/09</span><span class="dot orange"></span><span class="cat">监管</span><span class="br">PAGCOR</span><span class="desc">公布实体赌场五级发照框架，新闻稿未提线上 [trigger-2026-12-12]（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/08</span><span class="dot blue"></span><span class="cat">广告</span><span class="br">ArenaPlus</span><span class="desc">每日监听：Meta 新开主持人系列 5 则与「Time To Win 100,000,000!」18 则 [trigger-2026-12-09]（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/08</span><span class="dot green"></span><span class="cat">公关</span><span class="br">PlayTime</span><span class="desc">PlayTime Entertainment 声明：第四季靠媒体与娱乐合作成长（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/08</span><span class="dot green"></span><span class="cat">赞助</span><span class="br">BingoPlus</span><span class="desc">Alex Eala 返乡赛在 Philippine Arena 举行；12/11 官方 X 发回顾与得奖玩家故事（W51）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/02</span><span class="dot orange"></span><span class="cat">监管</span><span class="br">PAGCOR</span><span class="desc">禁赌人员备忘录 RGD-ADV26002 发出并生效；12/12 才读到 [trigger-2026-12-12]（W51 补录）</span><span class="wk">W51</span></div>
+      <div class="trow"><span class="d">12/06</span><span class="dot green"></span><span class="cat">活动</span><span class="br">GameZone</span><span class="desc">GameZone Tour 第 6 季总决赛直播（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/06</span><span class="dot green"></span><span class="cat">赞助</span><span class="br">BingoPlus</span><span class="desc">官方稿：BingoPlus 为 12/08 Alex Eala 返乡赛官方赞助商；12/05-12/08 五个商场设摊（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/04</span><span class="dot orange"></span><span class="cat">风险</span><span class="br">BingoPlus</span><span class="desc">ABS-CBN：再有两名玩家就 Lucky Spin 向国家调查局投诉，称被要求签弃权书（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/04</span><span class="dot blue"></span><span class="cat">广告</span><span class="br">BingoPlus</span><span class="desc">Meta 新开「Real Winners, Real Stories」MV 2 则；官方 X 称与 Kim Chiu 合作（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/04</span><span class="dot blue"></span><span class="cat">广告</span><span class="br">ArenaPlus</span><span class="desc">Meta 一天新开 30 则，多为老虎机单款与内容短片（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/03</span><span class="dot blue"></span><span class="cat">促销</span><span class="br">CasinoPlus</span><span class="desc">官方稿：12/02 首场抽出 10 辆 Tesla，每人最多一个名额；Meta 一天新开 19 则（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/03</span><span class="dot blue"></span><span class="cat">促销</span><span class="br">Bet88</span><span class="desc">官方 X：Merry BetMas 与 Pragmatic Play Chip Rush 开跑（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/02</span><span class="dot orange"></span><span class="cat">财报</span><span class="br">DigiPlus</span><span class="desc">媒体圆桌：月活约 500 万、两年自研 100 多款游戏、巴西暂停；点名 PhilWeb 与 Bloomberry（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/01</span><span class="dot orange"></span><span class="cat">新进</span><span class="br">Solaire Online</span><span class="desc">asgam：Bloomberry 推出 Solaire Online，线上钱包与度假村互通（新闻稿 11/29）（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">12/01</span><span class="dot green"></span><span class="cat">会员</span><span class="br">BingoPlus</span><span class="desc">官方 X：Superstar Showdown 奖池 ₱1 亿；12/10 Bingo-Oke 与 JESSI App 内演出（12/04 公布）（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">11/30</span><span class="dot blue"></span><span class="cat">促销</span><span class="br">PlayTime</span><span class="desc">官方 X：「5 BILLION WISHMAS」开跑，奖品含 200 辆 BYD（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">11/30</span><span class="dot orange"></span><span class="cat">监管</span><span class="br">中国</span><span class="desc">国务院公布《跨境赌博防治条例》，2027/01/01 施行 [trigger-2026-12-02]（W50）</span><span class="wk">W50</span></div>
+      <div class="trow"><span class="d">10/02</span><span class="dot"></span><span class="cat">法规</span><span class="br">BSP</span><span class="desc">支付诚信草案意见截止（已过 73 天），未见正式通函</span><span class="wk">W38→W45</span></div>
+      <div class="trow"><span class="d">09/30</span><span class="dot"></span><span class="cat">监管</span><span class="br">PAGCOR</span><span class="desc">B2B 认证宽限到期（已过 75 天）；未见再延期、未见停用名单</span><span class="wk">W30→W45</span></div>
+      <div class="trow"><span class="d">07/01</span><span class="dot"></span><span class="cat">监管</span><span class="br">PAGCOR</span><span class="desc">最低保证费第一阶段生效；2027/01/01 起第二阶段上调（距今 18 天）</span><span class="wk">W27→W45</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="implications">
+    <div class="sec-lbl">
+      <span class="chip">附</span><span class="en">Implications · 威胁 / 机会</span>
+      <h2>影响推演（威胁 / 机会）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="impl-meth">
+      <h6>进场参数参考（皆为内部估算）</h6>
+      <ul>
+        <li><b>ARPU 以 ₱805 为基准，另留下修空间：</b>沿用 W46：Maybank 估 DigiPlus 每位活跃用户每月约 ₱805；进场模型以 ₱805 为基准、₱1,250 为乐观情境、₱725 为保守情境。PAGCOR 主席 12/08 说线上受创严重、玩家没有余钱；保守情境的权重维持调高。</li>
+        <li><b>获客成本与促销开支：</b>本周读到的新客入口是小额加实名验证（ArenaPlus ₱565、Bet88 20 次免费旋转）；实物大奖抽奖仍在跑。Meta 广告库本期读不到，广告量不作估计。保守情境仍按获客成本偏高估。</li>
+        <li><b>玩家规模参考：</b>沿用 W46：DigiPlus 第三季 MAU 590 万；12/02 的口头数字「约 500 万」口径未说明，暂不替换。</li>
+        <li><b>返利上限依监管规定：</b>按投注额或存款计的现金返利 1.5%（赌场桌台与街机类除外）、按净损失计的现金回赠 15%。</li>
+        <li><b>素材画面层限制：</b>ASC 第 2026-008 号通函自 2026/06/24 生效，广告不得出现或提及赌场游戏与器具。</li>
+        <li><b>登入与验证成本：</b>PAGCOR 备忘录 RGD-ADV26002 自 12/02 生效：每次登入前验证、实名验证有时限、禁赌人员限时退款。验证厂商与客服人力的成本，进场模型里要单列。</li>
+        <li><b>期限：</b>B2B 认证宽限 9/30 已过 75 天，停用名单仍未见公开；另一份 BSP 支付诚信草案意见截止 10/2 已过 73 天、未见正式通函；最低保证费第二阶段 2027/01/01、距今 18 天。</li>
+      </ul>
+    </div>
+    <div class="impl">
+      <div class="col threat"><h5><span class="dot"></span>威胁<span class="en">Threats</span></h5><ul>
+        <li><b>登入验证与名单剔除已是硬义务。</b>PAGCOR 备忘录 12/02 即日生效、没有过渡期，罚则是罚款或停牌。<em>不作为的代价（内部估算）：未量化；流程不到位的风险是停牌，属于最高一级。</em></li>
+        <li><b>广告与代言禁令进入起草。</b>众议院小组同时写全面禁止与严格监管两版，禁止名人代言与一切线上博彩广告在讨论清单内。<em>不作为的代价：未量化；获客若高度依赖付费广告与代言，禁令一出就要整套重做。</em></li>
+        <li><b>龙头把出金与客服当卖点。</b>BingoPlus 改版主打提款快、全天候客服与 VIP 经理，12/09 一则贴文 492.9 万次观看。<em>不作为的代价：未量化；玩家的比较基准从奖金移到服务时效。</em></li>
+        <li><b>自有内容与本土 IP 拉开差距。</b>DigiPlus 定 2027 年 100 款新游戏，GameZone 连播 27 集联名短剧。<em>不作为的代价：未量化；只上架供应商游戏的品牌，内容上没有可讲的独家。</em></li>
+      </ul></div>
+      <div class="col opp"><h5><span class="dot"></span>机会<span class="en">Opportunities</span></h5><ul>
+        <li><b>对照备忘录做一次流程自查</b>（零成本）。登入验证、实名时限、名单剔除、退款时限四项逐条核对，缺口交法务。</li>
+        <li><b>量一次自己的提款时效并写成数字</b>（零成本起）。先量再说；数字站得住才放进素材。<em>提醒：写实测值与条件，不写「保证」。</em></li>
+        <li><b>做一档「完成验证即送」的小额赠品</b>（内部估算 ~₱20K-₱60K / 每档，视上限而定）。把合规步骤做成新客入口。<em>提醒：先过法务，条款写明资格与有效期。</em></li>
+        <li><b>备一套不靠付费广告与代言的获客方案</b>（零成本起）。先算出现在的依赖比重，再排自有渠道与内容合作的顺位。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="fcard">
+      <h5>方法论 + 数据源</h5>
+      <p>8 家观察清单 + 产业 / 监管 / 立法动作。W51 沿用 W46 起的版面结构：先建事件库（snapshots/2026-W51/events.csv，21 笔，对照 W50 基线 19 笔）再看广告，Meta 广告库只当佐证；§02-§06 一事一卡。卡 1、2、3 来自品牌官方 X；卡 4 来自 BingoPlus 官方 X 与 Manila Times；卡 5 来自 GameZone 官方稿（BusinessWorld 付费稿栏目）；卡 6 来自 PlayTime Entertainment 声明（Philstar）；卡 7 来自 asgam；卡 8 来自 BusinessWorld 与每日监听的 Meta 记录；卡 9 来自 PAGCOR 备忘录（经每日监听读取）；卡 10 来自 BusinessMirror；卡 11 来自 Philstar。雷达沿用冻结基线，不在周报里调分。</p>
+      <p><b>⚠️ Meta 广告库：</b>12/14（UTC 约 04:20-04:25）以官方广告主 ID 开页三次，Meta 页面都回「Sorry, something went wrong」，本期没有读到任何广告。页面里的 Meta 数字全部沿用每日监听 12/08、12/09、12/12 的读数，并逐处标明；附录只列每日监听记录过的 10 个 Library ID，不报各家总量，也不与上期比较。只显示在投广告，早晚读数不同；「广告还在投」不等于「促销还有效」。只读，没有按赞、留言或点广告。</p>
+      <p><b>⚠️ 配图：</b>本期没有广告图（Meta 读取失败），改用文字摘录；含真人代言人的素材本来就不截图。</p>
+      <p><b>⚠️ 站内侦察：</b>DigiPlus 三站、CasinoPlus、Bet88、PT Gaming 的站内页上期都被地区限制或防护挡下（浏览器出口不在菲律宾），本期没有重试；OKBet 奖励中心与 OKADA PLAY 未重读。属地区限制与防护，不是抓取失败，也没有绕过。本机 Firecrawl 脚本本期未跑，业者官网的连线检查在排程环境做不了。</p>
+      <p><b>✅ 出处 canonical：</b>Philstar 两篇、BusinessMirror（众议院稿）、BusinessWorld 付费稿栏目一篇以 Chrome 实开，网址与页面 canonical 一致；BusinessWorld 体育版一篇与 asgam 一篇以抓取工具读全文，网址与页面 og:url 一致。Manila Times 一文先经转载页读全文，再实开原站页面，网址与页面 canonical 一致。BingoPlus 12/09 那则 X 贴文已实开；其余 X 贴文取自每日监听快照，未逐条实开。Bilyonaryo、BusinessMirror（GameZone 同稿）、Manila Standard 三条只读到搜索摘要。</p>
+      <p><b>⚠️ 社群信号：</b>CasinoPlus、BingoPlus、ArenaPlus、OKBet、Bet88、PT Gaming 官方 X 已读（每日监听快照，最后抓取 12/13 17:10 UTC；每帐号每次只取最近 20 则，PT Gaming 12/07-12/08 的贴文不在快照内）；GameZone 官方 X 窗内 0 则。Reddit / Threads / Facebook 公开群组、Telegram、TikTok 未取样，本期没有玩家端材料。</p>
+      <p><b>⚠️ PAGCOR 一手来源：</b>PAGCOR 官网首页已读（12/14），窗内与线上相关的新稿只有 12/09 的实体赌场发照框架；备忘录 RGD-ADV26002 的关键条款已对照官方 PDF。其附件所列广告规则 RGD-ADV26001（11/11）与排除名册通告（10/27）原文未读。供应商新闻室与 App 商店不在完整取样范围。</p>
+      <p>连续状态起算日（本期锚点表口径）：B2B 认证宽限 9/30 已过 75 天；另一份 BSP 支付诚信草案意见截止 10/2 已过 73 天；最低保证费第二阶段 2027/01/01 距今 18 天；CasinoPlus 1.5% 自 2026-07-31 到期起算；体育档空窗自 2026-07-19 起算；CasinoPlus 罚单自 2026-08-24 起算，窗口内无新进展。周数以 clock_check 对照表为准。</p>
+      <p>触发讯号与采用说明：过去 7 天每日监听的 PH 相关 HIT 为 12/09（BingoPlus「Something MORE」付费预告、ArenaPlus 主持人系列）与 12/12（PAGCOR 禁赌人员备忘录、实体赌场发照框架、BingoPlus 改版、DigiPlus 100 款游戏）；12/07 的 BingoPlus 赛事挂名为弱讯号。BingoPlus 改版立卡 4、DigiPlus 立卡 7、ArenaPlus 立卡 8、备忘录立卡 9，都沿用每日监听的判断；实体赌场发照框架每日监听判为对线上没有直接义务，本刊只放进卡 11 与时间轴。Bet88 开户赠品、GameZone 联名短剧、PlayTime Entertainment 声明、众议院小组与 PAGCOR 主席受访五项每日监听没有立项，本刊因为改变判断基准而立卡。</p>
+      <p>排除的假讯号：新闻搜索把一篇「PAGCOR 就 Ivana Alawi 送 iPhone 活动罚业者 ₱100 万」标成一天前，页面发布日是 2026-09-08，属旧闻，没有采用；Betano 中止赞助谈判一则每日监听判为旧闻重报，同样没有采用。</p>
+      <p>来源名单为草案，覆盖度未经确认。数据窗口 12/07-12/14 回顾、12/14-12/21 展望。</p>
+      <div class="srcs"><span><i class="partial"></i>Meta 广告库 12/14<em>读取失败；数字沿用每日监听 12/08-12/12 记录</em></span><span><i class="ok"></i>Philstar / BusinessMirror / BusinessWorld / asgam / Manila Times<em>PAGCOR 主席受访、众议院小组、GameZone 联名、ArenaPlus 数据稿、DigiPlus 100 款、BingoPlus 改版</em></span><span><i class="ok"></i>六个品牌官方 X（每日监听快照）</span><span><i class="ok"></i>PAGCOR 官网与备忘录<em>首页已读；备忘录经每日监听读取</em></span><span><i class="partial"></i>业者站内页<em>需菲律宾 IP，本期未重试</em></span></div>
+    </div>
+    <div class="fcard">
+      <h5>下期（W52 · 2026-12-21）追踪清单</h5>
+      <ol><li><span class="n">1</span>BingoPlus 改版：提款时效有没有写成数字、其余「惊喜」的内容、媒体与玩家的反应</li><li><span class="n">2</span>PAGCOR 备忘录：各品牌登入流程的变化；广告规则 RGD-ADV26001 原文补读</li><li><span class="n">3</span>众议院小组：下次会议日期与两份提案的时程</li><li><span class="n">4</span>GameZone 联名短剧首集（12/14）之后的互动与投放；八款游戏的上线情况</li><li><span class="n">5</span>PT Gaming 与 CasinoPlus 的直播抽奖是否公布得主与见证方；CasinoPlus 12/16、12/23、12/24、12/25 场次</li><li><span class="n">6</span>Meta 广告库恢复后补读四个官方广告主，核对 ₱565 与主持人系列的则数</li><li><span class="n">7</span>BSP 支付草案 12/11 征询截止后的动向；Solaire Online 的上线日与投放</li></ol>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <span><b>COMPETITOR // BRIEF</b> · 2026-W51 · PH iGaming · 8 家观察清单</span>
+    <span>数据窗口 12/07-12/14 回顾 · 12/14-12/21 展望</span>
+  </div>
+</div>
+</div>
+
+<script>
+const RADAR_LABELS = ['品牌力','体验','内容','定价','留存','通路'];
+const RADAR_LABELS_ZH = ['','','','','',''];
+
+const BRANDS = {
+  bingoplus:  { name:'BingoPlus',           color:'#E89AAA', scores:[83,75,86,70,78,85] },
+  arenaplus:  { name:'ArenaPlus',           color:'#2A5FAA', scores:[60,70,70,65,60,75] },
+  gamezone:   { name:'GameZone',            color:'#4F8C5C', scores:[35,70,65,75,70,50] },
+  casinoplus: { name:'CasinoPlus',          color:'#B89968', scores:[75,70,75,60,70,60] },
+  okbet:      { name:'OKBet / OKGames',     color:'#D86B27', scores:[50,60,60,60,60,60] },
+  bet88:      { name:'Bet88',               color:'#C2272D', scores:[50,60,65,60,65,55] },
+  playtime:   { name:'PlayTime / PT Gaming',color:'#4A4FB8', scores:[85,70,70,65,70,65] },
+  okadaplay:  { name:'OKADA PLAY',          color:'#8B7355', scores:[32,25,30,25,20,50] }
+};
+let selfId = 'playtime';
+let vsId = 'gamezone';
+const cx=160, cy=160, R=130;
+const angle = i => (Math.PI*2*i)/6 - Math.PI/2;
+
+function ringPolygon(rr){
+  return Array.from({length:6},(_,i)=>`${cx+rr*Math.cos(angle(i))},${cy+rr*Math.sin(angle(i))}`).join(' ');
+}
+function polyPoints(values){
+  return values.map((v,i)=>{const r=(v/100)*R;return `${cx+r*Math.cos(angle(i))},${cy+r*Math.sin(angle(i))}`;}).join(' ');
+}
+function labelPos(i,off=22){
+  const x = cx + (R+off)*Math.cos(angle(i));
+  const y = cy + (R+off)*Math.sin(angle(i)) + 4;
+  return {x,y};
+}
+
+function initRadar(){
+  const ringsG = document.getElementById('rings');
+  [1,.75,.5,.25].forEach((s,i)=>{
+    const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    p.setAttribute('points',ringPolygon(R*s));
+    p.setAttribute('fill', i===0 ? 'rgba(255,255,255,.04)' : 'none');
+    p.setAttribute('stroke','rgba(255,255,255,.18)');
+    ringsG.appendChild(p);
+  });
+  const axesG = document.getElementById('axes');
+  for(let i=0;i<6;i++){
+    const x=cx+R*Math.cos(angle(i)), y=cy+R*Math.sin(angle(i));
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',x);l.setAttribute('y2',y);
+    l.setAttribute('stroke','rgba(255,255,255,.1)');
+    axesG.appendChild(l);
+  }
+  const labG = document.getElementById('labels');
+  RADAR_LABELS.forEach((lbl,i)=>{
+    const p=labelPos(i,18);
+    const t1=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t1.setAttribute('x',p.x);t1.setAttribute('y',p.y-6);t1.setAttribute('text-anchor','middle');
+    t1.setAttribute('fill','#fff');t1.setAttribute('font-size','11');t1.setAttribute('font-weight','800');
+    t1.textContent=lbl;
+    labG.appendChild(t1);
+    const t2=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t2.setAttribute('x',p.x);t2.setAttribute('y',p.y+6);t2.setAttribute('text-anchor','middle');
+    t2.setAttribute('fill','rgba(255,255,255,.6)');t2.setAttribute('font-size','9');
+    t2.textContent=RADAR_LABELS_ZH[i];
+    labG.appendChild(t2);
+  });
+  const selfSel = document.getElementById('selfsel');
+  Object.entries(BRANDS).forEach(([id,d])=>{
+    const opt = document.createElement('option');
+    opt.value = id; opt.textContent = d.name;
+    if(id===selfId) opt.selected = true;
+    selfSel.appendChild(opt);
+  });
+  selfSel.addEventListener('change', e => { selfId = e.target.value; render(); });
+
+  const vsbtns = document.getElementById('vsbtns');
+  Object.entries(BRANDS).forEach(([id,d])=>{
+    const b = document.createElement('button');
+    b.dataset.id = id;
+    b.innerHTML = `<i style="background:${d.color}"></i>${d.name}`;
+    if(id===vsId) b.classList.add('active');
+    b.onclick = () => {
+      vsId = id;
+      document.querySelectorAll('#vsbtns button').forEach(x => x.classList.toggle('active', x.dataset.id===id));
+      render();
+    };
+    vsbtns.appendChild(b);
+  });
+
+  render();
+}
+function render(){
+  const self = BRANDS[selfId];
+  const vs = BRANDS[vsId];
+  const polySelf = document.getElementById('polySelf');
+  const polyVs = document.getElementById('polyVs');
+  polySelf.setAttribute('points', self.closed ? '' : polyPoints(self.scores));
+  polyVs.setAttribute('points', vs.closed ? '' : polyPoints(vs.scores));
+  polyVs.setAttribute('fill', vs.closed ? 'none' : vs.color);
+  polyVs.setAttribute('stroke', vs.closed ? 'none' : vs.color);
+  document.getElementById('legendSelf').textContent='基线 · '+self.name;
+  document.getElementById('legendVs').textContent=vs.name;
+  document.getElementById('legendVsColor').style.background=vs.closed?'#555':vs.color;
+  const grid = document.getElementById('radarGrid');
+  grid.innerHTML='';
+  RADAR_LABELS.forEach((lbl,i)=>{
+    const sv = self.closed ? 'N/A' : self.scores[i];
+    const vv = vs.closed ? 'N/A' : vs.scores[i];
+    const lead = (!self.closed && !vs.closed && vs.scores[i] > self.scores[i]);
+    grid.innerHTML += `<span>${lbl}</span><span>${sv}</span><span>vs</span><span style="color:${lead?'var(--neg)':'var(--pos)'}">${vv}</span>`;
+  });
+}
+initRadar();
+</script>
+</body>
+</html>

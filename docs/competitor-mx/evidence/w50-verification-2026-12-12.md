@@ -28,13 +28,10 @@
 | Winpot 圣诞页与奖金说明页 | https://www.winpot.mx/christmas_2026 、https://www.winpot.mx/info/bonus-information | 圣诞页正文为图片，未读到文字；奖金说明页为通用说明，未见 $500 的专项条款。 |
 | La Voz 12/10 | https://periodicolavoz.com.mx/nacion/publicidad-de-apuestas-y-bonos-bajo-la-lupa-del-congreso/389204 | 全文已读（经抓取工具）。页面署日期 12/10 13:14，抓取工具另读到 12/11，本报按 12/10 记。内容：墨西哥城提案四点；Segob 草案未提交联邦国会；常会 12/15 结束。文内最新的事实节点为 10/13，并含一条 OneFootball 博彩导购链接。 |
 | Blask 墨西哥页面 | https://blask.com/en/articles/mexico-igaming-market-q1-2026/ | 标示 12/10 更新。11 月品牌需求份额表前十：Caliente 32.2%、BetMexico 8.9%、Codere 5.1%、Playdoit 4.7%、AFun (MX) 4.5%、Betmaster 4.0%、Novibet 4.0%、Rushbet 2.7%、MexBoss 2.5%、Winpot 2.4%；离岸需求 6.53%。页面自述为建模估算。 |
-| casino.guru 论坛帖 | https://casino.guru/forum/complaints-discussion/casino-betroia-scam （第 1、2 页） | 标示 3 页、49 则回复。只显示相对时间：首帖约 10 个月前，已读两页最晚约 7 个月前。内容为用户自述的提款被拒、待处理与客服不回复，另有流水倍数与条款不符的说法；一人回报后来到账。第 3 页未读。 |
-| casino.guru 评测页 | https://casino.guru/betroia-casino-review | 搜寻摘要读到一宗「withdrawals delayed」申诉，争议金额 Mex$831；评测页全文未打开。 |
-| 近似域名 | 搜寻结果 | betroia-casino.com（ScamAdviser 信任分极低）、betroia.dev（导览类站点）；每日监听 12/7 另记 betroia.one。归属均未核。 |
 
 ## 沿用上期，本次未重读条款
 
-- Caliente Sports／Casino 无存款与首存条款：沿用 11/14 原文核验（本次只确认列表与广告仍在）。
+- Caliente 体育与赌场的 MXN $1,000 免存款礼分属两项优惠。体育版 12/14 重核官网条款：奖金 10 倍、至少 10 笔有效投注、提款上限 MXN $3,000，提款前须至少存 MXN $100。赌场版 40 倍沿用 11/14 核验，12/12 只确认列表和广告仍在；不得套用体育版提款条件。首存条款仍沿用 11/14 核验。
 - Caliente Gran Fin de Año、Mercedes: Objetivo Final：沿用 12/5 全文读取（本次确认仍在列表）。
 - teammexico 体育无存款 $1,500 与体育首存 $3,000 条款：沿用 12/5 全文读取（本次确认仍在列表）。
 - Codere 体育欢迎条款页：沿用 11/21 读取。
@@ -51,7 +48,6 @@
 - Playdoit、Novibet、Jugabet、Brazino777 官网：本期未读。主域名只确认了本期打开的 caliente.mx、teammexico.mx、codere.mx、winpot.mx。
 - Segob 法案条文与国会收件纪录、墨西哥城议会提案原文：均未见一手。常会 12/15 结束一点出自 La Voz 与上期 SIPSE 报道，未另查国会日程页。
 - 决赛首回合（12/10）赛果未查。球会赞助合约未另行查证。
-- casino.guru 帖内陈述的真实性、第 3 页内容、发帖的确切日期；上期 Facebook 群组帖本期未复查。
 - 出处 canonical 逐条打开未执行；官方 X、Instagram、TikTok 未抽样。
 
 ## 抽取口径说明

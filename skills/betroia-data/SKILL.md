@@ -28,7 +28,7 @@ description: 查询 Betroia(290102) 的会员/渠道/设备/IP、充提钱包与
 - 方式二：复制 endpoints.example.json 为 endpoints.local.json（已在 .gitignore 里）并填入真实地址
 - 自用的 .skill 包可以直接把真实地址写在上面五行里；这样的文件不要提交
 
-# 实测备注（2026-12-18 更新；与文档不一致的地方以实测为准，再变时更新这里）
+# 实测备注（2026-12-18 实测后更新；与文档不一致的地方以实测为准，再变时更新这里）
 - 早期文档写过另一个控制台域名和 state=done / outcome / outputs.data 的返回格式，都已作废；本文件上面的写法是实测正确的。
 - output.data 里除了文档列的字段，还有 notes、rows_read、elapsed_ms。run_id 是 32 位十六进制字符串。数值字段是数字类型，ID 类多为字符串。
 - user_ids 参数最长 256 个字符，超了返回 HTTP 422 BAD_INPUTS。一次最多带约 25 个会员 ID，多了要分批。
@@ -45,8 +45,29 @@ description: 查询 Betroia(290102) 的会员/渠道/设备/IP、充提钱包与
   - 留存按首充口径自算：E 接口 user_daily 按会员分批取，与 retention_report 核对一致。
   - 单个游戏的表现：E 接口 game_report 按天取（每页 500 行可用，一天约 2,400 款游戏），用「占全站投注人数的比例」排除大盘波动；C 接口 user_bet_summary 加 game_ids 按天取，可分新老玩家。games 里同名游戏有多个厂商版本，先按 game_id 确认是哪一款。
   - 首页排序 / 推荐改动时间：E 接口 admin_logs 加 keyword=Game，能看到 SaveGameSort 的编辑时间，看不到改了什么；game_recommend_config 只有当前配置，没有历史。
-- 已实测可用：same_ip_accounts、admin_logs、activity_config_history、user_profile 的 register_ip_hash、login_detail 的 login_ip_hash、game_report、maker_report、user_bet_summary（game_ids）、games、makers、game_recommend_config。
-- 尚未实测：vip_changes、login_results、daily_balance、sport_orders、jackpot_rewards、bet_histories_balance、login_terminal_summary、fission_report、withdraw_orders 的 account_hash。
+- 2026-12-18 实测（23 个小查询全部成功，12-14 出错的 reward_records、activity_risk 已恢复）：
+  - 文档没列、实际返回的字段：
+    - user_profile：reg_cli_type、status、is_pay
+    - login_detail：cli_type、app_pack_no、is_first_login、is_login_by_token、phone_brand（多为空）
+    - recharge_orders / first_recharge：login_os_type、login_device_hash（下单时的登录系统和设备，可直接和 pay_os_type 比对，不用再关联 login_detail）、general_no、pay_type、point_type、vip_level、before_pay_count、add_money_status
+    - withdraw_orders：usd_rate、put_type、put_type_group_name、app_type、os_type、vip_level
+    - bet_histories：bonus_hit、flow、refund_bonus、game_class、general_no、user_type
+    - activity_risk：a_type、same_ip_user_ids、reward_cfg
+    - reward_records：reward_name、wallet_type、receivable_time、dama_multiple、source、vip_level
+    - sport_orders：bonus_bet、refund_reason、maker_id
+    - admin_logs：log_id、operator_id
+  - 日期格式不统一：E 组的 stat_day / day_time 是 20261217（整数），A、B、C 组是 2026-12-17。合并前先统一。
+  - output.data.notes 会写明哪些字段按脱敏规定不提供、哪些是带密钥的编号；编号是「第 1 版密钥」，换版后对不上。
+  - 核对结果：
+    - withdraw_orders.account_hash 是 32 位大写，usd_amount = point ÷ usd_rate，和文档一致
+    - login_terminal_summary 各端 pay_amount 合计比 platform_report 少 0.05%；各端 active_users 相加比全盘口多约 8%（一人多端），和文档一致
+    - bet_histories_balance：balance_after = balance_before − bet + hit，逐笔对得上
+    - daily_balance：前一天收盘 + 当天变动 = 当天收盘，对得上
+    - bonus_detail 的 opt_code 是整数；opt_code 12 的 give_amount = platform_report.first_recharge_bonus；bonus_detail 合计 = give_cash_amount，platform_report.give_amount = give_cash_amount + commission_amount
+    - retention_report 观察日是今天的格子是半截数（12-16 批次的 d3 在 12-18 只算到 04:00），和文档一致
+    - sport_orders 1 天范围内能区分 settled_won / settled_lost / refunded / unsettled
+  - code_dict 有 app_type（19 种）、cli_type、os_type、kyc_status、login_act_type、user_type、recharge/withdraw 状态等，取值以它为准。
+- 已实测可用：上面列的全部数据集，加上 vip_changes、login_results、daily_balance、sport_orders、jackpot_rewards、bet_histories_balance、login_terminal_summary、fission_report、withdraw_orders 的 account_hash。
 
 # 辅助脚本（可选）
 `scripts/betroia.py` 把「POST → 轮询 → 429 重试 → 翻页」包成一条命令，已带浏览器 User-Agent，也认早期文档的 state/outcome/outputs 格式。接口代号 A–E。地址按顺序找：环境变量 BETROIA_HOOK_A…E → 同目录的 endpoints.local.json → 本文件的地址行：

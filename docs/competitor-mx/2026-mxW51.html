@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>竞品周报 · MX-W51 · 墨西哥 iGaming</title>
+<style>
+:root{
+  --ink:#1f1d1a; --ink-2:#4a4742; --ink-3:#8a857d;
+  --paper:#fff; --paper-2:#f7f5f1;
+  --rule:#d9d4cb; --rule-2:#ebe6dd;
+  --hi:#fff3a6;
+  --pos:#c9e4cf; --pos-ink:#2f6b3b;
+  --neu:#e1dfd9; --neu-ink:#5b574e;
+  --neg:#f1c9c5; --neg-ink:#8a3a33;
+  --warn:#fce8c2; --warn-ink:#8a5f1a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{-webkit-text-size-adjust:100%;}
+html{scroll-behavior:smooth;}
+body{
+  background:#f0eee9;
+  font-family:Arial,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);min-height:100vh;font-size:13px;line-height:1.65;
+}
+a{color:inherit;}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;}
+.hi{background:var(--hi);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.shell{max-width:1320px;margin:0 auto;background:#fff;}
+
+.mast{background:#1f1d1a;color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.mast .mark{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.3em;border:1px solid rgba(255,255,255,.4);padding:6px 10px;flex:none;}
+.mast .ttl{flex:1;min-width:200px;}
+.mast .ttl h1{font-size:22px;font-weight:800;letter-spacing:-.01em;}
+.mast .ttl .sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;}
+.mast .logos{display:flex;gap:5px;flex:none;flex-wrap:wrap;}
+.mast .lang{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px;flex:none;}
+.mast .lang a,.mast .lang button{border:none;background:none;cursor:pointer;padding:5px 12px;border-radius:99px;color:rgba(255,255,255,.7);font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-decoration:none;line-height:1;}
+.mast .lang .active{background:#fff;color:var(--ink);}
+.logo{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid rgba(0,0,0,.06);flex:none;}
+.logo.closed{opacity:.4;text-decoration:line-through;}
+
+.subnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:11px;}
+.subnav b{color:var(--ink-3);letter-spacing:.16em;margin-right:6px;}
+.subnav a{color:var(--ink-2);text-decoration:none;padding:4px 10px;border:1px solid var(--rule);border-radius:99px;transition:all .15s;}
+.subnav a:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+.body{padding:8px 32px 32px;}
+
+.sec{margin-top:32px;scroll-margin-top:60px;}
+.sec-lbl{margin-bottom:10px;}
+.sec-lbl .chip{background:var(--ink);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:.06em;margin-right:8px;}
+.sec-lbl .en{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:700;}
+.sec-lbl h2{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:8px;}
+.sec-lbl .rule{height:2px;background:var(--ink);margin-top:10px;}
+.sec-deck{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.7;}
+
+.exec{margin-top:24px;}
+.exec h3{font-size:30px;font-weight:800;letter-spacing:-.015em;line-height:1.4;max-width:90%;}
+.exec h3 .line{display:block;}
+.exec h3 .line + .line{margin-top:6px;}
+.exec p.deck{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin-top:18px;max-width:80%;}
+.exec p.deck b{color:var(--ink);}
+.exec p.deck + p.deck{margin-top:12px;}
+.exec p.deck em{font-style:normal;color:var(--ink-3);font-size:11.5px;}
+.exec .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+.exec .axis{border-left:3px solid var(--ink);padding:8px 14px;font-size:12px;color:var(--ink-2);line-height:1.7;}
+.exec .axis b{color:var(--ink);display:block;margin-bottom:2px;}
+
+.kpi{margin-top:14px;border:1px solid var(--ink);display:grid;grid-template-columns:minmax(170px,1.2fr) .8fr .8fr 1.1fr 1fr 1.5fr;}
+.kpi .head{background:var(--paper-2);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-3);text-transform:uppercase;font-weight:800;border-bottom:2px solid var(--ink);padding:12px;}
+.kpi .cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 12px;font-size:12px;line-height:1.6;}
+.kpi .cell:nth-child(6n){border-right:none;}
+.kpi .name{display:flex;align-items:flex-start;gap:10px;flex-direction:column;}
+.kpi .name b{font-size:13px;display:block;}
+.kpi .name .grp{font-size:10px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;letter-spacing:.05em;display:block;margin-top:1px;}
+.kpi .name .status{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:800;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace;display:inline-block;margin-top:5px;}
+.kpi .name .status-hot{background:#1f1d1a;color:#fff;}
+.kpi .name .status-active{background:#fbe3b3;color:#8a5f1a;}
+.kpi .name .status-alert{background:var(--neg);color:var(--neg-ink);}
+.kpi .name .status-cold{background:#d6e4f0;color:#2A5FAA;}
+.kpi .name .status-closed{background:#2b2b2b;color:#bbb;}
+.kpi .cell.closed{color:var(--ink-3);font-style:italic;}
+.kpi .big{font-weight:800;font-size:16px;}
+.trend{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:3px;font-size:10.5px;font-weight:700;}
+.trend.up{background:var(--pos);color:var(--pos-ink);}
+.trend.down{background:var(--neg);color:var(--neg-ink);}
+.trend.flat{background:var(--neu);color:var(--neu-ink);}
+.trend.new{background:#1f1d1a;color:#fff;}
+.bar{height:8px;background:var(--rule-2);border-radius:2px;overflow:hidden;margin-top:6px;}
+.bar > i{display:block;height:100%;}
+.sev{padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;}
+.sev.high{background:var(--neg);color:var(--neg-ink);}
+.sev.mid{background:var(--neu);color:var(--neu-ink);}
+.sev.low{background:var(--pos);color:var(--pos-ink);}
+
+.strat{margin-top:14px;background:#1f1d1a;color:#fff;padding:26px 30px;}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;}
+.qa{display:grid;grid-template-columns:auto 1fr;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);}
+.qa.full{grid-column:1/-1;}
+.qa .q{font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.55);font-weight:700;text-transform:uppercase;white-space:nowrap;}
+.qa .q .qchip{display:inline-block;background:rgba(255,255,255,.12);color:#fff;padding:3px 8px;border-radius:3px;font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:11.5px;letter-spacing:.06em;margin-bottom:5px;}
+.qa .a{font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.92);}
+.qa .a b{color:#fff;}
+.qa .a p{margin-bottom:6px;}
+.qa .src{display:block;color:rgba(255,255,255,.45);font-size:10.5px;margin-top:6px;}
+.qa .src a{color:rgba(255,255,255,.6);}
+
+.radar{margin-top:14px;background:#1f1d1a;color:#fff;padding:24px;}
+.radar-formula{background:rgba(255,255,255,.05);padding:14px 16px;margin-bottom:14px;border-radius:4px;}
+.radar-formula h6{font-size:11px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;}
+.radar-formula table{width:100%;font-size:11.5px;color:rgba(255,255,255,.85);border-collapse:collapse;}
+.radar-formula td{padding:4px 8px;vertical-align:top;}
+.radar-formula td:first-child{font-weight:800;font-family:ui-monospace,Menlo,monospace;color:#fff;white-space:nowrap;width:130px;}
+.radar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.radar-head .lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:800;margin-bottom:4px;}
+.radar-head .sub{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.55;}
+.radar-head .self-pick{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.radar-head .self-pick .pick-lbl{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:800;}
+.vssel{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 32px 9px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><path d='M2 4 L5 7 L8 4' fill='none' stroke='white' stroke-width='1.5'/></svg>");background-repeat:no-repeat;background-position:right 10px center;}
+.vssel option{background:#1f1d1a;color:#fff;}
+.vsbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.vsbtns button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:4px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;}
+.vsbtns button:hover{background:rgba(255,255,255,.18);}
+.vsbtns button.active{background:#fff;color:var(--ink);}
+.vsbtns button i{display:inline-block;width:10px;height:10px;border-radius:50%;}
+.radar-body{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;}
+.radar-body .grid{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px 16px;font-size:12.5px;}
+.radar-body .grid span:nth-child(4n+1),.radar-body .grid span:nth-child(4n+3){color:rgba(255,255,255,.55);font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;}
+.radar-body .grid span:nth-child(4n+2),.radar-body .grid span:nth-child(4n+0){font-weight:700;}
+.radar-body .legend{display:flex;gap:18px;margin-top:18px;font-size:11.5px;}
+.radar-body .legend span{display:inline-flex;align-items:center;gap:6px;}
+.radar-body .legend i{width:12px;height:12px;display:inline-block;border-radius:2px;}
+.radar svg{width:100%;max-width:380px;display:block;margin:0 auto;}
+.radar-note{margin-top:12px;background:rgba(255,255,255,.05);border-left:3px solid rgba(255,255,255,.4);padding:10px 14px;font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.65;}
+.radar-note b{color:#fff;}
+
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-top:14px;}
+.mcard{border:1px solid var(--rule);border-top-width:4px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:9px;scroll-margin-top:60px;}
+.mcard .top{display:flex;align-items:center;gap:8px;}
+.mcard .top .meta{flex:1;}
+.mcard .top .meta b{font-size:12px;font-weight:700;display:block;}
+.mcard .top .meta span{font-size:10px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;}
+.mcard h4{font-size:14px;font-weight:700;line-height:1.5;}
+.mcard .detail{font-size:12px;line-height:1.7;color:var(--ink-2);}
+.mcard table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px;}
+.mcard table th{text-align:left;padding:4px 6px;font-weight:800;color:var(--ink-3);border-bottom:1px solid var(--rule);}
+.mcard table td{padding:5px 6px;border-bottom:1px solid var(--rule-2);vertical-align:top;}
+.mcard .warn{padding:8px 12px;background:var(--warn);border-left:3px solid var(--warn-ink);font-size:11.5px;color:var(--warn-ink);line-height:1.6;}
+.mcard .warn b{color:var(--warn-ink);}
+.mcard .social{padding:7px 12px;background:var(--paper-2);border-left:3px solid var(--ink-3);font-size:11px;color:var(--ink-2);line-height:1.6;}
+.mcard .src{font-size:11px;color:var(--ink-3);line-height:1.6;}
+.mcard .src a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--ink-3);}
+.mcard .impact{margin-top:auto;padding-top:8px;border-top:1px dashed var(--rule);font-size:11px;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;}
+.mcard .impact b{color:var(--ink);font-weight:700;}
+
+.tl{background:#fff;border:1px solid var(--rule);padding:4px 22px;margin-top:14px;}
+.trow{display:grid;grid-template-columns:80px 18px 90px 130px 1fr 60px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule-2);font-size:12.5px;}
+.trow:last-child{border-bottom:none;}
+.trow .d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-2);font-weight:700;}
+.trow .dot{width:10px;height:10px;border-radius:50%;justify-self:center;box-shadow:0 0 0 3px rgba(0,0,0,.06);}
+.trow .dot.warn{background:var(--neg-ink);}
+.trow .dot.pink{background:#c96442;}
+.trow .dot.blue{background:#2A5FAA;}
+.trow .dot.green{background:var(--pos-ink);}
+.trow .cat{font-family:ui-monospace,Menlo,monospace;background:var(--rule-2);color:var(--ink-2);padding:3px 8px;border-radius:3px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-align:center;}
+.trow .br{font-weight:800;font-size:12.5px;color:var(--ink);}
+.trow .desc{color:var(--ink-2);line-height:1.55;}
+.trow .wk{font-family:ui-monospace,Menlo,monospace;color:var(--ink-3);font-size:10.5px;text-align:right;}
+.tl-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--ink-2);}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px;}
+.tl-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+.impl-meth{margin-top:14px;background:var(--paper-2);border-left:3px solid var(--ink);padding:14px 18px;font-size:12px;line-height:1.75;color:var(--ink-2);}
+.impl-meth h6{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:.06em;margin-bottom:6px;}
+.impl-meth b{color:var(--ink);}
+.impl-meth ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-direction:column;gap:6px;}
+.impl-meth li{padding-left:14px;position:relative;}
+.impl-meth li::before{content:"·";position:absolute;left:2px;color:var(--ink-3);font-weight:800;}
+.impl{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl .col{background:#fff;border:1px solid var(--rule);border-top:4px solid;padding:22px 24px 24px;}
+.impl .col.threat{border-top-color:var(--neg-ink);}
+.impl .col.opp{border-top-color:var(--pos-ink);}
+.impl .col h5{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:18px;}
+.impl .col h5 .dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none;}
+.impl .col.threat h5 .dot{background:var(--neg-ink);}
+.impl .col.opp h5 .dot{background:var(--pos-ink);}
+.impl .col h5 .en{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.18em;color:var(--ink-3);font-weight:800;text-transform:uppercase;}
+.impl .col ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;}
+.impl .col li{display:block;padding:14px 16px;background:var(--paper-2);border-left:3px solid;font-size:12.5px;line-height:1.8;color:var(--ink-2);}
+.impl .col.threat li{border-left-color:var(--neg-ink);}
+.impl .col.opp li{border-left-color:var(--pos-ink);}
+.impl .col li b{color:var(--ink);}
+.impl .col li em{display:block;margin-top:6px;font-size:10.5px;color:var(--ink-3);font-style:normal;font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em;}
+
+.footer{margin-top:32px;display:grid;grid-template-columns:1.6fr 1fr;gap:14px;}
+.fcard{background:#fff;border:1px solid var(--rule);padding:20px 22px;}
+.fcard h5{font-size:13px;font-weight:800;margin-bottom:8px;}
+.fcard p{font-size:12px;line-height:1.75;color:var(--ink-2);margin-bottom:10px;}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 22px;align-items:start;}
+.srcs span{position:relative;display:block;padding-left:16px;font-size:11.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty;}
+.srcs i{position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%;}
+.srcs i.ok{background:var(--pos-ink);}
+.srcs i.partial{background:#c96442;}
+.srcs em{color:var(--ink-3);font-size:10px;font-style:normal;}
+.fcard ol{padding:0;list-style:none;}
+.fcard ol li{font-size:12px;line-height:1.75;color:var(--ink-2);padding:5px 0;display:flex;gap:8px;}
+.fcard ol li .n{color:#c96442;font-weight:700;font-family:ui-monospace,Menlo,monospace;flex:none;}
+.colophon{margin-top:24px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;flex-wrap:wrap;gap:8px;}
+.colophon b{color:var(--ink);letter-spacing:.16em;}
+
+@media (max-width:1023px){
+  .body{padding:8px 24px 28px;}
+  .mast{padding:18px 24px;}
+  .subnav{padding:8px 24px;font-size:10.5px;}
+  .kpi{grid-template-columns:1fr;}
+  .kpi .head{display:none;}
+  .kpi .cell{border-right:none;display:grid;grid-template-columns:120px 1fr;gap:8px;}
+  .kpi .cell::before{content:attr(data-lbl);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:800;}
+  .kpi .cell:nth-child(6n+1)::before{display:none;}
+  .kpi .name{grid-column:1/-1;}
+  .radar-body{grid-template-columns:1fr;}
+  .impl{grid-template-columns:1fr;gap:18px;}
+  .footer{grid-template-columns:1fr;}
+  .qa-grid{grid-template-columns:1fr;}
+  .qa.full{grid-column:auto;}
+  .trow{grid-template-columns:60px 14px 80px 1fr;grid-template-areas:"d dot cat br" "d dot cat desc";gap:6px 10px;}
+  .trow .d{grid-area:d;} .trow .dot{grid-area:dot;} .trow .cat{grid-area:cat;}
+  .trow .br{grid-area:br;font-size:12px;} .trow .desc{grid-area:desc;font-size:11.5px;}
+  .trow .wk{display:none;}
+  .exec h3{font-size:22px;max-width:100%;line-height:1.45;} .exec p.deck{max-width:100%;font-size:13px;}
+  .exec .axes{grid-template-columns:1fr;}
+  .sec-lbl h2{font-size:18px;}
+}
+@media (max-width:767px){
+  .body{padding:6px 16px 24px;}
+  .mast{padding:16px;gap:12px;}
+  .mast .ttl h1{font-size:18px;}
+  .subnav{padding:6px 16px;}
+  .strat{padding:18px 16px;}
+  .exec h3{font-size:19px;}
+}
+@media print{
+  body{background:#fff;}
+  .shell{max-width:none;}
+  .vssel,.vsbtns,.subnav{display:none;}
+  .mast{background:#fff;color:#000;border-bottom:2px solid #000;}
+  .mast .mark{border-color:#000;}
+  .strat,.radar{background:#fff;color:#000;border:1px solid #000;}
+  .strat .qa .a,.radar-head .lbl,.radar-head .sub,.radar-body .grid span,.radar-formula td,.radar-note{color:#000;}
+}
+
+/* wrap-fix v1 */
+.nbk{white-space:nowrap;}
+/* 标题：自动平衡各行长度，避免末行只剩一两个字 */
+h1,h2,h3,h4,h5,h6,.mast .ttl h1,.sec-lbl h2,.mcard h4,.fcard h5,.radar-head .lbl,.wk .id{
+  text-wrap:balance;
+}
+/* 正文：避免寡行（末行孤字），并允许超长 URL / 英文词在容器内换行 */
+p,li,em,.sec-deck,.exec p.deck,.exec .axis,.mcard .detail,.mcard .src,.mcard .social,
+.mcard .impact,.trow .desc,.kpi .cell,.strat .a p,.radar-note,.radar-formula td,
+.fcard p,.fcard ol li,.impl li,.impl-meth li,.srcs em,.wk .sum .ax{
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+/* 数据源说明独占一行，不与来源名单抢断点 */
+.srcs em{display:block;margin-top:1px;line-height:1.55;}
+/* 出处链接列：长标题在容器内断，不撑破卡片 */
+.mcard .src a,.strat .a .src a{overflow-wrap:break-word;}
+@media (max-width:767px){
+  .srcs{grid-template-columns:1fr;}
+}
+</style>
+<style id="w44x">
+.who3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.who3>div{border-left:3px solid var(--ink);padding:2px 0 2px 14px;font-size:13.5px;line-height:1.7}
+.who3 b{display:block;margin-bottom:4px}
+.tw{overflow-x:auto;margin:12px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+.tbl th{background:var(--ink);color:#fff;text-align:left;padding:7px 9px;font-weight:700;white-space:nowrap}
+.tbl td{padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:nth-child(even) td{background:rgba(0,0,0,.025)}
+.st{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:3px;letter-spacing:.04em;border:1px solid currentColor;white-space:nowrap}
+.st.ok{color:#1a7f4b}.st.part{color:#b7791f}.st.no{color:#b42318}.st.new{color:#1d4ed8}.st.chg{color:#b45309}.st.disc{color:#6d28d9}.st.ong{color:#555}
+.tagnote{font-size:12px;color:var(--ink-3);margin:6px 0 0;line-height:1.6}
+details.radar-fold{margin-top:14px;border:1px solid var(--rule);border-radius:4px}
+details.radar-fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:13px;list-style:none}
+details.radar-fold>summary::before{content:"▸ ";}
+details.radar-fold[open]>summary::before{content:"▾ ";}
+details.radar-fold>.radar{margin-top:0}
+@media (max-width:760px){.who3{grid-template-columns:1fr}}
+@media print{details.radar-fold>summary{display:none}}
+</style>
+<style id="w45font">
+/* 正文统一到摘要段（.exec p.deck）同档 13.5px；原 12-12.5px 的阅读类正文全部上调 */
+.sec-deck,.exec .axis,.impl-meth,.impl .col li,.fcard p,.fcard ol li,.mcard .detail,.qa .a,.tagnote{font-size:13.5px;}
+.impl-meth h6{font-size:12.5px;}
+.fcard h5{font-size:14px;}
+@media (max-width:767px){.sec-deck,.exec .axis,.impl-meth,.impl .col li,.fcard p,.fcard ol li,.mcard .detail,.qa .a,.tagnote{font-size:13px;}}
+</style>
+<style id="w46theme">
+:root{--ink:#1d1d1f;--paper-2:#f6f5f1;}
+body{background:#f4f3ef;}
+.tbl th{background:#f6f5f1;color:var(--ink);border-bottom:2px solid var(--ink);}
+.tbl td{border-bottom:1px solid #e5e5e5;}
+.deck a,.impl-meth a,.tbl a,.fcard a,.impl a,figcaption a{color:#1a4fb5;padding:0;border:0;text-decoration:underline;text-underline-offset:2px;}
+.st{border:0;border-radius:999px;padding:1px 9px;font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:0;}
+.st.new,.st.ok{color:#0b7a3e;background:#e3f5ea;}
+.st.disc{color:#1a4fb5;background:#e4ecfb;}
+.st.part,.st.chg{color:#8a4b00;background:#fde9cf;}
+.st.no{color:#7a1f1f;background:#f8e1e1;}
+.st.ong{color:#55524c;background:#ececec;}
+.gal{display:grid;gap:12px;margin:12px 0 18px;max-width:100%;}
+.gal.g2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;}
+.gal.g3{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media(max-width:820px){.gal.g2,.gal.g3{grid-template-columns:1fr;}}
+.gal figure{margin:0;background:#fff;border:1px solid #ddd;border-top:4px solid var(--ink);padding:8px;}
+.gal img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#f1f1f1;cursor:zoom-in;}
+.gal figcaption{font-size:12px;color:#666;line-height:1.5;margin-top:6px;}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;}
+#lb img{max-width:96vw;max-height:94vh;}
+</style>
+<style id="noorphan">
+td,th,figcaption,.desc,.deck,li,p{text-wrap:pretty;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="mast">
+  <div class="mark">COMPETITOR // BRIEF</div>
+  <div class="ttl">
+    <h1>MX-W51 · 墨西哥 iGaming 竞品周报</h1>
+    <div class="sub">期号日 2026/12/19 周六 · 数据窗口：12/13-12/19 回顾、12/20-12/26 展望 · 10 家基线观察 + Codere + 6 家扩展观察 + 离岸组 · 客户 X = Betroia</div>
+  </div>
+  <div class="lang" aria-label="Language">
+    <button class="active" aria-current="page">中</button>
+    <a href="2026-mxW51-en.html">EN</a>
+  </div>
+  <div class="logos">
+    <span class="logo" style="background:#D7192D" title="Caliente">CA</span>
+    <span class="logo" style="background:#6A2C91" title="Playdoit">PD</span>
+    <span class="logo" style="background:#8C6D1F" title="Winner">WN</span>
+    <span class="logo" style="background:#1E5E34" title="Brazino777">B7</span>
+    <span class="logo" style="background:#F26B21" title="Betmaster">BM</span>
+    <span class="logo" style="background:#2E9E5B" title="BetMexico">BX</span>
+    <span class="logo" style="background:#7B3FE4" title="Jugabet">JB</span>
+    <span class="logo" style="background:#E0A800" title="Winpot">WP</span>
+    <span class="logo" style="background:#006847" title="teammexico">TM</span>
+    <span class="logo" style="background:#0055A4" title="Sportiumbet">SP</span>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Section navigation">
+  <b>跳到</b>
+  <a href="#briefing">▲ TOP 3</a>
+  <a href="#promo">§02 促销</a>
+  <a href="#pr">§03 合作</a>
+  <a href="#product">§04 产品</a>
+  <a href="#marketing">§05 营销</a>
+  <a href="#voice">§06 风险</a>
+  <a href="#strategic">§07 洞察</a>
+  <a href="#radar">附录 A · 雷达</a>
+  <a href="#timeline">附录 B · 时间轴</a>
+  <a href="#implications">附录 C · 推演</a>
+</nav>
+
+<div class="body">
+
+  <section class="sec exec" id="briefing">
+    <div class="sec-lbl">
+      <span class="chip">▲</span><span class="en">Executive Briefing · 主管简报</span>
+      <h2>本周竞争情报 TOP 3</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="impl-meth" id="verification-update"><b>12/19 核验范围</b><p>本期以登入态浏览器重抓 20 个 Meta 广告主账号，Casino Caliente、Caliente Sports 全量载入，其余在投账号载入到最旧开刊日早于 12/13；读 Winpot 赌场与体育两份迎新条款全文、teammexico 圣诞锦标赛全文与榜单、Codere 圣诞排行榜条款、Strendus 首存条款；读内政部博彩局（DGJS）8 月授权网域名单原件。Caliente 官网本期在本机浏览器打不开，条款沿用前次核验。逐条状态见 <a href="evidence/w51-verification-2026-12-19.md">核验纪录与来源</a>。</p></div>
+    <p class="deck"><b>1. Winpot 的两份 $500 优惠，提款条件不同。</b>Winpot 的 $500 其实是两份优惠，两份条款这次都在官网读到全文。赌场版写明：赢利上限 $2,500，流水 50 倍、7 天内完成，达成后赢利仍不可提现，只能用来抵下一笔存款奖金的流水；存款低于 $200，赢利作废。有效期写 2025/9/26 至 2026/8/9，已经过期。体育版有效至 12/31，只限体育，流水 12 倍，赢利上限 $3,000。可是在投广告推的是老虎机：12/14 新开的一张写「$500 para girarlas」，画面是 Fortune Gems 2，这款游戏不在赌场版的指定清单里；12/19 官网注册窗口也仍写「$500 gratis + 100% hasta $10,000」。证据 A（两份条款全文、广告库、注册窗口）。<b>判断：</b>已核到的赌场条款不允许提取赢利，但还不能确认这张老虎机广告适用哪一份条款，也未验证注册后的实际流程。Winpot 与 Betroia 同走买量、游戏供应商也有重叠；Betroia 若把「赢利可不可以提、上限多少」写在广告落地页首屏，就有一个具体的对比点。<a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=bienvenida-casino" target="_blank" rel="noopener">Winpot 赌场条款</a> · <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=welcome-bonus-sports-500-verification" target="_blank" rel="noopener">Winpot 体育条款</a> · <a href="https://www.facebook.com/ads/library/?id=2240647210181752" target="_blank" rel="noopener">12/14 广告</a></p>
+    <div class="gal g3"><figure><img class="zoom" loading="lazy" src="img/W51/winpot-ad.webp" alt="Winpot 12/14 开刊，老虎机 Fortune Gems 2 配「$500 bono gratis de bienvenida」"><figcaption>Winpot 12/14 开刊，老虎机 Fortune Gems 2 配「$500 bono gratis de bienvenida」 · <a href="https://www.facebook.com/ads/library/?id=2240647210181752" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/winpot-casino-500-terms.webp" alt="Winpot 赌场版 $500 条款，有效期写 2025/9/26 至 2026/8/9（框线为本报标注）"><figcaption>Winpot 赌场版 $500 条款，有效期写 2025/9/26 至 2026/8/9（框线为本报标注） · <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=bienvenida-casino" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/winpot-casino-500-withdrawal.webp" alt="同一页：赢利上限 $2,500，达成流水也不可提现，流水 50 倍、7 天（框线为本报标注）"><figcaption>同一页：赢利上限 $2,500，达成流水也不可提现，流水 50 倍、7 天（框线为本报标注） · <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=bienvenida-casino" target="_blank" rel="noopener">来源</a></figcaption></figure></div>
+    <p class="deck"><b>2. Caliente 在决赛首回合播 33 则电视广告居首。</b>EL PAÍS 12/13 清点了 12/10 决赛首回合的电视转播，SBC Noticias 12/14 转述：两家免费电视台合计 300 多则广告，其中 96 则来自八个博彩品牌，TV Azteca 49 则、Televisa 47 则。Caliente 33 则，Codere 17、Playdoit 14、Draftea 13、Rushbet 10、Winpot 6、Hard Rock 2、Sportium 1。观众约 2,700 万人。观众抱怨广告遮住比赛画面，TUDN 评论员 David Faitelson 次日在 X 上为广告量道歉。Eje Central 12/11 另列全类广告 354 则。两份统计的口径未核对，不合并计算占比。次回合 12/13 只在 Prime Video 播出，Cruz Azul 点球 5 比 4 夺冠。证据 B（两篇报道全文已读，EL PAÍS 原文未读）。<b>判断：</b>Caliente 在这次电视样本中的博彩广告最多；这不是全平台投放份额，也不是买量成本。要留意的是民意：总统 11/24 已点名要检讨电视博彩广告，这次的数字会成为限制广告的现成论据。<a href="https://sbcnoticias.com/apuestas-liga-mx-final-marcada-publicidad/" target="_blank" rel="noopener">SBC Noticias 12/14</a> · <a href="https://www.ejecentral.com.mx/nuestro-eje/redes-explotan-por-354-comerciales-en-la-final-de-chivas-vs-cruz-azul-que-pasara-en-amazon-prime-para-la-vuelta" target="_blank" rel="noopener">Eje Central 12/11</a></p>
+    <div class="gal g1" style="max-width:720px"><figure><img class="zoom" loading="lazy" src="img/W51/final-tv-ads.webp" alt="决赛首回合 96 则博彩广告的品牌分布，本报依 SBC Noticias 转述 EL PAÍS 的数字制图"><figcaption>决赛首回合 96 则博彩广告的品牌分布，本报依 SBC Noticias 转述 EL PAÍS 的数字制图 · <a href="https://sbcnoticias.com/apuestas-liga-mx-final-marcada-publicidad/" target="_blank" rel="noopener">来源</a></figcaption></figure></div>
+    <p class="deck"><b>3. 国会 12/15 休会，未查到 Segob 博彩草案送案。</b>联邦国会 12/15 结束常会，下一个常会由 2027/2/1 开到 4/30。Expansión Política 与 La Política Online 列出的待办清单都没有博彩法。内政部（Segob）的草案至今查不到送案纪录或条文，所以一般程序下，全院最快也要 2 月才会讨论；休会期间仍可送案或召开临时会，目前没有看到安排。本期另外读了 DGJS 的授权网域名单，8 月版共 137 个：86 个「营运中」、27 个「暂时停用」、13 个「无营运」、11 个「停牌」。brazino777.mx 与 bcgame.mx 属暂时停用，bigbola.mx 因行政程序暂时停用，jugabet.mx 与 betcris.mx 为营运中。证据 A（DGJS 名单原件）／B（国会部分为两篇报道，议程一手未核）。<b>判断：</b>目前没有查到这份草案的送案纪录，不能据此推定 1 月规则不会变。留意休会期间的官方公告及 2 月开议后的送案。Brazino777、BC.Game、Big Bola 的 Meta 账号连续三次为空，与名单状态一致；但 Brazino777 在 11 月仍有约 280 则广告，所以不能说名单就是停投的原因。<a href="https://politica.expansion.mx/congreso/2026/12/15/congreso-pendientes-presidencia-ine-febrero-2027" target="_blank" rel="noopener">Expansión Política 12/15</a> · <a href="https://www.lapoliticaonline.com/mexico/congreso-mx/el-congreso-posterga-reformas-clave-para-el-ultimo-periodo-de-la-legislatura/" target="_blank" rel="noopener">La Política Online 12/17</a> · <a href="https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf" target="_blank" rel="noopener">DGJS 8 月名单</a></p>
+    <div class="gal g1" style="max-width:720px"><figure><img class="zoom" loading="lazy" src="img/W51/dgjs-brazino777.webp" alt="DGJS 8 月名单第 110 行，brazino777.mx 状态为「Baja Temporal」（框线为本报标注）"><figcaption>DGJS 8 月名单第 110 行，brazino777.mx 状态为「Baja Temporal」（框线为本报标注） · <a href="https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf" target="_blank" rel="noopener">来源</a></figcaption></figure></div><div class="impl-meth" style="margin-top:14px"><h6>五个商业问题（事实与推断分开）</h6><ul>
+        <li><b>哪些品牌新增广告卡较多？</b>12/13 起：Caliente Sports 41 张（页首约 120 → 82）、Casino Caliente 39 张（约 520 → 550）、teammexico 33 张（约 570 → 520）、Strendus 17 张（约 11 → 40）、Codere 16 张（约 510 → 480）、Novibet 11 张（约 82 → 70）、Playdoit México 9 张、Winpot 8 张、Playdoit Casino 3 张、CalienteCasino.mx 1 张、Betway 1 张。20 个账号合计新开 179 张，上期为 542 张。</li>
+        <li><b>哪些广告库读数为空？</b>Brazino777、Jugabet、BC.Game、Megwin、Big Bola、Betcris 六个账号，连续第三次登入态读数为空。Betmaster 只剩 2 张 10/27 的旧卡。卡数不等于预算或曝光。</li>
+        <li><b>优惠打在哪？</b>新客：Caliente 与 Strendus 都推 $1,000 免存款，Winpot $500，teammexico 沿用四组优惠码并加一个新码。老客：teammexico、Codere、Caliente 都在办按投注额排名的 12 月活动。</li>
+        <li><b>监管有没有动？</b>本期未查到相关新规。国会 12/15 休会，未查到 Segob 草案送案（见第 3 条）。LFPIORPI 反洗钱新规 11/30 一般生效，已过 19 天，本周未见新的官方文件。</li>
+        <li><b>对 Betroia 意味着什么？</b>决赛次回合 12/13 结束。本期 20 个账号观察到的新开广告卡由 542 张降至 179 张，不代表预算或曝光同比例下降。免存款礼的面额正向 $1,000 靠拢，但多数对手的提款条件写得很严；Betroia 不必跟面额，可以比条款。</li>
+      </ul></div><div class="impl-meth"><h6>本期覆盖与待核</h6><p>已做：Meta 20 个账号登入态重抓（空账号中 Brazino777、Jugabet 各开两次）；Winpot、teammexico、Codere、Strendus 官网读取；DGJS 名单原件；新闻西英双语搜寻。待核：Caliente 官网（浏览器不允许打开该网域）；Strendus $1,000 的官网条款；Codere 圣诞赌场奖金的计算方式；Novibet、Playdoit、Jugabet、Brazino777 官网本期未读；EL PAÍS 原文；Segob 法案条文与国会议程一手；DGJS 名单是否有 8 月之后的版本。</p></div>
+  </section>
+
+  <section class="sec" id="promo">
+    <div class="sec-lbl">
+      <span class="chip">§02</span><span class="en">Promotions &amp; Membership</span>
+      <h2>促销与会员策略</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">12/19 复核：Winpot、teammexico、Codere、Strendus 官网本期重读；沿用早前原文的条目注明日期；仅有广告文案或第三方说法者标 B。金额均为 MXN。</div>
+    <div class="tw"><table class="tbl"><thead><tr><th>品牌</th><th>优惠（来源见内文）</th><th>最低存款</th><th>流水</th><th>有效期</th><th>标签</th><th>证据</th></tr></thead><tbody>
+<tr><td>Winpot 赌场版 $500</td><td><a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=bienvenida-casino" target="_blank" rel="noopener">赌场迎新页第 2 项</a>：注册送 $500 赌场奖金，限指定游戏；赢利上限 $2,500，达成流水也不可提现，只用来抵下一笔存款奖金的流水，存款低于 $200 则赢利作废</td><td>领取免存</td><td>50 倍，至少 50 局</td><td>页面写 2025/9/26–2026/8/9；领取后 7 天</td><td><span class="st new">NEW</span></td><td><span class="st ok">A｜12/19 读全文</span></td></tr>
+<tr><td>Winpot 体育版 $500</td><td><a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=welcome-bonus-sports-500-verification" target="_blank" rel="noopener">体育迎新页</a>：验证手机号后送 $500 体育奖金，赢利上限 $3,000；另有首存 100% 至 $3,000（最低存 $200、流水 7 倍）</td><td>$500 部分免存</td><td>12 倍，至少 10 注，赔率 ≥ +100</td><td>至 2026/12/31；领取后 7 天</td><td><span class="st new">NEW</span></td><td><span class="st ok">A｜12/19 读全文</span></td></tr>
+<tr><td>Winpot 赌场首存</td><td><a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=bienvenida-casino" target="_blank" rel="noopener">赌场迎新页第 1 项</a>：首存 100% 至 $10,000；存 $80–$499 赢利上限 $5,000，存 $500 以上上限 $20,000</td><td>$80</td><td>存款加奖金的 20 倍</td><td>至 2026/12/31；7 天</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A｜12/19 读全文</span></td></tr>
+<tr><td>Winpot 圣诞活动</td><td><a href="https://www.winpot.mx/christmas_2026" target="_blank" rel="noopener">El Camino a la Rosca</a>：每天一个小游戏，送奖金、免费投注或免费旋转；集满 16 张，1/6 可领至 $2,000</td><td>未载</td><td>未载</td><td>12/1–1/6</td><td><span class="st new">NEW</span></td><td><span class="st ok">A｜12/19 读页面上半</span></td></tr>
+<tr><td>teammexico 圣诞锦标赛</td><td><a href="https://www.teammexico.mx/promociones/bonos/torneo-navideno" target="_blank" rel="noopener">Torneo Navideño</a>：真人娱乐场、老虎机、体育三个榜各 $500,000，各取前 65 名；每投注 $500 得 100 分，头名 $100,000 现金</td><td>真钱投注</td><td>现金奖免流水</td><td>12/1–1/6；12/24、25、31 与 1/1、1/6 双倍</td><td><span class="st new">NEW</span></td><td><span class="st ok">A｜12/19 读全文</span></td></tr>
+<tr><td>teammexico 赌场两项</td><td><a href="https://www.teammexico.mx/promociones/bonos/200casino2000" target="_blank" rel="noopener">首存</a>存 $200 领 $2,000、<a href="https://www.teammexico.mx/promociones/bonos/30fs" target="_blank" rel="noopener">注册</a>送 30 圈。两页 12/19 仍写有效至 11/30，广告 12/18 还在新开</td><td>$200／免存</td><td>50 倍／未载</td><td>页面写到 11/30</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A｜页尾 12/19、全文 12/5</span></td></tr>
+<tr><td>teammexico 体育两项</td><td><a href="https://www.teammexico.mx/promociones" target="_blank" rel="noopener">促销列表</a>仍列注册礼 $1,500 与首存 $3,000，广告换圣诞画面</td><td>免存／$200</td><td>10 倍／8 倍</td><td>12/1–12/31</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A｜列表 12/19、条款 12/5</span></td></tr>
+<tr><td>Codere 圣诞排行榜</td><td><a href="https://www.codere.mx/promociones/mx011226otaxsrkgcalendarioadvientobmw" target="_blank" rel="noopener">活动页</a>：体育每 $200、赌场每 $400 得 1 分，同一天两边都玩则当天双倍；只取第一名，得 BMW 218 Gran Coupé Business，12/26 公布</td><td>真钱投注</td><td>不适用</td><td>12/1–12/24</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A｜12/19 读全文</span></td></tr>
+<tr><td>Codere 圣诞赌场奖金</td><td><a href="https://www.codere.mx/promociones/mx171226otacatorchristmas" target="_blank" rel="noopener">活动页</a>：玩指定游戏，赌场奖金最高 $20,000；计算方式在折叠条款内，未展开</td><td>未载</td><td>未读</td><td>12/17–12/24</td><td><span class="st new">NEW</span></td><td><span class="st ok">A｜12/19 读页面</span></td></tr>
+<tr><td>Codere 欢迎与其他</td><td><a href="https://www.codere.mx/promociones" target="_blank" rel="noopener">促销列表</a>：体育、赌场欢迎各至 7,000 FD；「Voltage Blitz Christmas」每日 20 FD；<a href="https://www.codere.mx/promociones/advent-calendar-2026" target="_blank" rel="noopener">圣诞日历</a> 24 天抽 iPhone、MacBook；<a href="https://www.codere.mx/promociones/mx141226otasbacunba100" target="_blank" rel="noopener">篮球串关</a>三注全输退 200 FD</td><td>依活动</td><td>未读</td><td>篮球 12/14–12/20；日历至 12/24</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A｜列表与两页 12/19</span></td></tr>
+<tr><td>Strendus 免存款礼</td><td>广告文案：注册送 $1,000，限赌场与老虎机；官网促销页未见这一项。第三方 <a href="https://legalbet.mx/bonos/strendus-bono-registro-mxn-1-000/" target="_blank" rel="noopener">legalbet.mx</a> 列为流水 40 倍、最多可提 $1,000、至 12/31</td><td>领取免存（文案）</td><td>40 倍（第三方）</td><td>12/31（第三方）</td><td><span class="st new">NEW</span></td><td><span class="st part">B｜广告文案与第三方</span></td></tr>
+<tr><td>Strendus 首存</td><td><a href="https://www.strendus.com.mx/promociones/bono-200-casino-2/" target="_blank" rel="noopener">官网条款页</a>：首存 200% 至 $1,000 + 30 圈，可提上限为奖金两倍；<a href="https://www.strendus.com.mx/promociones/primer-deposito-diario/" target="_blank" rel="noopener">每日首存</a>满 $300 送 50 圈</td><td>$300</td><td>40 倍</td><td>3/28–12/31；10 天</td><td><span class="st new">NEW</span></td><td><span class="st ok">A｜12/19 读全文</span></td></tr>
+<tr><td>Caliente 体育免存款礼</td><td><a href="https://www.caliente.mx/mas/promociones/bono-registro-deportes/" target="_blank" rel="noopener">体育版</a> $1,000；提款上限 $3,000，提款前须至少存 $100。官网本期打不开，沿用前次核验；广告 12/18 仍在新开</td><td>领取免存</td><td>10 倍，至少 10 注</td><td>见条款</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A｜条款 12/14</span></td></tr>
+<tr><td>Caliente 赌场免存款礼</td><td><a href="https://www.caliente.mx/casino/promociones/bono-para-nuevos-usuarios" target="_blank" rel="noopener">赌场版</a> $1,000，与体育版为不同优惠；12/16 的新广告把它写成「存款 $0、礼 $1,000」</td><td>领取免存</td><td>40 倍</td><td>本期未重核</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A｜条款 11/14</span></td></tr>
+<tr><td>Caliente 12 月两项活动</td><td><a href="https://www.caliente.mx/casino/promociones/gran-fin-2026" target="_blank" rel="noopener">Gran Fin de Año</a> 奖池 $2,000,000；<a href="https://www.caliente.mx/casino/promociones/mercedes-objetivo-final" target="_blank" rel="noopener">Mercedes: Objetivo Final</a> 按累计投注额排名，头名得 Mercedes</td><td>每注 $20</td><td>未载</td><td>12/1–12/31</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A｜全文 12/5、列表 12/12</span></td></tr>
+<tr><td>Novibet · Playdoit · Betway</td><td>广告文案：Novibet「$10,000 + 300 giros」与首存翻倍至 $5,000；Playdoit「$4,000 a la bolsa」；Betway 首存送 100 圈。官网本期未读</td><td>未读</td><td>未读</td><td>未载</td><td><span class="st ong">ONGOING</span></td><td><span class="st part">B｜广告文案</span></td></tr>
+</tbody></table></div>
+    <p class="tagnote">标签：NEW＝本周确认新上，或条款首次读到；ONGOING＝延续。证据等级：A＝页面逐字读到；B＝广告文案或第三方，条款未核。</p>
+    <div class="gal g3"><figure><img class="zoom" loading="lazy" src="img/W51/teammexico-leaderboard.webp" alt="teammexico 圣诞锦标赛老虎机榜，12/19 榜首 8,821,000 分（框线为本报标注）"><figcaption>teammexico 圣诞锦标赛老虎机榜，12/19 榜首 8,821,000 分（框线为本报标注） · <a href="https://www.teammexico.mx/promociones/bonos/torneo-navideno" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/winpot-christmas.webp" alt="Winpot 圣诞活动页，12/1–1/6 每日小游戏，集满 16 张可在 1/6 领至 $2,000"><figcaption>Winpot 圣诞活动页，12/1–1/6 每日小游戏，集满 16 张可在 1/6 领至 $2,000 · <a href="https://www.winpot.mx/christmas_2026" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/winpot-sports-500-terms.webp" alt="Winpot 体育版 $500 条款，只限体育、流水 12 倍、赢利上限 $3,000（框线为本报标注）"><figcaption>Winpot 体育版 $500 条款，只限体育、流水 12 倍、赢利上限 $3,000（框线为本报标注） · <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=welcome-bonus-sports-500-verification" target="_blank" rel="noopener">来源</a></figcaption></figure></div>
+    <div class="impl-meth"><h6>判断</h6><ul>
+        <li><b>Winpot 的 $500 要分开看。</b>上期只能写「条款全文未找到」，本期读到后可以定论：体育版的条件与第三方 <a href="https://legalbet.mx/bonos/sets/bono-sin-deposito-en-casas-de-apuestas/" target="_blank" rel="noopener">legalbet.mx</a> 所列一致（流水 12 倍、赢利上限 $3,000，即奖金六倍）；赌场版条件严得多，而且页面日期已过。</li>
+        <li><b>teammexico 的圣诞锦标赛由大额玩家主导。</b>12/19 榜单上，老虎机头名 8,821,000 分，第二名 3,087,800 分，第三名只有 842,300 分；真人娱乐场头名 4,607,800 分，体育头名 787,900 分。规则是每投注 $500 得 100 分，换算下来老虎机头名累计投注约 $4,411 万（本报换算，投注额会反复滚动，不等于存款或亏损；榜单由站方自报）。</li>
+        <li><b>三家的 12 月活动都按投注额排名。</b>Codere 只奖第一名，Caliente 的 Mercedes 也只奖头名，teammexico 发到第 65 名。中小额玩家在这三个活动里都很难得奖。</li>
+      </ul></div>
+    <div class="impl-meth"><h6>补充线索｜尚未完成独立验证</h6><ul>
+        <li><b>Strendus $1,000：</b>上期广告写 $500，12/14 起改写 $1,000。第三方站早已列有 $1,000 的注册礼，所以这可能是换素材，不一定是加码；官网促销页没有这一项。</li>
+        <li><b>teammexico 赌场两页日期：</b>12/19 仍写到 11/30，已连续三期未改；同站的圣诞锦标赛页日期正确，较像漏改，未获站方说明。</li>
+        <li><b>Codere 圣诞赌场奖金：</b>$20,000 是单人上限还是总额，页面没有写清楚。</li>
+        <li><b>Caliente：</b>官网本期打不开，12 月两项活动与 0-0 退款是否有变动未能确认。</li>
+      </ul></div>
+  </section>
+  <section class="sec" id="pr">
+    <div class="sec-lbl">
+      <span class="chip">§03</span><span class="en">PR, Brand &amp; Partnerships</span>
+      <h2>品牌、公关与商业合作</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">本期未查到观察名单品牌新的赞助或代言公告；重点是决赛的曝光数字。</div>
+    <div class="impl-meth"><ul>
+        <li><b>Novibet × Cruz Azul：</b>Cruz Azul 12/13 夺得 Apertura 2026 冠军，连续两季封王。<a href="https://www.elimparcial.com/deporte/2026/11/25/las-casas-de-apuestas-patrocinan-a-casi-toda-la-liga-mx-y-claudia-sheinbaum-busca-regular-su-publicidad-por-los-riesgos-que-representa-para-los-ninos/" target="_blank" rel="noopener">El Imparcial 11/25</a> 的整理列 Novibet 为该队的博彩赞助商。Novibet 上期的夺冠赔率卡已下架，到 12/19 没有看到庆祝冠军的广告卡。</li>
+        <li><b>决赛首回合的电视曝光：</b>Caliente 在 TV Azteca 21 则、Televisa 12 则；形式包括比分框旁的常驻广告、主播口播与即时赔率。报道称 Caliente 赞助联赛与 18 队中的 13 队。证据 B。<a href="https://sbcnoticias.com/apuestas-liga-mx-final-marcada-publicidad/" target="_blank" rel="noopener">SBC Noticias 12/14</a></li>
+        <li><b>次回合移到付费平台：</b>12/13 次回合由 Prime Video 独播，Eje Central 的专栏称广告比首回合少约七成。免费电视的博彩曝光因此只集中在首回合一场。证据 B（专栏，未注明统计方）。<a href="https://www.ejecentral.com.mx/opinion/la-final-que-mexico-no-vio" target="_blank" rel="noopener">Eje Central 12/15</a></li>
+        <li><b>Playdoit 的负责任博彩短片：</b>12/15 新开 5 张，文案是「Hasta los más grandes apuestan responsablemente」，按钮仍导向注册。在广告限制的讨论升温时，这是本期唯一以负责任博彩为主题的投放。<a href="https://www.facebook.com/ads/library/?id=1143218115204628" target="_blank" rel="noopener">Playdoit 广告</a></li>
+      </ul></div>
+  </section>
+  <section class="sec" id="product">
+    <div class="sec-lbl">
+      <span class="chip">§04</span><span class="en">Product, Games &amp; Platform</span>
+      <h2>产品、游戏与平台</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">两则供应商上架稿与一项新产品；其余来自活动页与广告导向。</div>
+    <div class="impl-meth"><ul>
+        <li><b>Estadio Gana 上线「Predictions」：</b>Gana Media Group 12/17 宣布，在既有墨西哥许可下推出预测市场，由业者开固定赔率，可投体育、娱乐、电视与文化事件，和体育投注共用账户与注单。公司称目的是吸引不投体育的用户。DGJS 对这类产品的看法，报道没有写。DGJS 8 月名单列 estadiogana.mx 为营运中。证据 B。<a href="https://sbcnoticias.com/estadio-gana-lanza-mercado-predicciones-mexico/" target="_blank" rel="noopener">SBC Noticias 12/17</a></li>
+        <li><b>TaDa Gaming × JuegaLotto：</b>TaDa 12/15 宣布与墨西哥业者 JuegaLotto 合作（本期只读到标题与摘要）。TaDa 的内容在 Winpot 上也很显眼：12 月的「Viva México」活动以 Fortune Garuda 1000 为主角，奖金至 $15,000 加 525 圈。证据 B／A（Winpot 活动页）。<a href="https://igamingbrazil.com/online/2026/12/15/tada-gaming-acelera-crescimento-no-mexico-em-parceria-com-a-juegalotto/" target="_blank" rel="noopener">iGaming Brazil 12/15</a> · <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=viva-mexico" target="_blank" rel="noopener">Winpot 活动页</a></li>
+        <li><b>EGT Digital × PlayUZU：</b>EGT Digital 的游戏在 PlayUZU 上架，墨西哥是第一站，首批含 40 Super Hot 与 Panda Ventura。证据 B。<a href="https://bnldata.com.br/lancamento-marca-a-primeira-fase-da-parceria-com-mais-mercados-regulamentados-a-seguir/" target="_blank" rel="noopener">BNLData 12/15</a></li>
+        <li><b>teammexico 锦标赛的指定供应商：</b>老虎机只计 Endorphina、Habanero、BGaming、Hacksaw、Rubyplay 五家，真人娱乐场只计 Evolution，体育由 Altenar 提供。</li>
+        <li><b>安装导向：</b>Caliente Sports 12/18 的 26 张新卡里 11 张导向 Google Play；Winpot 新开的三张 $500 卡都导向应用商店。</li>
+      </ul></div>
+  </section>
+  <section class="sec" id="marketing">
+    <div class="sec-lbl">
+      <span class="chip">§05</span><span class="en">Marketing &amp; Media</span>
+      <h2>市场行销与传播趋势（广告为佐证）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck"><b>口径：</b>12/19 以登入 Facebook 的 Chrome 读取，国家 MX、刊登中、广告主 ID 锁定，按「由新到旧」载入；Casino Caliente、Caliente Sports 载入全部在投卡，其余在投账号载入到最旧开刊日早于 12/13。单位为按版本合并的广告卡，只含仍在投的广告。括号为 12/12 的页首读数，两期同为登入态。</div>
+    <div class="impl-meth">
+      <h6>12/13 起新开的广告卡与页首在投</h6>
+      <div class="tw"><table class="tbl"><thead><tr><th>广告主</th><th>页首在投（上期）</th><th>12/13 起新开</th><th>按开刊日</th><th>主轴</th></tr></thead><tbody><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=193707530772179" target="_blank" rel="noopener">Caliente Sports</a></td><td>~82（~120）</td><td>41</td><td>12/18×26、12/14×15</td><td>全量载入 77 张。41 张新卡都是「¡Bienvenido al Juego!」短视频，抽看的 3 张都是真人出镜；12/18 的 26 张里 11 张导向 Google Play 安装，其余到 caliente.mx。决赛素材已全部下架</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=741267179318835" target="_blank" rel="noopener">Casino Caliente</a></td><td>~550（~520）</td><td>39</td><td>12/18×1、12/16×22、12/15×1、12/14×12、12/13×3</td><td>全量载入 547 张。12/11 的批次仍有 223 张在投。12/16 的 22 张换成「¡Bienvenido al Juego!」，含小票版式「Cuentas claras」写 $1,000 免存款；其中 9 张的链接指向 first.eshkol.one</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=467886466397923" target="_blank" rel="noopener">CalienteCasino.mx</a></td><td>~87（~86）</td><td>1</td><td>12/13×1</td><td>12/11 的批次仍有 65 张在投；新开 1 张为「¡Reclama tu bono ahora!」</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=104858785028921" target="_blank" rel="noopener">Playdoit Casino</a></td><td>~18（~24）</td><td>3</td><td>12/18×1、12/16×1、12/14×1</td><td>一张圣诞老虎机安装广告，两张 Instagram 段子帖</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=1805313696358661" target="_blank" rel="noopener">Playdoit México</a></td><td>~20（~39）</td><td>9</td><td>12/18×1、12/17×1、12/15×5、12/14×2</td><td>12/15 的 5 张是负责任博彩短片「Hasta los más grandes apuestan responsablemente」；12/17 一张写「$4,000 a la bolsa para empezar en el casino」，导向 Google Play</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=104647027961511" target="_blank" rel="noopener">Winner</a></td><td>~14（~14）</td><td>0</td><td>—</td><td>最新开刊 12/10，本周无新开</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=113103278521842" target="_blank" rel="noopener">Brazino777</a></td><td>无（无）</td><td>0</td><td>—</td><td>12/19 登入态为空；12/7、12/12 两次登入态也为空</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=105734202291852" target="_blank" rel="noopener">Betmaster</a></td><td>~2（~5）</td><td>0</td><td>—</td><td>只剩 2 张，开刊于 10/27</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=111779354842293" target="_blank" rel="noopener">BetMexico</a></td><td>~50（~50）</td><td>0</td><td>—</td><td>最新开刊 9/30，本周无新开</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=683743811487419" target="_blank" rel="noopener">Jugabet</a></td><td>无（无）</td><td>0</td><td>—</td><td>12/19 登入态为空；12/7、12/12 两次登入态也为空</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=105312608911491" target="_blank" rel="noopener">Winpot</a></td><td>~100（~110）</td><td>8</td><td>12/18×5、12/15×2、12/14×1</td><td>载入 90 张，80 张仍是 12/7–12/10 那批。新开 3 张推 $500（Fortune Gems 2、两张 App 安装），5 张是 Cruz Azul 夺冠后的 Instagram 足球段子帖</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=108126324888878" target="_blank" rel="noopener">teammexico</a></td><td>~520（~570）</td><td>33</td><td>12/18×10、12/16×11、12/15×8、12/13×4</td><td>载入到 12/3 批为止。换上圣诞画面，优惠码不变：FICHA2MIL（存 $200 领 $2,000）、FICHA30（30 圈）、PARTIDO1500、PARTIDO3MIL；30 圈另有新码 SLOTS</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=1113189271881470" target="_blank" rel="noopener">BC.Game（D）</a></td><td>无（无）</td><td>0</td><td>—</td><td>12/19 登入态为空；12/7、12/12 两次登入态也为空</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=170625256922730" target="_blank" rel="noopener">Codere</a></td><td>~480（~510）</td><td>16</td><td>12/16×11、12/15×5</td><td>多数面向老客：「¡Vuelve y Conoce Codere Club!」「Aviator Ya Regresó」、圣诞排行榜「ve por el coche de lujo」；另有 NFL 官方赞助与首存素材</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=109908718545383" target="_blank" rel="noopener">Novibet</a></td><td>~70（~82）</td><td>11</td><td>12/15×8、12/14×3</td><td>「$10,000 + 300 giros」与首存翻倍至 $5,000 两套原有优惠；Cruz Azul 夺冠赔率卡已不在投</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=1587331058018426" target="_blank" rel="noopener">Strendus</a></td><td>~40（~11）</td><td>17</td><td>12/18×4、12/17×4、12/15×1、12/14×8</td><td>12/14 起免存款素材写 $1,000（上期为 $500），限赌场与老虎机；12/17 起推首存 200% + 30 圈、圣诞版 Gates of Olympus 与真人荷官</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=2289540037982352" target="_blank" rel="noopener">Betway</a></td><td>~9（~10）</td><td>1</td><td>12/18×1</td><td>圣诞版首存送 100 圈</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=1409238938938055" target="_blank" rel="noopener">Megwin</a></td><td>无（无）</td><td>0</td><td>—</td><td>12/19 登入态为空；12/7、12/12 两次登入态也为空</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=172317295970677" target="_blank" rel="noopener">Big Bola</a></td><td>无（无）</td><td>0</td><td>—</td><td>12/19 登入态为空；12/7、12/12 两次登入态也为空</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=648639458942525" target="_blank" rel="noopener">Betcris</a></td><td>无（无）</td><td>0</td><td>—</td><td>12/19 登入态为空；12/7、12/12 两次登入态也为空</td></tr></tbody></table></div>
+    </div>
+    <div class="impl-meth"><h6>判断</h6><ul>
+        <li>新开量由上期 542 张降到 179 张，约为三分之一。12 月初的大批量上架已经过去，各家以续投旧卡为主：Casino Caliente 12/11 当天的 225 张还有 223 张在投，Winpot 12/7–12/10 的 86 张还有 80 张在投。</li>
+        <li>基线名单 12 个账号页首合计约 1,443，上期约 1,538。只有 Casino Caliente 明显增加（约 30），teammexico 与 Caliente Sports 减得最多（约 50 与 38）。</li>
+        <li>决赛素材几乎在一周内清空。Caliente Sports 载入的 77 张里，开刊于 12/3 至 12/13 的卡一张都没留下；接手的是文案不提赛事的短视频，按钮文案与赌场账号相同。</li>
+        <li>Strendus 是本期变化最大的扩展品牌：页首约 11 → 40，免存款素材由 $500 换成 $1,000。面额与 Caliente 相同，体量仍小得多。</li>
+        <li>Codere 的新卡转向老客召回，「Vuelve」「Ya regresó」是主要字眼；teammexico 上期也开始投回访素材。年底的投放重心，部分由拉新转到留客。</li>
+        <li>页首读数按广告计，一张卡可含多则广告，与表内的「张卡」不是同一单位，两栏不能相除。</li>
+      </ul></div>
+    <div class="impl-meth"><h6>重点广告卡（12/19 截图）</h6>
+    <div class="gal g3"><figure><img class="zoom" loading="lazy" src="img/W51/casino-caliente-ad.webp" alt="Casino Caliente 12/16 开刊，小票版式「Cuentas claras」，写注册 1、存款 $0、礼 $1,000"><figcaption>Casino Caliente 12/16 开刊，小票版式「Cuentas claras」，写注册 1、存款 $0、礼 $1,000 · <a href="https://www.facebook.com/ads/library/?id=29759729607021347" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/strendus-ad.webp" alt="Strendus 12/14 开刊，「Regístrate y recibe $1,000 MXN gratis y sin depósito」"><figcaption>Strendus 12/14 开刊，「Regístrate y recibe $1,000 MXN gratis y sin depósito」 · <a href="https://www.facebook.com/ads/library/?id=1919201909435275" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/teammexico-ad.webp" alt="teammexico 12/13 开刊，圣诞版「Regístrate y obtén $1,500 gratis en deportes」"><figcaption>teammexico 12/13 开刊，圣诞版「Regístrate y obtén $1,500 gratis en deportes」 · <a href="https://www.facebook.com/ads/library/?id=1570382401818929" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/codere-ad.webp" alt="Codere 12/16 开刊，推圣诞排行榜「Gana coche de lujo」"><figcaption>Codere 12/16 开刊，推圣诞排行榜「Gana coche de lujo」 · <a href="https://www.facebook.com/ads/library/?id=1406299058082483" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/playdoit-ad.webp" alt="Playdoit México 12/17 开刊，「$4,000 a la bolsa para empezar en el casino」，导向 Google Play"><figcaption>Playdoit México 12/17 开刊，「$4,000 a la bolsa para empezar en el casino」，导向 Google Play · <a href="https://www.facebook.com/ads/library/?id=2130961677538532" target="_blank" rel="noopener">来源</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W51/winpot-ad.webp" alt="Winpot 12/14 开刊，老虎机 Fortune Gems 2 配「$500 bono gratis de bienvenida」"><figcaption>Winpot 12/14 开刊，老虎机 Fortune Gems 2 配「$500 bono gratis de bienvenida」 · <a href="https://www.facebook.com/ads/library/?id=2240647210181752" target="_blank" rel="noopener">来源</a></figcaption></figure></div>
+    </div>
+    <p class="tagnote">点图看大图。卡片为广告库原样截图（12/19），开刊日与编号见图内；截图只取不含真人肖像的卡片，因此 Caliente Sports 的真人出镜卡未截。核验纪录：<a href="evidence/w51-verification-2026-12-19.md">来源与核验纪录</a>。</p>
+  </section>
+  <section class="sec" id="voice">
+    <div class="sec-lbl">
+      <span class="chip">§06</span><span class="en">Voice &amp; Risk</span>
+      <h2>玩家声音与竞品风险</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">本期整理监管名单、法规动态与监测限制；社群未系统采样。</div>
+    <div class="impl-meth"><ul>
+        <li><b>DGJS 授权网域名单（严重度：中）：</b>8 月版于 9/2 制成，本期首次逐行读完。观察名单里，brazino777.mx 为「Baja Temporal」（暂时停用），bigbola.mx 与 onlinebigbola.mx 为行政程序暂时停用；离岸组的 bcgame.mx、stake.mx 也是暂时停用，1xbet.mx 停牌。Caliente、Winner、Playdoit、Betmaster、BetMexico、Jugabet、Winpot、teammexico、Sportiumbet、Codere、Novibet、Strendus、Betway、Betcris 均为营运中。名单上找不到 Megwin 的网域。名单已是三个多月前的状态，12 月的现况未核。<a href="https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf" target="_blank" rel="noopener">DGJS 名单原件</a></li>
+        <li><b>bet365 与 Betano：</b>8 月名单两家仍为停牌。法院判停牌处分无效是 11 月的事，晚于这份名单。第三方站 12/11 检查时，两家的 .mx 网域没有解析记录，也没有恢复营运的迹象。证据 B。<a href="https://casinosenlatam.com/mx/casinos-legales-mexico/" target="_blank" rel="noopener">casinosenlatam.com</a></li>
+        <li><b>线上博彩与广告法案：</b>见 TOP 3 第 3 条。墨西哥城议会的提案（禁欢迎奖金、限制名人与网红代言、撤出体育转播）仍未表决，本期没有新报道。<a href="https://periodicolavoz.com.mx/nacion/publicidad-de-apuestas-y-bonos-bajo-la-lupa-del-congreso/389204" target="_blank" rel="noopener">La Voz 12/10</a></li>
+        <li><b>广告限制的舆论：</b>决赛广告的批评来自观众与转播方自己的评论员，不是监管机关。报道中没有官方回应。<a href="https://sbcnoticias.com/apuestas-liga-mx-final-marcada-publicidad/" target="_blank" rel="noopener">SBC Noticias 12/14</a></li>
+        <li><b>反洗钱新规：</b>LFPIORPI 新通则 11/30 一般生效，已过 19 天，本周未见新的配套文件或执法消息；各项义务的过渡安排以 DOF 原文为准。<a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5795797" target="_blank" rel="noopener">DOF 正式原文</a></li>
+        <li><b>Meta 空状态账号：</b>六个账号连续三次为空。其中 Jugabet 与 Betcris 在 DGJS 名单上仍是营运中，所以名单状态无法解释全部六家。</li>
+      </ul></div>
+  </section>
+
+
+  <section class="sec" id="strategic">
+    <div class="sec-lbl">
+      <span class="chip">§07</span><span class="en">Strategic Insight</span>
+      <h2>策略洞察与下周追踪</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">下周（12/20-12/26）追踪重点。</div>
+    <div class="impl-meth"><ul>
+        <li>Winpot 是否改掉赌场版 $500 的日期，或把老虎机广告上的 $500 换掉；两份优惠有效至 12/31，1 月的新条款值得第一时间比对。</li>
+        <li>多家优惠同时在 12/31 到期：Winpot 体育礼与赌场首存、Strendus 首存、teammexico 体育两项、Codere 欢迎奖金、Caliente 两项月度活动。元旦前后是对手换条款的集中时点。</li>
+        <li>Codere 排行榜 12/24 截止、12/26 公布得主；teammexico 在 12/24、12/25、12/31 双倍积分，榜首差距会再拉开。</li>
+        <li>年终奖（aguinaldo，法定 12/20 前发放）之后的存送活动。到 12/19 为止，读到的各家页面没有以年终奖为题的优惠。</li>
+        <li>Strendus 的 $1,000 是否出现在官网条款；Caliente 官网恢复可读后补核 12 月两项活动。</li>
+        <li>DGJS 是否更新网域名单；Segob 在休会期间有没有送案或临时会的消息。</li>
+      </ul></div>
+  </section>
+
+  <section class="sec" id="radar">
+    <div class="sec-lbl">
+      <span class="chip">附录 A</span><span class="en">Capability Radar · 6 axes · 10 brands + baseline</span>
+      <h2>六轴能力雷达（基线 Betroia + 10 家）</h2>
+      <div class="rule"></div>
+    </div>
+    <details class="radar-fold"><summary>展开雷达图（六轴能力雷达，基线沿用 MX-W40）</summary>
+<div class="radar">
+      <div class="radar-formula">
+        <h6>评分公式（每轴 100 分、子项加权）</h6>
+        <table><tr><td>BRAND 品牌力</td><td><b>市场份额（流量量级排序）45%</b> + 代言 / IP 20% + 玩家提及率 25% + 本周 PR 声量 10%</td></tr><tr><td>UX 体验</td><td>官网可访问性 30% + 注册 / 登入顺畅 25% + 支付 / 提现讯号 25% + UI 清晰度 20%</td></tr><tr><td>CONTENT 内容</td><td>独家游戏 / IP 35% + 本土化内容 25% + 活动丰富度 25% + 更新频率 15%</td></tr><tr><td>PRICING 定价</td><td>奖励吸引力 30% + <b>合规安全度 30%</b> + 条款透明度 25% + 玩家实际可领价值 15%</td></tr><tr><td>RETENTION 留存</td><td>持续型促销 30% + VIP / 回流机制 25% + 客服 / 信任 25% + 社群活跃 20%</td></tr><tr><td>REACH 通路</td><td>TV / 媒体 30% + 社群声量 25% + KOL / 艺人 20% + 线下 / 支付触点 15% + SEO / 官网可见度 10%</td></tr></table>
+      </div>
+      <div class="radar-head">
+        <div>
+          <div class="lbl">六轴对比（基线 + 10 家）</div>
+          <div class="sub">右上下拉选评分基线（默认 Betroia）、下方按钮选对标竞品。<br><em style="color:rgba(255,255,255,.6);font-style:normal;">MX-W51，分数沿用 W40 冻结的基线。</em></div>
+        </div>
+        <div class="self-pick">
+          <span class="pick-lbl">基线品牌</span>
+          <select class="vssel" id="selfsel" aria-label="基线品牌"></select>
+        </div>
+      </div>
+      <div class="vsbtns" id="vsbtns" aria-label="vs"></div>
+      <div class="radar-body">
+        <div class="left">
+          <div class="grid" id="radarGrid"></div>
+          <div class="legend">
+            <span><i style="background:#fff3a6"></i><b id="legendSelf">基线 · Betroia</b></span>
+            <span><i id="legendVsColor" style="background:#1E5E34"></i><b id="legendVs">Brazino777</b></span>
+          </div>
+        </div>
+        <svg viewbox="0 0 320 320" id="radarSvg" aria-label="6-axis capability radar">
+          <g id="rings"></g>
+          <g id="axes"></g>
+          <polygon id="polyVs" fill-opacity="0.35" stroke-width="2"></polygon>
+          <polygon id="polySelf" fill="#fff3a6" fill-opacity="0.42" stroke="#fff3a6" stroke-width="2.2"></polygon>
+          <g id="labels"></g>
+        </svg>
+      </div>
+      <div class="radar-note"><b>声明：</b>六轴评分为内部相对模型，依公开资料、Meta 广告库与官网侦察估算，用于方向判断，不代表官方经营数据或市场份额。本期（MX-W51）分数沿用 MX-W40 冻结的基线，未调整；本期没有新增足以调分的证据。</div>
+    </div>
+    </details>
+  </section>
+
+  <section class="sec" id="timeline">
+    <div class="sec-lbl">
+      <span class="chip">附录 B</span><span class="en">Timeline · 本周与历史追踪</span>
+      <h2>本周与历史追踪时间轴（倒序）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="tl">
+      <div class="trow"><span class="d">12/19</span><span class="dot "></span><span class="cat">促销</span><span class="br">Winpot</span><span class="desc">官网读到两份 $500 条款：赌场版赢利不可提现、有效期写到 8/9；体育版流水 12 倍、赢利上限 $3,000</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/19</span><span class="dot "></span><span class="cat">监管</span><span class="br">DGJS</span><span class="desc">8 月授权网域名单逐行读完：137 个网域，86 个营运中；brazino777.mx、bcgame.mx、bigbola.mx 为暂时停用</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/18</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Caliente Sports</span><span class="desc">单日新开 26 张短视频，决赛素材全部下架；页首约 120 → 82</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/17</span><span class="dot "></span><span class="cat">产品</span><span class="br">Estadio Gana</span><span class="desc">在既有许可下推出固定赔率的预测市场「Predictions」</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/17</span><span class="dot "></span><span class="cat">促销</span><span class="br">Codere</span><span class="desc">圣诞赌场奖金活动上线，最高 $20,000，至 12/24</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/16</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Casino Caliente</span><span class="desc">新开 22 张，含「Cuentas claras」$1,000 免存款；12/11 批仍有 223 张在投，页首约 520 → 550</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/15</span><span class="dot "></span><span class="cat">监管</span><span class="br">国会</span><span class="desc">常会结束，未查到 Segob 博彩草案送案；下一个常会 2027/2/1 开议</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/14</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Strendus</span><span class="desc">免存款素材改写 $1,000（上期为 $500），一周新开 17 张；页首约 11 → 40</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/13</span><span class="dot "></span><span class="cat">行业</span><span class="br">Liga MX</span><span class="desc">Cruz Azul 点球 5 比 4 胜 Chivas 夺冠，次回合由 Prime Video 独播</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot "></span><span class="cat">市场</span><span class="br">Caliente</span><span class="desc">EL PAÍS 清点决赛首回合电视广告：博彩 96 则，Caliente 33 则居首（SBC Noticias 12/14 转述）</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/11</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Casino Caliente</span><span class="desc">单日新开 225 张赌场短视频，带 $1,000 无存款礼；页首约 320 → 520</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/11</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">CalienteCasino.mx</span><span class="desc">单日新开 66 张，页首约 11 → 86</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/11</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Codere</span><span class="desc">新开 12 张，决赛、NFL 与宾果；12/7 另有 18 张推圣诞日历与 BMW 排行榜；页首约 470 → 510</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Winpot</span><span class="desc">单日新开 47 张，12/7 起合计 91 张，主推 $500 免存款与 App 安装；页首约 110</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot "></span><span class="cat">监管</span><span class="br">国会</span><span class="desc">La Voz：Segob 草案仍未提交联邦国会，常会 12/15 结束；墨西哥城提案未表决</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot "></span><span class="cat">市场</span><span class="br">Blask</span><span class="desc">更新 11 月品牌需求估算：Caliente 32.2%、BetMexico 8.9%、Codere 5.1%（第三方模型）</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/9</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Caliente Sports</span><span class="desc">决赛素材上架，图内写 12/13 次回合与 $1,000 无存款；12/6 起新开 34 张，页首约 190 → 120</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/7</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">teammexico</span><span class="desc">新开 3 张经 Criteo 链接的回访素材；12/3 的四组优惠码仍在投，页首约 570</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/4</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Caliente Sports</span><span class="desc">半决赛次回合素材上架，配 $1,000 无存款；11/29 起新开 123 张，页首约 100 → 190</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/3</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">teammexico</span><span class="desc">单日新开 485 张，四组新优惠码，页首约 140 → 560</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/3</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Casino Caliente</span><span class="desc">新开 18 张（12/2 另有 17 张），「$1,000 无存款」配老虎机赢单；页首约 320（12/7 登入态读取）</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/3</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Winpot</span><span class="desc">新开 9 张「$500 入场」老虎机素材，页首约 110（12/7 登入态读取）</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/3</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Novibet</span><span class="desc">单日新开 13 张，首存翻倍至 $5,000 与充值送 50 圈，页首约 71 → 88</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/2</span><span class="dot "></span><span class="cat">监管</span><span class="br">国会</span><span class="desc">SIPSE：Segob 法案仍未送案，常会 12/15 结束</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/1</span><span class="dot blue"></span><span class="cat">促销</span><span class="br">Caliente</span><span class="desc">赌场 12 月上 Gran Fin de Año $2,000,000 与 Mercedes 排行榜</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/1</span><span class="dot blue"></span><span class="cat">促销</span><span class="br">teammexico</span><span class="desc">体育无存款礼 $2,000 → $1,500、首存礼 $4,000 → $3,000，有效期 12/1–12/31</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/1</span><span class="dot "></span><span class="cat">监管</span><span class="br">墨西哥城议会</span><span class="desc">Gaming Intelligence：议员说明禁体育场景博彩广告与生物识别核验的提案</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">11/30</span><span class="dot "></span><span class="cat">监管</span><span class="br">反洗钱</span><span class="desc">LFPIORPI 新规一般生效</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">11/28</span><span class="dot "></span><span class="cat">异常</span><span class="br">Winpot</span><span class="desc">Meta 广告库无在投（上周页首约 110、新开 34 张）；官网首页仍挂「500 GRATIS」（12/7 更正：未登入读数，不成立）</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/27</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">teammexico</span><span class="desc">单日新开 103 张，主推存 $200 领至 $2,000 与注册 30 圈，页首约 6 → 140</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/27</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Codere</span><span class="desc">单日新开 64 张，Liguilla 四分之一决赛次回合与 7,000 欢迎奖金</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/26</span><span class="dot "></span><span class="cat">监管</span><span class="br">Ganador Azteca</span><span class="desc">Yogonet：联邦法院判 Segob 停牌处分无效，Bet365、Betano 许可恢复但受破产重整限制</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/25</span><span class="dot blue"></span><span class="cat">合作</span><span class="br">Caliente</span><span class="desc">Concacaf 官宣续约，指定赛事新增墨西哥独家赞助</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/24</span><span class="dot "></span><span class="cat">监管</span><span class="br">总统府</span><span class="desc">Sheinbaum 称 Segob 已拟好线上博彩与广告法案，最后审阅后送国会</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/24</span><span class="dot "></span><span class="cat">税</span><span class="br">新莱昂州</span><span class="desc">2027 预算方案拟把州赌场税由 6% 提到 10%</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/23</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Novibet</span><span class="desc">单日新开 33 张，「$10,000 + 300 giros」回到在投，页首约 15 → 71</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/21</span><span class="dot "></span><span class="cat">异常</span><span class="br">Meta 广告库</span><span class="desc">14 个账号无在投，含 B 组四家与 Casino Caliente（上周约 280）（12/7 更正：未登入读数，不成立）</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/20</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Caliente Sports</span><span class="desc">单日新开 35 张（11/19 另 26 张）</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/20</span><span class="dot "></span><span class="cat">监管</span><span class="br">Codere</span><span class="desc">iGaming.mx 引 El CEO：最高法院 11/18 驳回 Operadora Cantabria 免担保申请，涉 MXN 5.46 亿</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/18</span><span class="dot "></span><span class="cat">监管</span><span class="br">众议院</span><span class="desc">两项电视博彩广告时段提案仍未表决，DOF 无公告</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/18</span><span class="dot blue"></span><span class="cat">行业</span><span class="br">SOFTSWISS</span><span class="desc">加入墨西哥博彩协会 AIEJA</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/17</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Winpot</span><span class="desc">单日新开 17 张「$500 免存款」老虎机广告</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/17</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Codere</span><span class="desc">单日新开 12 张，México City Game 与 Liga MX 收官</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/14</span><span class="dot "></span><span class="cat">异常</span><span class="br">Brazino777</span><span class="desc">Meta 页首在投约 8（11/7 约 280）；Betmaster 约 660（约 1,600）</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/13</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Caliente Sports</span><span class="desc">单日新开 35 张（11/12 另 29 张），导向 App 安装链接</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/13</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Betway</span><span class="desc">Buen Fin「$200,000 pesos en premios」2 张</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/13</span><span class="dot "></span><span class="cat">监管</span><span class="br">bet365 / Betano</span><span class="desc">El CEO：停业满一年，合议庭判决 11/5 公示，Segob 仍可上诉</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/12</span><span class="dot blue"></span><span class="cat">财报</span><span class="br">Codere</span><span class="desc">Q3 墨西哥 gaming win +39%，月活 -3%（SEC 6-K）</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/11</span><span class="dot "></span><span class="cat">监管</span><span class="br">Segob</span><span class="desc">Uniradio：新博彩法仍待安全内阁，若 12/15 后送国会，审议恐延至 2027 年 2 月</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/10</span><span class="dot blue"></span><span class="cat">财报</span><span class="br">Playtech</span><span class="desc">上调 2026 年 EBITDA 指引，持有 Caliente Interactive 30.8%</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/9</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Novibet</span><span class="desc">单日新开 48 张 Buen Fin 广告（11/10 另 28 张）</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/9</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Casino Caliente</span><span class="desc">单日新开 19 张，「Martes de Giros Gratis」</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/7</span><span class="dot "></span><span class="cat">异常</span><span class="br">BetMexico</span><span class="desc">Meta 页首在投 0（10/31 约 58），页面空状态</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/6</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Caliente Sports</span><span class="desc">单日新开 31 张，「¡Bienvenidos al Juego!」$1,000 无存款素材</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/6</span><span class="dot blue"></span><span class="cat">社群</span><span class="br">Playdoit</span><span class="desc">X #ViernesDeBonosPlaydoit 两轮各抽 5 个奖金，约 444 赞、515 转</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/5</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Betmaster</span><span class="desc">单日新开 38 张（窗内最高），篮球、橄榄球与拳击主题</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/5</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Brazino777</span><span class="desc">单日新开 25 张，页首在投约 280（上期约 70）</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/4</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Codere</span><span class="desc">单日新开 28 张，11/3-11/5 合计 67 张</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/4</span><span class="dot "></span><span class="cat">异常</span><span class="br">Michoacán</span><span class="desc">Yogonet：查扣 97 台老虎机，线下，与线上无直接关联</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/2</span><span class="dot blue"></span><span class="cat">社群</span><span class="br">Brazino777</span><span class="desc">X 开始「Bonoviembre」30 天逐日活动</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/2</span><span class="dot blue"></span><span class="cat">社群</span><span class="br">Team México</span><span class="desc">X 抽 $10,000 Freebet（Barkley 达阵）</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">10/30</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Betmaster</span><span class="desc">单日新开 54 张广告卡，「100% 至 $20,000 + 100 圈免费旋转」</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/30</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">teammexico</span><span class="desc">单日新开 20 张，美式足球主题、体育送 $2,000</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/29</span><span class="dot"></span><span class="cat">供应商</span><span class="br">Pragmatic Play · Logrand</span><span class="desc">Yogonet：签多品牌协议（只读标题）</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/27</span><span class="dot"></span><span class="cat">预算</span><span class="br">联邦政府</span><span class="desc">历史记录（截至10/27）：参议院通过 2027 年收入法；票数报导为 74 比 33 与 79 比 34，报导未提博彩（Expansión、Excélsior）</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/27</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Caliente Sports</span><span class="desc">单日新开 76 张，拳击对决系列</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/23</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Betmaster</span><span class="desc">按 10/24 晚间清单，10/18 至 10/24 新开 294 张卡，10/22 单日 141 张、10/23 为 63 张</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/23</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Caliente Sports</span><span class="desc">单日新开 17 则，英超与 Liga MX 赔率图配「注册送 MXN 1,000」</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/23</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Brazino777 · Jugabet · teammexico</span><span class="desc">同日新开 9、7、12 则；Jugabet 13 则里 12 则走追踪连结</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/22</span><span class="dot"></span><span class="cat">异常</span><span class="br">bet365 · Betano</span><span class="desc">历史记录（截至10/22）：第二十三合议庭就 Ganador Azteca 不服封锁网域的暂停救济被驳回一案，判其胜诉；判决尚未在法院公示，Segob 尚未执行，用户余额仍冻结（据 Expansión，El CEO 未提）（El CEO、Expansión 10/23）</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/21</span><span class="dot"></span><span class="cat">异常</span><span class="br">bet365</span><span class="desc">Crónica 报导：站点被封近一年仍向用户寄闲置费通知，£2 或余额 5%，首次扣费在 35 天后；用户称已向 Profeco 投诉</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/21</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">Casino Caliente</span><span class="desc">当日新开 25 则，「Empieza a jugar」赌场视频；10/18 另有 26 则</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/20</span><span class="dot blue"></span><span class="cat">投放</span><span class="br">teammexico</span><span class="desc">新开 24 则；10/18 另有 15 则</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/15</span><span class="dot"></span><span class="cat">预算</span><span class="br">联邦政府</span><span class="desc">历史记录（截至10/15）：众议院 340 比 109 通过 2027 年收入法并送参议院（PorEsto）；报导未见博彩条款</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/13</span><span class="dot"></span><span class="cat">政策</span><span class="br">Segob</span><span class="desc">历史记录（截至10/13）：El Imparcial 报导 Segob 完成新博彩法内部审查、送安全内阁评估；此后未检索到新进展</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/07</span><span class="dot"></span><span class="cat">监管</span><span class="br">UIF</span><span class="desc">idconline（正文已读）称活动脆弱业者的认证将在 2027 年进行、2026 年不办</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/07</span><span class="dot"></span><span class="cat">税务</span><span class="br">联邦政府</span><span class="desc">Expansión：2027 年博彩 IEPS 维持 50%；12/31 法令给 Lotería Nacional 40% 优惠</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">08/05</span><span class="dot"></span><span class="cat">政策</span><span class="br">墨西哥城议会</span><span class="desc">历史记录（截至8/5）：Martínez Urincho 提案修改联邦博彩法：禁欢迎奖金与体育广告（原文已读，未生效）</span><span class="wk">MX-W43</span></div>
+    </div>
+    <div class="tl-legend">
+      <span><i style="background:#8a3a33"></i>政策 / 许可 / 预算 / 税务</span>
+      <span><i style="background:#2A5FAA"></i>优惠 / 社群 / 投放</span>
+      <span><i style="background:#c96442"></i>异常</span>
+      <span><i style="background:#2f6b3b"></i>赞助</span>
+    </div>
+  </section>
+
+  <section class="sec" id="implications">
+    <div class="sec-lbl">
+      <span class="chip">附录 C</span><span class="en">Implications · 威胁 / 机会</span>
+      <h2>影响推演（Betroia 在位者视角）</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="impl-meth"><h6>参数参考：观测值、日程锚点与未验证情景分列</h6><ul>
+        <li><b>观测值 · 新开广告：</b>12/13 起 Caliente Sports 41 张、Casino Caliente 39 张、teammexico 33 张、Strendus 17 张、Codere 16 张、Novibet 11 张、Winpot 8 张（单位：张卡，12/19 登入态读取）。</li>
+        <li><b>观测值 · 对手免存款礼：</b>Caliente 体育 $1,000（流水 10 倍、提款上限 $3,000）、赌场 $1,000（40 倍）；Strendus $1,000（40 倍、提款上限 $1,000，第三方口径）；Winpot 体育 $500（12 倍、赢利上限 $3,000）、赌场 $500（50 倍、赢利不可提现、页面已过期）；teammexico 体育 $1,500（10 倍）。</li>
+        <li><b>观测值 · 电视曝光：</b>决赛首回合 96 则博彩广告，前三家（Caliente、Codere、Playdoit）占 64 则。</li>
+        <li><b>日程锚点 · 体育档期：</b>Liga MX 季后赛 11/25 开打，已过 24 天；决赛次回合 12/13，已过 6 天。</li>
+        <li><b>日程锚点 · 反洗钱新规：</b>LFPIORPI 新规一般生效日为 11/30，已过 19 天；各项义务另有过渡安排。</li>
+        <li><b>日程锚点 · 税与预算：</b>博彩 IEPS 50% 自 2026/01/01 生效、进入第 51 周；收入法众议院期限 10/20 已过 60 天。</li>
+      </ul></div>
+    <div class="impl">
+      <div class="col threat"><h5><span class="dot"></span>威胁<span class="en">Threats</span></h5><ul>
+        <li><b>免存款礼的面额在向 $1,000 靠拢。</b>Caliente 的赌场账号维持约 550 则在投，Strendus 12/14 起也用同一面额。新客会拿 $1,000 当参考价，面额较低的优惠在广告上更难被注意到。<em>未验证情景：以同受众新客转化率下降 5-10% 测试承受度，非实测或预测。</em></li>
+        <li><b>对手的旧卡仍在跑。</b>新开量下降不代表压力减轻：Casino Caliente 12/11 的批次几乎全数续投，但广告库无法判断留投的原因或素材成效。</li>
+        <li><b>大额玩家被排行榜绑住。</b>teammexico 的双倍积分日落在圣诞与元旦，Codere 12/24 截止。高投注额的玩家在这两周转移平台的意愿会偏低。</li>
+        <li><b>全行业的迎新奖金都在立法射程内。</b>墨西哥城提案写明禁止欢迎奖金，决赛的广告数字又添了论据。Winpot 这类条款与广告对不上的例子，容易被拿来支持更严的规定。<em>未验证情景：以可用素材减少三成做排期压力测试，非预测。</em></li>
+      </ul></div>
+      <div class="col opp"><h5><span class="dot"></span>机会<span class="en">Opportunities</span></h5><ul>
+        <li><b>把提款条件写在前面。</b>Winpot 赌场礼的赢利不可提现，teammexico 两页日期过期，Strendus 的 $1,000 在官网找不到条款。能不能提、上限多少、哪天到期，三件事讲清楚，就和这三家拉开差别。</li>
+        <li><b>做一个中小额玩家拿得到的活动。</b>三家对手的 12 月活动都按投注额排名，榜首动辄数百万分。按天数、局数或首次达标发奖的小活动，在本期对照的三项排行榜之外，是一种不同做法；不代表市场上没有同类。</li>
+        <li><b>1 月上旬是换条款的窗口。</b>多家优惠 12/31 同时到期，国会 2 月才开议。Betroia 可以在元旦前备好 1 月的迎新方案，等对手换完再决定面额。</li>
+      </ul></div>
+    </div>
+  </section>
+
+
+
+  <div class="footer">
+    <div class="fcard">
+      <h5>方法论 + 数据源</h5>
+      <p>10 家观察清单（A 组 Caliente 系 3 家、B 组 P-06 共用许可网络 4 家、C 组同渠道 / 同内容 3 家）+ Codere + 6 家扩展观察品牌（Betcris、Big Bola、Betway、Novibet、Strendus、Megwin），合计 17 家；D 组离岸与加密另列、只观察不评分。20 个采样账号：12 个对应基线名单中的 9 家（Sportiumbet 未取得账号样本），1 个 Codere、6 个扩展品牌、1 个 D 组 BC.Game。客户 X = Betroia（在场业者）。本期为 MX-W51，雷达沿用 MX-W40 基线、不调整。</p>
+      <p><b>✅ Meta 广告库：</b>12/19 以登入 Facebook 的 Chrome 读取，官方广告主 ID 锁定、国家墨西哥、刊登中、由新到旧。Casino Caliente 载入 547 张（页首约 550）、Caliente Sports 载入 77 张（页首约 82），其余在投账号载入到最旧开刊日早于 12/13；空账号中 Brazino777、Jugabet 各开两次。快照：snapshots/MX-W51/meta-adlib-2026-12-19.md。</p>
+      <p><b>✅ 本次官网读取：</b>Winpot 赌场与体育两份迎新条款、促销列表、圣诞活动页；teammexico 促销列表、圣诞锦标赛全文与三个榜单、赌场两页的有效期；Codere 促销列表、圣诞排行榜条款与三个活动页；Strendus 促销列表、首存与每日首存条款。<a href="evidence/w51-verification-2026-12-19.md">来源与核验纪录</a>。</p>
+      <p><b>✅ 监管与新闻：</b>DGJS 8 月授权网域名单原件逐行读完；西英双语新闻搜寻；SBC Noticias 两篇、Eje Central 两篇、Expansión Política、La Política Online 全文已读（经抓取工具）；iGaming Brazil 与 BNLData 两则取自每日监听的摘要。</p>
+      <p><b>⚠️ 尚未完成：</b>Caliente 官网本期未读（浏览器不允许打开该网域），条款沿用 11/14 至 12/14 的核验；Strendus $1,000 的官网条款；Codere 圣诞赌场奖金与篮球串关的折叠条款；Winpot 圣诞页下半部；Novibet、Playdoit、Jugabet、Brazino777 官网本期未读；EL PAÍS 原文、Segob 法案条文、国会议程一手均未读；DGJS 8 月之后是否有新名单未确认；出处 canonical 只核了 SBC Noticias 与 Expansión Política 两条，其余未执行；官方 X、Instagram、TikTok 未抽样。</p>
+      <p>每日监听对墨西哥覆盖有限，本期以每周搜寻补足：近 7 天只记有决赛电视广告、Estadio Gana、TaDa × JuegaLotto、PlayUZU 四条市场新闻，没有法规或竞品的正式命中。</p>
+      <p>连续状态起算日（锚点表口径）：IEPS 50% 自 2026-01-01 起算、本周进入第 51 周；LFPIORPI 反洗钱新规一般生效日 11/30 已过 19 天（各项义务另有过渡安排）；收入法众议院期限 10/20 已过 60 天；Liguilla 11/25 已过 24 天；决赛次回合 12/13 已过 6 天。数据窗口 12/13-12/19 回顾、12/20-12/26 展望。</p>
+      <div class="srcs"><span><i class="ok"></i>Meta 广告库 12/19<em>官方 ID 锁定；登入态</em></span><span><i class="ok"></i>Winpot · teammexico · Codere · Strendus 官网<em>12/19 已读</em></span><span><i class="ok"></i>DGJS 授权网域名单<em>8 月版原件</em></span><span><i class="ok"></i>SBC Noticias · Eje Central · Expansión · LPO<em>已读</em></span><span><i class="warn"></i>Caliente 官网<em>本期未读</em></span><span><i class="warn"></i>Novibet · Playdoit · Jugabet · Brazino777 官网<em>本期未读</em></span><span><i class="warn"></i>官方 X · Instagram · TikTok<em>未做</em></span><span><i class="warn"></i>出处 canonical<em>只核两条</em></span></div>
+    </div>
+    <div class="fcard">
+      <h5>下期（MX-W52 · 2026-12-26）追踪清单</h5>
+      <ol><li><span class="n">1</span>Winpot 两份 $500 条款与广告是否改动</li><li><span class="n">2</span>12/31 到期的各家优惠与 1 月新条款</li><li><span class="n">3</span>Codere 排行榜得主与 teammexico 榜单</li><li><span class="n">4</span>Strendus $1,000 官网条款</li><li><span class="n">5</span>Caliente 官网补核；DGJS 新名单</li></ol>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <span><b>COMPETITOR // BRIEF</b> · MX-W51 · MX iGaming · 10 家观察清单 + 离岸组 · 客户 X = Betroia</span>
+    <span>数据窗口 12/13-12/19 回顾 · 12/20-12/26 展望</span>
+  </div>
+
+</div>
+</div>
+
+<script>
+const RADAR_LABELS = ['品牌力','体验','内容','定价','留存','通路'];
+const RADAR_LABELS_ZH = ['','','','','',''];
+
+const BRANDS = {
+  betroia:    { name:'Betroia（基线）',  color:'#3B3B98', scores:[25,55,50,50,55,55] },
+  caliente:   { name:'Caliente',        color:'#D7192D', scores:[90,80,80,65,80,90] },
+  playdoit:   { name:'Playdoit',        color:'#6A2C91', scores:[60,70,70,65,70,70] },
+  winner:     { name:'Winner',          color:'#8C6D1F', scores:[35,65,55,60,55,55] },
+  brazino:    { name:'Brazino777',      color:'#1E5E34', scores:[65,65,60,60,60,70] },
+  betmaster:  { name:'Betmaster',       color:'#F26B21', scores:[55,65,60,55,55,75] },
+  betmexico:  { name:'BetMexico',       color:'#2E9E5B', scores:[55,65,55,50,55,50] },
+  jugabet:    { name:'Jugabet',         color:'#7B3FE4', scores:[40,55,50,50,50,50] },
+  winpot:     { name:'Winpot',          color:'#E0A800', scores:[45,65,60,60,60,55] },
+  teammexico: { name:'teammexico',      color:'#006847', scores:[40,60,55,55,50,55] },
+  sportium:   { name:'Sportiumbet',     color:'#0055A4', scores:[50,55,60,60,55,55] }
+};
+let selfId = 'betroia';
+let vsId = 'brazino';
+const cx=160, cy=160, R=130;
+const angle = i => (Math.PI*2*i)/6 - Math.PI/2;
+
+function ringPolygon(rr){
+  return Array.from({length:6},(_,i)=>`${cx+rr*Math.cos(angle(i))},${cy+rr*Math.sin(angle(i))}`).join(' ');
+}
+function polyPoints(values){
+  return values.map((v,i)=>{const r=(v/100)*R;return `${cx+r*Math.cos(angle(i))},${cy+r*Math.sin(angle(i))}`;}).join(' ');
+}
+function labelPos(i,off=22){
+  const x = cx + (R+off)*Math.cos(angle(i));
+  const y = cy + (R+off)*Math.sin(angle(i)) + 4;
+  return {x,y};
+}
+
+function initRadar(){
+  const ringsG = document.getElementById('rings');
+  [1,.75,.5,.25].forEach((s,i)=>{
+    const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    p.setAttribute('points',ringPolygon(R*s));
+    p.setAttribute('fill', i===0 ? 'rgba(255,255,255,.04)' : 'none');
+    p.setAttribute('stroke','rgba(255,255,255,.18)');
+    ringsG.appendChild(p);
+  });
+  const axesG = document.getElementById('axes');
+  for(let i=0;i<6;i++){
+    const x=cx+R*Math.cos(angle(i)), y=cy+R*Math.sin(angle(i));
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',x);l.setAttribute('y2',y);
+    l.setAttribute('stroke','rgba(255,255,255,.1)');
+    axesG.appendChild(l);
+  }
+  const labG = document.getElementById('labels');
+  RADAR_LABELS.forEach((lbl,i)=>{
+    const p=labelPos(i,18);
+    const t1=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t1.setAttribute('x',p.x);t1.setAttribute('y',p.y-6);t1.setAttribute('text-anchor','middle');
+    t1.setAttribute('fill','#fff');t1.setAttribute('font-size','11');t1.setAttribute('font-weight','800');
+    t1.textContent=lbl;
+    labG.appendChild(t1);
+    const t2=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t2.setAttribute('x',p.x);t2.setAttribute('y',p.y+6);t2.setAttribute('text-anchor','middle');
+    t2.setAttribute('fill','rgba(255,255,255,.6)');t2.setAttribute('font-size','9');
+    t2.textContent=RADAR_LABELS_ZH[i];
+    labG.appendChild(t2);
+  });
+  const selfSel = document.getElementById('selfsel');
+  Object.entries(BRANDS).forEach(([id,d])=>{
+    const opt = document.createElement('option');
+    opt.value = id; opt.textContent = d.name;
+    if(id===selfId) opt.selected = true;
+    selfSel.appendChild(opt);
+  });
+  selfSel.addEventListener('change', e => { selfId = e.target.value; render(); });
+
+  const vsbtns = document.getElementById('vsbtns');
+  Object.entries(BRANDS).forEach(([id,d])=>{
+    const b = document.createElement('button');
+    b.dataset.id = id;
+    b.innerHTML = `<i style="background:${d.color}"></i>${d.name}`;
+    if(id===vsId) b.classList.add('active');
+    b.onclick = () => {
+      vsId = id;
+      document.querySelectorAll('#vsbtns button').forEach(x => x.classList.toggle('active', x.dataset.id===id));
+      render();
+    };
+    vsbtns.appendChild(b);
+  });
+
+  render();
+}
+function render(){
+  const self = BRANDS[selfId];
+  const vs = BRANDS[vsId];
+  const polySelf = document.getElementById('polySelf');
+  const polyVs = document.getElementById('polyVs');
+  polySelf.setAttribute('points', self.closed ? '' : polyPoints(self.scores));
+  polyVs.setAttribute('points', vs.closed ? '' : polyPoints(vs.scores));
+  polyVs.setAttribute('fill', vs.closed ? 'none' : vs.color);
+  polyVs.setAttribute('stroke', vs.closed ? 'none' : vs.color);
+  document.getElementById('legendSelf').textContent='基线 · '+self.name;
+  document.getElementById('legendVs').textContent=vs.name;
+  document.getElementById('legendVsColor').style.background=vs.closed?'#555':vs.color;
+  const grid = document.getElementById('radarGrid');
+  grid.innerHTML='';
+  RADAR_LABELS.forEach((lbl,i)=>{
+    const sv = self.closed ? 'N/A' : self.scores[i];
+    const vv = vs.closed ? 'N/A' : vs.scores[i];
+    const lead = (!self.closed && !vs.closed && vs.scores[i] > self.scores[i]);
+    grid.innerHTML += `<span>${lbl}</span><span>${sv}</span><span>vs</span><span style="color:${lead?'var(--neg)':'var(--pos)'}">${vv}</span>`;
+  });
+}
+initRadar();
+</script>
+<div id="lb"><img alt=""></div><script>(function(){var lb=document.getElementById("lb"),li=lb.querySelector("img");document.querySelectorAll("img.zoom").forEach(function(i){i.onclick=function(){li.src=i.src;lb.style.display="flex"}});lb.onclick=function(){lb.style.display="none"};})();</script>
+<script id="noorphan-js">(function(){
+var SEL='p,li,td,th,figcaption,.desc,.ax,h1,h2,h3,h4,h5,h6';
+var CJK=/[㐀-鿿＀-￯　-〿]/;
+function glue(el){
+  if(el.closest('svg')||el.querySelector('p,li,td,div,ul,ol,table,svg'))return;
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,pos=[];
+  while(n=w.nextNode()){if(n.parentElement&&n.parentElement.closest('script,style'))continue;for(var i=0;i<n.nodeValue.length;i++)pos.push([n,i]);}
+  var s=pos.map(function(p){return p[0].nodeValue[p[1]];}).join('');
+  var end=s.length;while(end>0&&/\s/.test(s[end-1]))end--;
+  if(end<5)return;
+  var tail=s.slice(Math.max(0,end-6),end),edits=[];
+  if(CJK.test(tail)){
+    var want=el.tagName==='TD'||el.tagName==='TH'?3:4,k=end-1,got=1;
+    while(k>0&&got<want){k--;if(!/\s/.test(s[k]))got++;}
+    for(var j=k;j<end-1;j++)edits.push(j);
+  }else{
+    var sp=s.lastIndexOf(' ',end-1);
+    if(sp>0&&end-sp<=24)edits.push(sp-1);
+    for(var h=Math.max(sp,0);h<end-1;h++){if(s[h]==='-')edits.push(h);}
+    edits.sort(function(a,b){return a-b;});
+  }
+  for(var e=edits.length-1;e>=0;e--){
+    var j=edits[e],p=pos[j],node=p[0],v=node.nodeValue,c=v[p[1]];
+    if(c===' '){node.nodeValue=v.slice(0,p[1])+' '+v.slice(p[1]+1);}
+    else if(j+1<pos.length&&s[j+1]===' '){var q=pos[j+1];q[0].nodeValue=q[0].nodeValue.slice(0,q[1])+' '+q[0].nodeValue.slice(q[1]+1);}
+    else{node.nodeValue=v.slice(0,p[1]+1)+'⁠'+v.slice(p[1]+1);}
+  }
+}
+function run(){document.querySelectorAll(SEL).forEach(glue);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</body>
+</html>

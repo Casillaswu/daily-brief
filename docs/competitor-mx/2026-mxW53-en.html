@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Competitor Weekly · MX-W53 · Mexico iGaming</title>
+<style>
+:root{
+  --ink:#1f1d1a; --ink-2:#4a4742; --ink-3:#8a857d;
+  --paper:#fff; --paper-2:#f7f5f1;
+  --rule:#d9d4cb; --rule-2:#ebe6dd;
+  --hi:#fff3a6;
+  --pos:#c9e4cf; --pos-ink:#2f6b3b;
+  --neu:#e1dfd9; --neu-ink:#5b574e;
+  --neg:#f1c9c5; --neg-ink:#8a3a33;
+  --warn:#fce8c2; --warn-ink:#8a5f1a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{-webkit-text-size-adjust:100%;}
+html{scroll-behavior:smooth;}
+body{
+  background:#f0eee9;
+  font-family:Arial,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);min-height:100vh;font-size:13px;line-height:1.65;
+}
+a{color:inherit;}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;}
+.hi{background:var(--hi);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.shell{max-width:1320px;margin:0 auto;background:#fff;}
+
+.mast{background:#1f1d1a;color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.mast .mark{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.3em;border:1px solid rgba(255,255,255,.4);padding:6px 10px;flex:none;}
+.mast .ttl{flex:1;min-width:200px;}
+.mast .ttl h1{font-size:22px;font-weight:800;letter-spacing:-.01em;}
+.mast .ttl .sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;}
+.mast .logos{display:flex;gap:5px;flex:none;flex-wrap:wrap;}
+.mast .lang{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px;flex:none;}
+.mast .lang a,.mast .lang button{border:none;background:none;cursor:pointer;padding:5px 12px;border-radius:99px;color:rgba(255,255,255,.7);font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-decoration:none;line-height:1;}
+.mast .lang .active{background:#fff;color:var(--ink);}
+.logo{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid rgba(0,0,0,.06);flex:none;}
+.logo.closed{opacity:.4;text-decoration:line-through;}
+
+.subnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:11px;}
+.subnav b{color:var(--ink-3);letter-spacing:.16em;margin-right:6px;}
+.subnav a{color:var(--ink-2);text-decoration:none;padding:4px 10px;border:1px solid var(--rule);border-radius:99px;transition:all .15s;}
+.subnav a:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+.body{padding:8px 32px 32px;}
+
+.sec{margin-top:32px;scroll-margin-top:60px;}
+.sec-lbl{margin-bottom:10px;}
+.sec-lbl .chip{background:var(--ink);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:.06em;margin-right:8px;}
+.sec-lbl .en{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:700;}
+.sec-lbl h2{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:8px;}
+.sec-lbl .rule{height:2px;background:var(--ink);margin-top:10px;}
+.sec-deck{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.7;}
+
+.exec{margin-top:24px;}
+.exec h3{font-size:30px;font-weight:800;letter-spacing:-.015em;line-height:1.4;max-width:90%;}
+.exec h3 .line{display:block;}
+.exec h3 .line + .line{margin-top:6px;}
+.exec p.deck{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin-top:18px;max-width:80%;}
+.exec p.deck b{color:var(--ink);}
+.exec p.deck + p.deck{margin-top:12px;}
+.exec p.deck em{font-style:normal;color:var(--ink-3);font-size:11.5px;}
+.exec .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+.exec .axis{border-left:3px solid var(--ink);padding:8px 14px;font-size:12px;color:var(--ink-2);line-height:1.7;}
+.exec .axis b{color:var(--ink);display:block;margin-bottom:2px;}
+
+.kpi{margin-top:14px;border:1px solid var(--ink);display:grid;grid-template-columns:minmax(170px,1.2fr) .8fr .8fr 1.1fr 1fr 1.5fr;}
+.kpi .head{background:var(--paper-2);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-3);text-transform:uppercase;font-weight:800;border-bottom:2px solid var(--ink);padding:12px;}
+.kpi .cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 12px;font-size:12px;line-height:1.6;}
+.kpi .cell:nth-child(6n){border-right:none;}
+.kpi .name{display:flex;align-items:flex-start;gap:10px;flex-direction:column;}
+.kpi .name b{font-size:13px;display:block;}
+.kpi .name .grp{font-size:10px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;letter-spacing:.05em;display:block;margin-top:1px;}
+.kpi .name .status{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:800;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace;display:inline-block;margin-top:5px;}
+.kpi .name .status-hot{background:#1f1d1a;color:#fff;}
+.kpi .name .status-active{background:#fbe3b3;color:#8a5f1a;}
+.kpi .name .status-alert{background:var(--neg);color:var(--neg-ink);}
+.kpi .name .status-cold{background:#d6e4f0;color:#2A5FAA;}
+.kpi .name .status-closed{background:#2b2b2b;color:#bbb;}
+.kpi .cell.closed{color:var(--ink-3);font-style:italic;}
+.kpi .big{font-weight:800;font-size:16px;}
+.trend{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:3px;font-size:10.5px;font-weight:700;}
+.trend.up{background:var(--pos);color:var(--pos-ink);}
+.trend.down{background:var(--neg);color:var(--neg-ink);}
+.trend.flat{background:var(--neu);color:var(--neu-ink);}
+.trend.new{background:#1f1d1a;color:#fff;}
+.bar{height:8px;background:var(--rule-2);border-radius:2px;overflow:hidden;margin-top:6px;}
+.bar > i{display:block;height:100%;}
+.sev{padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;}
+.sev.high{background:var(--neg);color:var(--neg-ink);}
+.sev.mid{background:var(--neu);color:var(--neu-ink);}
+.sev.low{background:var(--pos);color:var(--pos-ink);}
+
+.strat{margin-top:14px;background:#1f1d1a;color:#fff;padding:26px 30px;}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;}
+.qa{display:grid;grid-template-columns:auto 1fr;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);}
+.qa.full{grid-column:1/-1;}
+.qa .q{font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.55);font-weight:700;text-transform:uppercase;white-space:nowrap;}
+.qa .q .qchip{display:inline-block;background:rgba(255,255,255,.12);color:#fff;padding:3px 8px;border-radius:3px;font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:11.5px;letter-spacing:.06em;margin-bottom:5px;}
+.qa .a{font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.92);}
+.qa .a b{color:#fff;}
+.qa .a p{margin-bottom:6px;}
+.qa .src{display:block;color:rgba(255,255,255,.45);font-size:10.5px;margin-top:6px;}
+.qa .src a{color:rgba(255,255,255,.6);}
+
+.radar{margin-top:14px;background:#1f1d1a;color:#fff;padding:24px;}
+.radar-formula{background:rgba(255,255,255,.05);padding:14px 16px;margin-bottom:14px;border-radius:4px;}
+.radar-formula h6{font-size:11px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;}
+.radar-formula table{width:100%;font-size:11.5px;color:rgba(255,255,255,.85);border-collapse:collapse;}
+.radar-formula td{padding:4px 8px;vertical-align:top;}
+.radar-formula td:first-child{font-weight:800;font-family:ui-monospace,Menlo,monospace;color:#fff;white-space:nowrap;width:130px;}
+.radar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.radar-head .lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:800;margin-bottom:4px;}
+.radar-head .sub{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.55;}
+.radar-head .self-pick{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.radar-head .self-pick .pick-lbl{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:800;}
+.vssel{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 32px 9px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><path d='M2 4 L5 7 L8 4' fill='none' stroke='white' stroke-width='1.5'/></svg>");background-repeat:no-repeat;background-position:right 10px center;}
+.vssel option{background:#1f1d1a;color:#fff;}
+.vsbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.vsbtns button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:4px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;}
+.vsbtns button:hover{background:rgba(255,255,255,.18);}
+.vsbtns button.active{background:#fff;color:var(--ink);}
+.vsbtns button i{display:inline-block;width:10px;height:10px;border-radius:50%;}
+.radar-body{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;}
+.radar-body .grid{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px 16px;font-size:12.5px;}
+.radar-body .grid span:nth-child(4n+1),.radar-body .grid span:nth-child(4n+3){color:rgba(255,255,255,.55);font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;}
+.radar-body .grid span:nth-child(4n+2),.radar-body .grid span:nth-child(4n+0){font-weight:700;}
+.radar-body .legend{display:flex;gap:18px;margin-top:18px;font-size:11.5px;}
+.radar-body .legend span{display:inline-flex;align-items:center;gap:6px;}
+.radar-body .legend i{width:12px;height:12px;display:inline-block;border-radius:2px;}
+.radar svg{width:100%;max-width:380px;display:block;margin:0 auto;}
+.radar-note{margin-top:12px;background:rgba(255,255,255,.05);border-left:3px solid rgba(255,255,255,.4);padding:10px 14px;font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.65;}
+.radar-note b{color:#fff;}
+
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-top:14px;}
+.mcard{border:1px solid var(--rule);border-top-width:4px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:9px;scroll-margin-top:60px;}
+.mcard .top{display:flex;align-items:center;gap:8px;}
+.mcard .top .meta{flex:1;}
+.mcard .top .meta b{font-size:12px;font-weight:700;display:block;}
+.mcard .top .meta span{font-size:10px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;}
+.mcard h4{font-size:14px;font-weight:700;line-height:1.5;}
+.mcard .detail{font-size:12px;line-height:1.7;color:var(--ink-2);}
+.mcard table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px;}
+.mcard table th{text-align:left;padding:4px 6px;font-weight:800;color:var(--ink-3);border-bottom:1px solid var(--rule);}
+.mcard table td{padding:5px 6px;border-bottom:1px solid var(--rule-2);vertical-align:top;}
+.mcard .warn{padding:8px 12px;background:var(--warn);border-left:3px solid var(--warn-ink);font-size:11.5px;color:var(--warn-ink);line-height:1.6;}
+.mcard .warn b{color:var(--warn-ink);}
+.mcard .social{padding:7px 12px;background:var(--paper-2);border-left:3px solid var(--ink-3);font-size:11px;color:var(--ink-2);line-height:1.6;}
+.mcard .src{font-size:11px;color:var(--ink-3);line-height:1.6;}
+.mcard .src a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--ink-3);}
+.mcard .impact{margin-top:auto;padding-top:8px;border-top:1px dashed var(--rule);font-size:11px;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;}
+.mcard .impact b{color:var(--ink);font-weight:700;}
+
+.tl{background:#fff;border:1px solid var(--rule);padding:4px 22px;margin-top:14px;}
+.trow{display:grid;grid-template-columns:80px 18px 90px 130px 1fr 60px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule-2);font-size:12.5px;}
+.trow:last-child{border-bottom:none;}
+.trow .d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-2);font-weight:700;}
+.trow .dot{width:10px;height:10px;border-radius:50%;justify-self:center;box-shadow:0 0 0 3px rgba(0,0,0,.06);}
+.trow .dot.warn{background:var(--neg-ink);}
+.trow .dot.pink{background:#c96442;}
+.trow .dot.blue{background:#2A5FAA;}
+.trow .dot.green{background:var(--pos-ink);}
+.trow .cat{font-family:ui-monospace,Menlo,monospace;background:var(--rule-2);color:var(--ink-2);padding:3px 8px;border-radius:3px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-align:center;}
+.trow .br{font-weight:800;font-size:12.5px;color:var(--ink);}
+.trow .desc{color:var(--ink-2);line-height:1.55;}
+.trow .wk{font-family:ui-monospace,Menlo,monospace;color:var(--ink-3);font-size:10.5px;text-align:right;}
+.tl-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--ink-2);}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px;}
+.tl-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+.impl-meth{margin-top:14px;background:var(--paper-2);border-left:3px solid var(--ink);padding:14px 18px;font-size:12px;line-height:1.75;color:var(--ink-2);}
+.impl-meth h6{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:.06em;margin-bottom:6px;}
+.impl-meth b{color:var(--ink);}
+.impl-meth ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-direction:column;gap:6px;}
+.impl-meth li{padding-left:14px;position:relative;}
+.impl-meth li::before{content:"·";position:absolute;left:2px;color:var(--ink-3);font-weight:800;}
+.impl{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl .col{background:#fff;border:1px solid var(--rule);border-top:4px solid;padding:22px 24px 24px;}
+.impl .col.threat{border-top-color:var(--neg-ink);}
+.impl .col.opp{border-top-color:var(--pos-ink);}
+.impl .col h5{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:18px;}
+.impl .col h5 .dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none;}
+.impl .col.threat h5 .dot{background:var(--neg-ink);}
+.impl .col.opp h5 .dot{background:var(--pos-ink);}
+.impl .col h5 .en{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.18em;color:var(--ink-3);font-weight:800;text-transform:uppercase;}
+.impl .col ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;}
+.impl .col li{display:block;padding:14px 16px;background:var(--paper-2);border-left:3px solid;font-size:12.5px;line-height:1.8;color:var(--ink-2);}
+.impl .col.threat li{border-left-color:var(--neg-ink);}
+.impl .col.opp li{border-left-color:var(--pos-ink);}
+.impl .col li b{color:var(--ink);}
+.impl .col li em{display:block;margin-top:6px;font-size:10.5px;color:var(--ink-3);font-style:normal;font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em;}
+
+.footer{margin-top:32px;display:grid;grid-template-columns:1.6fr 1fr;gap:14px;}
+.fcard{background:#fff;border:1px solid var(--rule);padding:20px 22px;}
+.fcard h5{font-size:13px;font-weight:800;margin-bottom:8px;}
+.fcard p{font-size:12px;line-height:1.75;color:var(--ink-2);margin-bottom:10px;}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 22px;align-items:start;}
+.srcs span{position:relative;display:block;padding-left:16px;font-size:11.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty;}
+.srcs i{position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%;}
+.srcs i.ok{background:var(--pos-ink);}
+.srcs i.partial{background:#c96442;}
+.srcs em{color:var(--ink-3);font-size:10px;font-style:normal;}
+.fcard ol{padding:0;list-style:none;}
+.fcard ol li{font-size:12px;line-height:1.75;color:var(--ink-2);padding:5px 0;display:flex;gap:8px;}
+.fcard ol li .n{color:#c96442;font-weight:700;font-family:ui-monospace,Menlo,monospace;flex:none;}
+.colophon{margin-top:24px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;flex-wrap:wrap;gap:8px;}
+.colophon b{color:var(--ink);letter-spacing:.16em;}
+
+@media (max-width:1023px){
+  .body{padding:8px 24px 28px;}
+  .mast{padding:18px 24px;}
+  .subnav{padding:8px 24px;font-size:10.5px;}
+  .kpi{grid-template-columns:1fr;}
+  .kpi .head{display:none;}
+  .kpi .cell{border-right:none;display:grid;grid-template-columns:120px 1fr;gap:8px;}
+  .kpi .cell::before{content:attr(data-lbl);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:800;}
+  .kpi .cell:nth-child(6n+1)::before{display:none;}
+  .kpi .name{grid-column:1/-1;}
+  .radar-body{grid-template-columns:1fr;}
+  .impl{grid-template-columns:1fr;gap:18px;}
+  .footer{grid-template-columns:1fr;}
+  .qa-grid{grid-template-columns:1fr;}
+  .qa.full{grid-column:auto;}
+  .trow{grid-template-columns:60px 14px 80px 1fr;grid-template-areas:"d dot cat br" "d dot cat desc";gap:6px 10px;}
+  .trow .d{grid-area:d;} .trow .dot{grid-area:dot;} .trow .cat{grid-area:cat;}
+  .trow .br{grid-area:br;font-size:12px;} .trow .desc{grid-area:desc;font-size:11.5px;}
+  .trow .wk{display:none;}
+  .exec h3{font-size:22px;max-width:100%;line-height:1.45;} .exec p.deck{max-width:100%;font-size:13px;}
+  .exec .axes{grid-template-columns:1fr;}
+  .sec-lbl h2{font-size:18px;}
+}
+@media (max-width:767px){
+  .body{padding:6px 16px 24px;}
+  .mast{padding:16px;gap:12px;}
+  .mast .ttl h1{font-size:18px;}
+  .subnav{padding:6px 16px;}
+  .strat{padding:18px 16px;}
+  .exec h3{font-size:19px;}
+}
+@media print{
+  body{background:#fff;}
+  .shell{max-width:none;}
+  .vssel,.vsbtns,.subnav{display:none;}
+  .mast{background:#fff;color:#000;border-bottom:2px solid #000;}
+  .mast .mark{border-color:#000;}
+  .strat,.radar{background:#fff;color:#000;border:1px solid #000;}
+  .strat .qa .a,.radar-head .lbl,.radar-head .sub,.radar-body .grid span,.radar-formula td,.radar-note{color:#000;}
+}
+
+/* wrap-fix v1 */
+.nbk{white-space:nowrap;}
+/* 标题：自动平衡各行长度，避免末行只剩一两个字 */
+h1,h2,h3,h4,h5,h6,.mast .ttl h1,.sec-lbl h2,.mcard h4,.fcard h5,.radar-head .lbl,.wk .id{
+  text-wrap:balance;
+}
+/* 正文：避免寡行（末行孤字），并允许超长 URL / 英文词在容器内换行 */
+p,li,em,.sec-deck,.exec p.deck,.exec .axis,.mcard .detail,.mcard .src,.mcard .social,
+.mcard .impact,.trow .desc,.kpi .cell,.strat .a p,.radar-note,.radar-formula td,
+.fcard p,.fcard ol li,.impl li,.impl-meth li,.srcs em,.wk .sum .ax{
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+/* 数据源说明独占一行，不与来源名单抢断点 */
+.srcs em{display:block;margin-top:1px;line-height:1.55;}
+/* 出处链接列：长标题在容器内断，不撑破卡片 */
+.mcard .src a,.strat .a .src a{overflow-wrap:break-word;}
+@media (max-width:767px){
+  .srcs{grid-template-columns:1fr;}
+}
+</style>
+<style id="w44x">
+.who3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.who3>div{border-left:3px solid var(--ink);padding:2px 0 2px 14px;font-size:13.5px;line-height:1.7}
+.who3 b{display:block;margin-bottom:4px}
+.tw{overflow-x:auto;margin:12px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+.tbl th{background:var(--ink);color:#fff;text-align:left;padding:7px 9px;font-weight:700;white-space:nowrap}
+.tbl td{padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:nth-child(even) td{background:rgba(0,0,0,.025)}
+.st{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:3px;letter-spacing:.04em;border:1px solid currentColor;white-space:nowrap}
+.st.ok{color:#1a7f4b}.st.part{color:#b7791f}.st.no{color:#b42318}.st.new{color:#1d4ed8}.st.chg{color:#b45309}.st.disc{color:#6d28d9}.st.ong{color:#555}
+.tagnote{font-size:12px;color:var(--ink-3);margin:6px 0 0;line-height:1.6}
+details.radar-fold{margin-top:14px;border:1px solid var(--rule);border-radius:4px}
+details.radar-fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:13px;list-style:none}
+details.radar-fold>summary::before{content:"▸ ";}
+details.radar-fold[open]>summary::before{content:"▾ ";}
+details.radar-fold>.radar{margin-top:0}
+@media (max-width:760px){.who3{grid-template-columns:1fr}}
+@media print{details.radar-fold>summary{display:none}}
+</style>
+<style id="w45font">
+/* 正文统一到摘要段（.exec p.deck）同档 13.5px；原 12-12.5px 的阅读类正文全部上调 */
+.sec-deck,.exec .axis,.impl-meth,.impl .col li,.fcard p,.fcard ol li,.mcard .detail,.qa .a,.tagnote{font-size:13.5px;}
+.impl-meth h6{font-size:12.5px;}
+.fcard h5{font-size:14px;}
+@media (max-width:767px){.sec-deck,.exec .axis,.impl-meth,.impl .col li,.fcard p,.fcard ol li,.mcard .detail,.qa .a,.tagnote{font-size:13px;}}
+</style>
+<style id="w46theme">
+:root{--ink:#1d1d1f;--paper-2:#f6f5f1;}
+body{background:#f4f3ef;}
+.tbl th{background:#f6f5f1;color:var(--ink);border-bottom:2px solid var(--ink);}
+.tbl td{border-bottom:1px solid #e5e5e5;}
+.deck a,.impl-meth a,.tbl a,.fcard a,.impl a,figcaption a{color:#1a4fb5;padding:0;border:0;text-decoration:underline;text-underline-offset:2px;}
+.st{border:0;border-radius:999px;padding:1px 9px;font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:0;}
+.st.new,.st.ok{color:#0b7a3e;background:#e3f5ea;}
+.st.disc{color:#1a4fb5;background:#e4ecfb;}
+.st.part,.st.chg{color:#8a4b00;background:#fde9cf;}
+.st.no{color:#7a1f1f;background:#f8e1e1;}
+.st.ong{color:#55524c;background:#ececec;}
+.gal{display:grid;gap:12px;margin:12px 0 18px;max-width:100%;}
+.gal.g2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;}
+.gal.g3{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media(max-width:820px){.gal.g2,.gal.g3{grid-template-columns:1fr;}}
+.gal figure{margin:0;background:#fff;border:1px solid #ddd;border-top:4px solid var(--ink);padding:8px;}
+.gal img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#f1f1f1;cursor:zoom-in;}
+.gal figcaption{font-size:12px;color:#666;line-height:1.5;margin-top:6px;}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;}
+#lb img{max-width:96vw;max-height:94vh;}
+</style>
+<style id="noorphan">
+td,th,figcaption,.desc,.deck,li,p{text-wrap:pretty;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="mast">
+  <div class="mark">COMPETITOR // BRIEF</div>
+  <div class="ttl">
+    <h1>MX-W53 · Mexico iGaming Competitor Weekly</h1>
+    <div class="sub">Issue date Sat 2027/01/02 · Window: Dec 27-Jan 2 review, Jan 3-9 outlook · 10 baseline brands + Codere + 6 expanded-watch brands + offshore group · Client X = Betroia</div>
+  </div>
+  <div class="lang" aria-label="Language">
+    <a href="2026-mxW53.html">中</a>
+    <button class="active" aria-current="page">EN</button>
+  </div>
+  <div class="logos">
+    <span class="logo" style="background:#D7192D" title="Caliente">CA</span>
+    <span class="logo" style="background:#6A2C91" title="Playdoit">PD</span>
+    <span class="logo" style="background:#8C6D1F" title="Winner">WN</span>
+    <span class="logo" style="background:#1E5E34" title="Brazino777">B7</span>
+    <span class="logo" style="background:#F26B21" title="Betmaster">BM</span>
+    <span class="logo" style="background:#2E9E5B" title="BetMexico">BX</span>
+    <span class="logo" style="background:#7B3FE4" title="Jugabet">JB</span>
+    <span class="logo" style="background:#E0A800" title="Winpot">WP</span>
+    <span class="logo" style="background:#006847" title="teammexico">TM</span>
+    <span class="logo" style="background:#0055A4" title="Sportiumbet">SP</span>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Section navigation">
+  <b>Jump to</b>
+  <a href="#briefing">▲ TOP 3</a>
+  <a href="#promo">§02 Promos</a>
+  <a href="#pr">§03 PR</a>
+  <a href="#product">§04 Product</a>
+  <a href="#marketing">§05 Marketing</a>
+  <a href="#voice">§06 Risk</a>
+  <a href="#strategic">§07 Insights</a>
+  <a href="#radar">App. A · Radar</a>
+  <a href="#timeline">App. B · Timeline</a>
+  <a href="#implications">App. C · Scenarios</a>
+</nav>
+
+<div class="body">
+
+  <section class="sec" id="briefing">
+    <div class="sec-lbl">
+      <span class="chip">▲</span><span class="en">Executive Briefing</span>
+      <h2>Top 3 competitive developments this week</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="impl-meth" id="verification-update"><b>Verification scope, 1/2</b><p>This issue re-read teammexico's promotions list, the three Christmas tournament tables, both sports welcome pages, the casino first-deposit page and the year-end reload page; Codere's promotions list, Christmas leaderboard, casino cashback and first-deposit-of-the-month pages; Winpot's sports welcome terms; Caliente's casino promotions list and January campaign page; and the Betcris promotions list. The Meta Ad Library was read on 1/2 in a browser signed in to Facebook for 20 accounts, loading to the oldest observed start date; only the latest 30 Casino Caliente cards were loaded. The Strendus and Big Bola sites returned 403 and were not read. Spanish and English news searches found no new Mexico story inside the window. Item-by-item status is in the <a href="evidence/w53-verification-2027-01-02.md">verification record and sources</a>.</p></div>
+    <p class="deck"><b>1. teammexico and Caliente switched to January terms on 1/1.</b>Sites re-read on 1/2: teammexico's sports sign-up gift and sports first-deposit pages now run 2027/1/1 to 1/31, still at $1,500 and $3,000 with 10x and 8x wagering; the casino first-deposit page footer moved from "valid to 11/30" to "valid to 2027/1/31". It also added a year-end reload: deposit from $300 with code 2027 between 12/30 and 1/3 for a 40% sports bonus up to $4,000 plus 30 spins. Caliente's casino replaced December's Gran Fin de Año with "Año Nuevo, Premios Nuevos", again a $2,000,000 pool, paid over four weeks at $500,000 a week to 892 players, from $20 a bet; the Mercedes leaderboard is no longer listed. Codere added a first-deposit-of-the-month offer (1/1 to 1/15, from $500, up to 500 FD each in sports and casino) and moved the end of its 30% casino cashback from 12/29 to 1/3. Winpot's sports welcome terms still read valid to 2026/12/31 on 1/2, while the page keeps showing the $500 gift and the 100% first deposit up to $3,000. Evidence A (four sites read on 1/2). <b>Read:</b> three operators refreshed campaigns around New Year. The two teammexico sports welcome offers kept their amounts and wagering requirements; the full casino first-deposit and Caliente welcome terms were not re-read, so this does not establish that all welcome conditions are unchanged. Winpot's date has passed while the page stays up, and whether the offer can still be claimed was not verified. <a href="https://www.teammexico.mx/promociones/bonos/registro-sin-deposito-deportes" target="_blank" rel="noopener">teammexico sign-up gift page</a> · <a href="https://www.teammexico.mx/promociones/bonos/refil" target="_blank" rel="noopener">teammexico year-end reload page</a> · <a href="https://www.caliente.mx/casino/promociones/anio-nuevo-premios-nuevos" target="_blank" rel="noopener">Caliente January campaign page</a> · <a href="https://www.codere.mx/promociones/mx010127otaxspdmprimerdepene" target="_blank" rel="noopener">Codere first-deposit page</a> · <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=welcome-bonus-sports-500-verification" target="_blank" rel="noopener">Winpot sports welcome page</a></p>
+    <div class="gal g3"><figure><img class="zoom" loading="lazy" src="img/W53/caliente-anio-nuevo.webp" alt="Caliente casino January page "Año Nuevo, Premios Nuevos": a $2,000,000 pool, $500,000 in each of four weeks (yellow highlight added by this report)"><figcaption>Caliente casino January page "Año Nuevo, Premios Nuevos": a $2,000,000 pool, $500,000 in each of four weeks (yellow highlight added by this report) · <a href="https://www.caliente.mx/casino/promociones/anio-nuevo-premios-nuevos" target="_blank" rel="noopener">source</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W53/teammexico-fin-de-anio.webp" alt="teammexico year-end reload page: deposit from $300 with code 2027, 12/30 to 1/3 (outline added by this report)"><figcaption>teammexico year-end reload page: deposit from $300 with code 2027, 12/30 to 1/3 (outline added by this report) · <a href="https://www.teammexico.mx/promociones/bonos/refil" target="_blank" rel="noopener">source</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W53/winpot-vigencia.webp" alt="Winpot sports welcome terms, still dated to 2026/12/31 when read on 1/2 (outline added by this report)"><figcaption>Winpot sports welcome terms, still dated to 2026/12/31 when read on 1/2 (outline added by this report) · <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=welcome-bonus-sports-500-verification" target="_blank" rel="noopener">source</a></figcaption></figure></div>
+    <p class="deck"><b>2. Codere opened 31 new ad cards in one day on 12/31.</b>Meta Ad Library reading of 1/2: Codere opened 31 new ad cards on 12/31 and one more on 12/30, 32 for the week, the most among the 20 sampled accounts and up from 15 last issue. All 31 run through Adform tracking links to the official site and share the line "Hazlo épico", covering slots, bingo, Liga MX, European football, boxing, basketball and Aviator. Most of the copy read does not open with a welcome amount; one card says "El cobro cuando ganas es más rápido, mucho más veloz y sin comisiones", that is, faster payouts and no fees, and another offers 7,000 in bonus on sign-up plus cut-price bingo cards in a Happy Hour. The header shows about 460 live ads, the same as last issue. Evidence A (Ad Library read signed in, 122 cards loaded, oldest start 11/27). <b>Read:</b> Codere swapped in a full set of brand-led creatives on New Year's Eve, a week before the new season starts on 1/8. The header did not grow, so older cards may have come down at the same time; that was not checked card by card, and card counts are not budget or reach. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=170625256922730" target="_blank" rel="noopener">Codere Ad Library page</a></p>
+    <div class="gal g2"><figure><img class="zoom" loading="lazy" src="img/W53/meta-nuevas-por-anunciante.webp" alt="New ad cards since 12/27 (gold) against the previous issue (grey) for the 8 accounts with new cards and two Caliente accounts; chart by this report from Ad Library readings"><figcaption>New ad cards since 12/27 (gold) against the previous issue (grey) for the 8 accounts with new cards and two Caliente accounts; chart by this report from Ad Library readings · <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=170625256922730" target="_blank" rel="noopener">source</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W53/codere-por-fecha.webp" alt="Codere live ad cards by start date, the 80 December cards among 122 loaded on 1/2; 31 on 12/31 alone; chart by this report from Ad Library readings"><figcaption>Codere live ad cards by start date, the 80 December cards among 122 loaded on 1/2; 31 on 12/31 alone; chart by this report from Ad Library readings · <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=170625256922730" target="_blank" rel="noopener">source</a></figcaption></figure></div>
+    <p class="deck"><b>3. Big Bola opened 27 new ad cards in three days.</b>Big Bola's Meta account was empty on all four signed-in reads of 12/7, 12/12, 12/19 and 12/26. On 1/2 it showed about 27 live ads, all started between 12/28 and 12/30 (three on 12/28, twenty-two on 12/29, two on 12/30) and pointing to bigbola.mx. The creatives are mostly odds: NFL Lions +160 v Bears -238, NBA parlays, Premier League Man City -159 v Tottenham +375, each asking users to download the app; one carousel caption reads "Bono 300% + 100 giros gratis". Big Bola's site still returns 403 from outside Mexico, so no terms were read. Evidence A (Ad Library); offer terms unverified. <b>Read:</b> this is the only sampled account that went from empty to live this issue. The <a href="https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf#page=1" target="_blank" rel="noopener">August DGJS authorised-domain list</a> recorded bigbola.mx as temporarily inactive; visible ads do not establish any change in permit status, and no newer official list was found. Brazino777, Jugabet, BC.Game, Megwin and Betcris remain empty. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=172317295970677" target="_blank" rel="noopener">Big Bola Ad Library page</a></p>
+    <div class="gal g2"><figure><img class="zoom" loading="lazy" src="img/W53/bigbola-ad-premier.webp" alt="Big Bola 12/29 start, an odds card for Man City v Tottenham in the Premier League, copy asks users to download the app"><figcaption>Big Bola 12/29 start, an odds card for Man City v Tottenham in the Premier League, copy asks users to download the app · <a href="https://www.facebook.com/ads/library/?id=1053648000396408" target="_blank" rel="noopener">source</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W53/bigbola-ad-nfl.webp" alt="Big Bola 12/30 start, an NFL odds card, Lions +160 v Bears -238"><figcaption>Big Bola 12/30 start, an NFL odds card, Lions +160 v Bears -238 · <a href="https://www.facebook.com/ads/library/?id=2316532305587858" target="_blank" rel="noopener">source</a></figcaption></figure></div><div class="impl-meth" style="margin-top:14px"><h6>Five commercial questions (facts and inference kept apart)</h6><ul>
+        <li><b>Which brands added the most ad cards?</b>Since 12/27: Codere 32 (header ~460, flat), Big Bola 27 (from empty to ~27), Strendus 6 (~42 → 23), Playdoit Casino 5 (~16 → 6), Winpot 5, teammexico 4 (~350 → 420), Playdoit México 2 (~20 → 5), Betway 1. The 20 accounts opened 82 cards in total, against 89 last issue.</li>
+        <li><b>Which Ad Library readings were empty?</b>Five accounts, Brazino777, Jugabet, BC.Game, Megwin and Betcris, empty for the fifth signed-in read in a row; Big Bola left that list this issue. None of the three Caliente accounts opened a card this week, with latest start dates at 12/22, 12/23 and 12/11. Card counts are not budget or reach.</li>
+        <li><b>Where are the offers aimed?</b>New customers: teammexico kept the two sports offer amounts, and Caliente still lists $1,000; in ads, Strendus quotes a 200% first deposit plus 30 spins, Betway 50 spins for registering and verifying, and a Big Bola caption 300% plus 100 spins (terms unverified). Existing customers: teammexico's year-end reload and the tournament running to 1/6, Caliente's $2,000,000 January pool, Codere's cashback extended to 1/3 and its first-deposit-of-the-month offer, and Betcris's "Las Misiones de los Reyes".</li>
+        <li><b>Did regulation move?</b>No new Mexican rule, enforcement action or reform story was found this week; the Mexico sections of two trade outlets stop at 12/23 and 12/24. The next ordinary session of the federal Congress is expected to open on 2/1, and federal receipt of the Mexico City opinion is still unverified. The LFPIORPI anti-money-laundering rules took general effect on 11/30, 33 days ago, and no new official document appeared this week.</li>
+        <li><b>What does it mean for Betroia?</b>Some rivals have refreshed January welcome pages, providing reference amounts; terms not re-read still need verification. Codere is putting faster payouts and no fees into ads, so that selling point is already being used by a rival; Big Bola's sports ads are visible again; actual spend and acquisition scale remain unknown.</li>
+      </ul></div><div class="impl-meth" style="margin-top:14px"><h6>Coverage and open items</h6><p>Done: Meta, 20 accounts read signed in; teammexico, Codere, Winpot, Caliente and Betcris sites; Spanish and English news search and a check of the Mexico sections of two trade outlets. Open: Strendus and Big Bola sites return 403; Megwin, Novibet, Jugabet, Playdoit and Brazino777 sites were not opened this issue; only the latest 30 Casino Caliente cards were loaded; Winpot's casino welcome terms and Caliente's two no-deposit terms were not re-read; Big Bola's 300% offer appears only in an ad caption; the Codere leaderboard winner was not published on any of three reads; there is nothing new on federal receipt of the Mexico City opinion, the Segob draft or a newer DGJS list.</p></div>
+  </section>
+
+  <section class="sec" id="promo">
+    <div class="sec-lbl">
+      <span class="chip">§02</span><span class="en">Promotions &amp; Membership</span>
+      <h2>Promotions and membership</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">Re-checked 1/2: teammexico, Codere, Caliente and Betcris sites and Winpot's sports terms re-read; items relying on earlier text carry their date. All amounts in MXN; FD is Codere's on-site bonus unit.</div>
+    <div class="tw"><table class="tbl"><thead><tr><th>Brand</th><th>Offer (sources inline)</th><th>Min. deposit</th><th>Wagering</th><th>Validity</th><th>Tag</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>teammexico two sports offers</td><td><a href="https://www.teammexico.mx/promociones/bonos/registro-sin-deposito-deportes" target="_blank" rel="noopener">Sign-up gift page</a> $1,500 and <a href="https://www.teammexico.mx/promociones/bonos/primer-deposito-deportes" target="_blank" rel="noopener">first-deposit page</a> $3,000, read 1/2: both pages now run 2027/1/1 to 1/31, amounts and wagering unchanged</td><td>None / $200</td><td>10x (within 10 days) / 8x (within 30 days)</td><td>1/1–1/31</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A | both pages 1/2</span></td></tr>
+<tr><td>teammexico casino first deposit</td><td><a href="https://www.teammexico.mx/promociones/bonos/200casino2000" target="_blank" rel="noopener">First-deposit page</a>: deposit $200, get $2,000. The footer read "valid to 2027/1/31" on 1/2; last issue it still said 11/30</td><td>$200</td><td>50x (read 12/5)</td><td>To 1/31</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A | footer 1/2, full text 12/5</span></td></tr>
+<tr><td>teammexico year-end reload</td><td><a href="https://www.teammexico.mx/promociones/bonos/refil" target="_blank" rel="noopener">Offer page</a>: deposit with code 2027 for a 40% sports bonus up to $4,000 plus 30 spins; the deposit must first be staked once at odds of -200 or longer. The <a href="https://www.teammexico.mx/promociones" target="_blank" rel="noopener">promotions list</a> shows it as "Bono Fin de Año"</td><td>$300</td><td>Terms collapsed, not read</td><td>12/30–1/3</td><td><span class="st new">NEW</span></td><td><span class="st ok">A | page 1/2</span></td></tr>
+<tr><td>teammexico Christmas tournament</td><td><a href="https://www.teammexico.mx/promociones/bonos/torneo-navideno" target="_blank" rel="noopener">Torneo Navideño</a>: rules unchanged. Leaders on 1/2: slots 9,229,200, live casino 4,710,200, sports 2,203,600</td><td>Real-money bets</td><td>Cash prizes free of wagering</td><td>12/1–1/6; one double-point day left on 1/6</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A | page and three tables 1/2</span></td></tr>
+<tr><td>Caliente January campaign</td><td><a href="https://www.caliente.mx/casino/promociones/anio-nuevo-premios-nuevos" target="_blank" rel="noopener">Año Nuevo, Premios Nuevos</a>: a $2,000,000 pool, $500,000 a week for four weeks shared by 892 players, $40,000 each for the top two; scoring based on winning returns in the page examples, not the share of winning rounds. Staking $1,000, $2,500, $5,000 and $7,500 unlocks 5, 10, 15 and 20 spins</td><td>$20 per bet</td><td>Not stated</td><td>All of January</td><td><span class="st new">NEW</span></td><td><span class="st ok">A | page 1/2</span></td></tr>
+<tr><td>Caliente two no-deposit gifts</td><td>The <a href="https://www.caliente.mx/casino/promociones" target="_blank" rel="noopener">casino promotions list</a> still showed "$1000 GRATIS SIN DEPOSITO" first under new users on 1/2; the <a href="https://www.caliente.mx/casino/promociones/bono-para-nuevos-usuarios" target="_blank" rel="noopener">casino</a> and <a href="https://www.caliente.mx/mas/promociones/bono-registro-deportes/" target="_blank" rel="noopener">sports</a> terms were not re-read this issue</td><td>None to claim</td><td>40x / 10x (read 12/26)</td><td>No end date on page</td><td><span class="st ong">ONGOING</span></td><td><span class="st part">A | list 1/2, terms 12/26</span></td></tr>
+<tr><td>Codere first deposit of the month</td><td><a href="https://www.codere.mx/promociones/mx010127otaxspdmprimerdepene" target="_blank" rel="noopener">Offer page</a>: opt in and deposit for up to 500 FD in sports and 500 FD in casino, plus a free bet when depositing with the Codere card. The <a href="https://www.codere.mx/promociones" target="_blank" rel="noopener">promotions list</a> also shows "deposit $500, get 250 FD" and "deposit $2,000, get 1,000 FD"</td><td>$500</td><td>Terms collapsed, not read</td><td>1/1–1/15</td><td><span class="st new">NEW</span></td><td><span class="st ok">A | page and list 1/2</span></td></tr>
+<tr><td>Codere casino cashback</td><td><a href="https://www.codere.mx/promociones/mx251226hrscacbkcasino" target="_blank" rel="noopener">Offer page</a>: 30% back on casino play, capped at 5,000 FD. On 1/2 the page ran to 1/3; last issue it read 12/29. The 10,000 FD tier and two sports cashback tiers remain on the list</td><td>Per offer</td><td>Terms collapsed, not read</td><td>12/25–1/3</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A | page and list 1/2</span></td></tr>
+<tr><td>Codere welcome bonus</td><td>The <a href="https://www.codere.mx/promociones" target="_blank" rel="noopener">promotions list</a> still showed sports and casino welcome offers of up to 7,000 FD each on 1/2, plus a version split half sports, half casino</td><td>$200</td><td>Not re-read</td><td>See terms</td><td><span class="st ong">ONGOING</span></td><td><span class="st part">A | list 1/2, terms 11/21</span></td></tr>
+<tr><td>Codere Christmas leaderboard</td><td><a href="https://www.codere.mx/promociones/mx011226otaxsrkgcalendarioadvientobmw" target="_blank" rel="noopener">Offer page</a>: closed 12/24, a single BMW for first place. Third read on 1/2: the page still shows the provisional table "data as of 12/24" and names no winner</td><td>Real-money bets</td><td>n/a</td><td>12/1–12/24, closed</td><td><span class="st ong">CLOSED</span></td><td><span class="st ok">A | page 1/2</span></td></tr>
+<tr><td>Winpot sports $500 and first deposit</td><td>The <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=welcome-bonus-sports-500-verification" target="_blank" rel="noopener">sports welcome page</a> still showed the $500 sign-up gift and the 100% first deposit up to $3,000 on 1/2; the expanded terms still run 2025/9/26 to 2026/12/31, wagering unchanged</td><td>None / $200</td><td>12x / 7x</td><td>Page says to 2026/12/31, now past; current eligibility unverified</td><td><span class="st part">UNVERIFIED</span></td><td><span class="st ok">A | terms 1/2</span></td></tr>
+<tr><td>Winpot casino $500 and first deposit</td><td>The <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=bienvenida-casino" target="_blank" rel="noopener">casino welcome page</a> was not re-read this issue; on 12/26 the $500 gift allowed no withdrawal of winnings and ran to 2026/8/9, and the 100% first deposit up to $10,000 ran to 2026/12/31</td><td>None / $80</td><td>50x / 20x</td><td>Dates read on 12/26 are now past; current eligibility unverified</td><td><span class="st part">UNVERIFIED</span></td><td><span class="st part">A | terms 12/26, not read this issue</span></td></tr>
+<tr><td>Betcris list</td><td>The <a href="https://www.betcris.mx/promociones" target="_blank" rel="noopener">promotions list</a> had 15 items on 1/2, 18 last issue. The Christmas leaderboard and Christmas missions are gone; it shows "Las Misiones de los Reyes" (missions for 100-plus spins), "Jugada Segura" (first sports bet refunded up to $4,000 in Free Play if it loses) and "¡Activa y Gana!" ($200 Free Play for verifying and depositing); the three-step first-deposit missions and the 200% sports offer remain</td><td>$200</td><td>Not read</td><td>Not stated</td><td><span class="st ong">ONGOING</span></td><td><span class="st ok">A | list 1/2, terms not expanded</span></td></tr>
+<tr><td>Strendus first deposit</td><td>The <a href="https://www.strendus.com.mx/promociones/bono-200-casino-2/" target="_blank" rel="noopener">terms page</a> still returned HTTP 403 on 1/2 and was not read. Ads of 12/28 say "200% extra + 30 giros", in line with the 200% first deposit up to $1,000 plus 30 spins read on 12/19; those terms ran to 12/31 and no renewal was read</td><td>$300</td><td>40x (read 12/19)</td><td>Was 3/28–12/31; current eligibility unverified</td><td><span class="st part">UNVERIFIED</span></td><td><span class="st part">B | ads 12/28; terms 12/19</span></td></tr>
+</tbody></table></div>
+    <p class="tagnote">Tags: NEW = confirmed new this week, or terms read for the first time; ONGOING = continuing; CLOSED = ended; UNVERIFIED = still listed, current eligibility unverified. Evidence: A = read word for word on the page; B = ad copy or third party, terms unverified. Terms-page screenshots are under Top 3 item 1 above.</p>
+    <div class="impl-meth"><h6>Leaderboard screenshots (1/2)</h6>
+    <div class="gal g2"><figure><img class="zoom" loading="lazy" src="img/W53/teammexico-sports-board.webp" alt="teammexico Christmas tournament sports table, leader at 2,203,600 points on 1/2 (outline added by this report)"><figcaption>teammexico Christmas tournament sports table, leader at 2,203,600 points on 1/2 (outline added by this report) · <a href="https://www.teammexico.mx/promociones/bonos/torneo-navideno" target="_blank" rel="noopener">source</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W53/teammexico-slots-board.webp" alt="teammexico Christmas tournament slots table on 1/2: leader 9,229,200 points, second 5,620,700 (outlines added by this report)"><figcaption>teammexico Christmas tournament slots table on 1/2: leader 9,229,200 points, second 5,620,700 (outlines added by this report) · <a href="https://www.teammexico.mx/promociones/bonos/torneo-navideno" target="_blank" rel="noopener">source</a></figcaption></figure></div>
+    </div>
+    <div class="impl-meth"><h6>Read</h6><ul>
+        <li><b>Welcome offers extend; full terms remain to be checked.</b>teammexico's two sports offers keep their amounts and wagering through 1/31; only the footer date was rechecked for its casino first-deposit offer. Caliente's monthly pool is again $2,000,000 over four weeks.</li>
+        <li><b>teammexico's sports leader added about 540,000 points in a week.</b>12/31 and 1/1 were double-point days. The sports leader went from 1,665,900 to 2,203,600 points; the slots leader from 9,017,000 to 9,229,200; the live casino leader at 4,710,200 and second place at 3,072,600 did not move all week. Stake equivalents for the leaders: slots about $46.15 million, live casino about $23.55 million, sports about $11.02 million (our conversion at 100 points per $500, double days not removed, not actual stakes; tables are self-reported by the site).</li>
+        <li><b>Caliente's January table uses winning-return scoring.</b>The page gives examples: bet $1 and win $2 for 1 point, bet $2 and win $10 for 5 points. These illustrate scoring, not the actual minimum qualifying stake or the share of winning rounds; the full formula remains to be verified. That is a different method from the stake-based tables at teammexico and Codere; 892 players are paid each week, the lowest tier at $100.</li>
+        <li><b>Codere's first-deposit offer runs only to 1/15.</b>1/15 is the mid-month payday. The casino cashback end date moved from 12/29 to 1/3, five more days; the URLs suggest cashback and deposit offers are tiered by member level, which the pages do not state.</li>
+        <li><b>Winpot's terms are past their date.</b>The sports welcome terms still read to 2026/12/31 on 1/2, while the page banner keeps saying "$500 gratis + 100% hasta $3,000". A promotional-authorisation line in the footer also reads to 2026/12/31; that alone does not establish the expiry of the underlying operating permit.</li>
+      </ul></div>
+    <div class="impl-meth"><h6>Additional leads | not yet independently verified</h6><ul>
+        <li><b>Big Bola's welcome offer:</b>"Bono 300% + 100 giros gratis" appears only in the caption of one 12/30 carousel ad; the site returns 403, so cap, wagering and validity were not read.</li>
+        <li><b>Playdoit México's "$4,000":</b>one 12/28 ad reads "$4,000 a la bolsa" with the rest cut off; the Playdoit site was not opened this issue, so whether it is a welcome offer or another campaign is not confirmed.</li>
+        <li><b>Three Betcris items:</b>"Las Misiones de los Reyes", "Jugada Segura" and "¡Activa y Gana!" were read on the list this issue with terms not expanded; whether the last two are new this week is not confirmed.</li>
+        <li><b>Codere leaderboard winner:</b>the page said the winner would be announced on 12/26; two reads on 12/26 and one on 1/2 all showed only the provisional table as of 12/24.</li>
+        <li><b>Terms not re-read:</b>Winpot's casino $500, Caliente's two $1,000 no-deposit gifts and the Strendus first deposit; all three rely on readings of 12/19 and 12/26.</li>
+      </ul></div>
+  </section>
+  <section class="sec" id="pr">
+    <div class="sec-lbl">
+      <span class="chip">§03</span><span class="en">PR, Brand &amp; Partnerships</span>
+      <h2>Brand, PR and partnerships</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">No new sponsorship, ambassador or personnel announcement was found for watchlist brands; below are the results of the check and brand moves read in ads.</div>
+    <div class="impl-meth"><ul>
+        <li><b>No new Mexico story in the trade press this week:</b>checked on 1/2, the latest item in SBC Noticias's Mexico section is dated 12/23 and the latest in Yogonet's Mexico topic 12/24, both before this window. Evidence A (both section pages read). <a href="https://sbcnoticias.com/category/region/mexico/" target="_blank" rel="noopener">SBC Noticias Mexico section</a> · <a href="https://www.yogonet.com/latinoamerica/temas/mexico/" target="_blank" rel="noopener">Yogonet Mexico topic</a></li>
+        <li><b>Codere moves to the "Hazlo épico" brand line:</b>the 31 cards of 12/31 share the slogan, with the Liga MX card reading "Haz épica la Liga Mexicana". Codere is the NFL's official betting sponsor in Mexico, and older cards still live keep saying so. Evidence A (Ad Library). <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=170625256922730" target="_blank" rel="noopener">Codere Ad Library page</a></li>
+        <li><b>Playdoit Casino uses a presenter for its tables:</b>a 12/30 ad reads "Aldo Tamez De Nigris les da la bienvenida a las Mesas VIP de Playdoit". The presenter's identity and the terms of the tie-up were not checked. Evidence A (ad copy). <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=104858785028921" target="_blank" rel="noopener">Playdoit Casino Ad Library page</a></li>
+        <li><b>Trade body AIEJA:</b>president Miguel Ángel Ochoa Sánchez's departure took effect on 1/1; no new statement from the association was found this week, and the new structure is still due at the February assembly. <a href="https://www.yogonet.com/latinoamerica/noticias/2026/12/21/111973-miguel-angel-ochoa-dejara-la-presidencia-de-aieja-a-partir-de-enero-de-2027" target="_blank" rel="noopener">Yogonet 12/21</a></li>
+        <li><b>New season calendar:</b>Liga MX Clausura 2027 kicks off on 1/8. No betting sponsorship announcement for the new season had been found by 1/2. <a href="https://www.excelsior.com.mx/deportes/calendario-oficial-clausura-2027-liga-mx-fechas-jornadas" target="_blank" rel="noopener">Excélsior</a></li>
+      </ul></div>
+  </section>
+  <section class="sec" id="product">
+    <div class="sec-lbl">
+      <span class="chip">§04</span><span class="en">Product, Games &amp; Platform</span>
+      <h2>Product, games and platform</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">No new launch or product announcement for the Mexican market was found; the items below are game details from campaign pages and ads.</div>
+    <div class="impl-meth"><ul>
+        <li><b>Games in Caliente's January campaign:</b>the page lists Gold Trio: Mariachi Bonanza, Fiesta Mística: Cash Collect &amp; Link, Oink Oink Oink Piñatas Caliente, Caliente Bass: Mega Cash Collect and about ten more, several carrying Caliente or Mexican themes in the title. Evidence A. <a href="https://www.caliente.mx/casino/promociones/anio-nuevo-premios-nuevos" target="_blank" rel="noopener">Caliente January campaign page</a></li>
+        <li><b>Strendus ads push a Christmas slot:</b>two 12/28 cards read "Gates of Olympus X-Mas 1000 llegó a Strendus" alongside the first-deposit bonus. Evidence A (Ad Library). <a href="https://www.facebook.com/ads/library/?id=1493892352255627" target="_blank" rel="noopener">ad card</a></li>
+        <li><b>Named games at teammexico:</b>the 30 spins of the year-end reload are limited to Lucky Radar Megaways and Mundo Zilverk; the Christmas tournament slots table still counts only Endorphina, Habanero, BGaming, Hacksaw and Rubyplay, and the live casino table only Evolution. <a href="https://www.teammexico.mx/promociones/bonos/refil" target="_blank" rel="noopener">year-end reload page</a> · <a href="https://www.teammexico.mx/promociones/bonos/torneo-navideno" target="_blank" rel="noopener">tournament page</a></li>
+        <li><b>Game campaigns on Codere's list:</b>"Le Santa" gives 20 FD a day for a week and "Juego de la Semana" double Golden Points; the two year-round networked pools, "$100,000,000 en premios en efectivo" and "Gana parte de $525,000,000", remain and are cross-site supplier pools. <a href="https://www.codere.mx/promociones" target="_blank" rel="noopener">Codere promotions list</a></li>
+        <li><b>Supplier campaigns at Betcris:</b>Hacksaw Gaming's "Xmas Spin Fest" is still listed, along with "Spinoleague", a weekly pool of up to $5,000,000, and "Drops &amp; Wins". Evidence A (list, terms not expanded). <a href="https://www.betcris.mx/promociones" target="_blank" rel="noopener">Betcris promotions list</a></li>
+      </ul></div>
+  </section>
+  <section class="sec" id="marketing">
+    <div class="sec-lbl">
+      <span class="chip">§05</span><span class="en">Marketing &amp; Media</span>
+      <h2>Marketing and media trends (ads as evidence)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck"><b>Method:</b> read on 1/2 in Chrome signed in to Facebook, country MX, active ads, advertiser ID pinned, sorted newest first and loaded to the oldest observed start date; only the latest 30 Casino Caliente cards were loaded. The unit is ad cards merged by version, live ads only. Figures in brackets are the header readings of 12/26; both issues were read signed in.</div>
+    <div class="impl-meth">
+      <h6>New ad cards since 12/27 and live ads in the header</h6>
+      <div class="tw"><table class="tbl"><thead><tr><th>Advertiser</th><th>Live in header (last issue)</th><th>New since 12/27</th><th>By start date</th><th>Theme</th></tr></thead><tbody><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=193707530772179" target="_blank" rel="noopener">Caliente Sports</a></td><td>~65 (~66)</td><td>0</td><td>—</td><td>30 cards loaded, latest start 12/22, none new this week</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=741267179318835" target="_blank" rel="noopener">Casino Caliente</a></td><td>~300 (~320)</td><td>0</td><td>—</td><td>Only the latest 30 cards loaded, latest start 12/23; the New Year film is still live, none new this week</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=467886466397923" target="_blank" rel="noopener">CalienteCasino.mx</a></td><td>~47 (~47)</td><td>0</td><td>—</td><td>28 cards loaded, all started 12/11, none new this week</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=104858785028921" target="_blank" rel="noopener">Playdoit Casino</a></td><td>~6 (~16)</td><td>5</td><td>12/31×1, 12/30×4</td><td>Header ~16 → 6. Of the 5, three are one set of comedy clips (two pointing to Instagram), one is a year-end blackjack table clip pointing to Google Play, one promotes "Mesas VIP" with a presenter on camera</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=1805313696358661" target="_blank" rel="noopener">Playdoit México</a></td><td>~5 (~20)</td><td>2</td><td>12/30×1, 12/28×1</td><td>Header ~20 → 5. One 12/30 card promotes "Súper Pago Anticipado" on the Premier League and points to the App Store; one 12/28 card reads "$4,000 a la bolsa" and points to Google Play, the rest of the line was cut off</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=104647027961511" target="_blank" rel="noopener">Winner</a></td><td>~14 (~14)</td><td>0</td><td>—</td><td>Latest start 12/10, none new this week</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=113103278521842" target="_blank" rel="noopener">Brazino777</a></td><td>none (none)</td><td>0</td><td>—</td><td>Empty signed in on 1/2; also empty signed in on 12/7, 12/12, 12/19 and 12/26</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=105734202291852" target="_blank" rel="noopener">Betmaster</a></td><td>~2 (~2)</td><td>0</td><td>—</td><td>Only 2 cards left, started 10/27</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=111779354842293" target="_blank" rel="noopener">BetMexico</a></td><td>~50 (~50)</td><td>0</td><td>—</td><td>Latest start 9/30, none new this week</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=683743811487419" target="_blank" rel="noopener">Jugabet</a></td><td>none (none)</td><td>0</td><td>—</td><td>Empty signed in on 1/2; also empty signed in on 12/7, 12/12, 12/19 and 12/26</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=105312608911491" target="_blank" rel="noopener">Winpot</a></td><td>~100 (~100)</td><td>5</td><td>12/30×5</td><td>All 5 are Instagram football content posts with no offer in the opening copy; the 12/22 app-install cards for the $500 gift are still live</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=108126324888878" target="_blank" rel="noopener">teammexico</a></td><td>~420 (~350)</td><td>4</td><td>12/31×1, 12/29×3</td><td>Header ~350 → 420. One 12/31 card addresses existing customers, "Esta quincena regresa a Team México con doble bono", 40% plus 30 spins; on 12/29 two "30 Giros GRATIS" cards (code FICHA30) and one for $1,500 with code PARTIDO1500</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=1113189271881470" target="_blank" rel="noopener">BC.Game (D)</a></td><td>none (none)</td><td>0</td><td>—</td><td>Empty signed in on 1/2; also empty signed in on 12/7, 12/12, 12/19 and 12/26</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=170625256922730" target="_blank" rel="noopener">Codere</a></td><td>~460 (~460)</td><td>32</td><td>12/31×31, 12/30×1</td><td>122 cards loaded, oldest start 11/27. All 31 cards of 12/31 run through Adform links and share the line "Hazlo épico", covering slots, bingo, Liga MX, European football, boxing, basketball and Aviator; one 12/30 card points to Google Play</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=109908718545383" target="_blank" rel="noopener">Novibet</a></td><td>~70 (~70)</td><td>0</td><td>—</td><td>Latest start 12/15, none new this week</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=1587331058018426" target="_blank" rel="noopener">Strendus</a></td><td>~23 (~42)</td><td>6</td><td>12/28×6</td><td>Header ~42 → 23. Two of the 6 pair Gates of Olympus X-Mas 1000 with a 200% first-deposit bonus plus 30 spins; the rest cover live tables, slots and sports in one app, and the new-player bonus; no $1,000 in the opening copy read</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=2289540037982352" target="_blank" rel="noopener">Betway</a></td><td>~10 (~9)</td><td>1</td><td>12/29×1</td><td>One holiday card: 50 free spins for registering and verifying the account, "¡Sin depósito!" on the image</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=1409238938938055" target="_blank" rel="noopener">Megwin</a></td><td>none (none)</td><td>0</td><td>—</td><td>Empty signed in on 1/2; also empty signed in on 12/7, 12/12, 12/19 and 12/26</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=172317295970677" target="_blank" rel="noopener">Big Bola</a></td><td>~27 (none)</td><td>27</td><td>12/30×2, 12/29×22, 12/28×3</td><td>Empty on the four previous signed-in reads; about 27 ads on 1/2, all started 12/28 to 12/30 and pointing to bigbola.mx. Mostly NFL, NBA and Premier League odds cards asking users to download the app; one carousel caption reads "Bono 300% + 100 giros gratis"</td></tr><tr><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=648639458942525" target="_blank" rel="noopener">Betcris</a></td><td>none (none)</td><td>0</td><td>—</td><td>Empty signed in on 1/2; also empty signed in on 12/7, 12/12, 12/19 and 12/26</td></tr></tbody></table></div>
+    </div>
+    <div class="impl-meth"><h6>Read</h6><ul>
+        <li>82 new cards were visible this time against 89 last issue; this cannot be turned into total ad budget or reach. Codere and Big Bola account for 59 of the 82.</li>
+        <li>Headers for the 12 baseline accounts total about 1,009, against about 985 last issue. teammexico gained about 70; the two Playdoit accounts fell from about 36 to about 11 combined, and Casino Caliente lost about 20.</li>
+        <li>No new card was observed this week across the three sampled Caliente accounts; the latest visible start dates were 12/22, 12/23 and 12/11. Season-start creatives for 1/8 were not observed in the sample by 1/2.</li>
+        <li>One teammexico card of 12/31 speaks to existing customers: "Esta quincena regresa a Team México con doble bono", a win-back tied to the month-end payday and the same offer as the year-end reload on the site.</li>
+        <li>The Strendus header fell from about 42 to about 23; the new cards cover the 200% first deposit plus 30 spins and live tables, with no $1,000 in the opening copy read.</li>
+        <li>All 5 new Winpot cards are Instagram football content posts without an offer; the app-install cards for the $500 gift started on 12/22 are still live.</li>
+        <li>Header readings count ads; one card can hold several ads, so they are not the same unit as the cards in the table and the two columns cannot be divided.</li>
+      </ul></div>
+    <div class="impl-meth"><h6>Selected ad cards (screenshots of 1/2)</h6>
+    <div class="gal g3"><figure><img class="zoom" loading="lazy" src="img/W53/strendus-ad.webp" alt="Strendus 12/28 start, the slot Gates of Olympus X-Mas 1000 with a 200% first-deposit bonus plus 30 spins"><figcaption>Strendus 12/28 start, the slot Gates of Olympus X-Mas 1000 with a 200% first-deposit bonus plus 30 spins · <a href="https://www.facebook.com/ads/library/?id=1493892352255627" target="_blank" rel="noopener">source</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W53/betway-ad.webp" alt="Betway 12/29 start, 50 free spins for registering and verifying the account, "¡Sin depósito!" on the image"><figcaption>Betway 12/29 start, 50 free spins for registering and verifying the account, "¡Sin depósito!" on the image · <a href="https://www.facebook.com/ads/library/?id=1431123235582166" target="_blank" rel="noopener">source</a></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/W53/playdoit-casino-ad.webp" alt="Playdoit Casino 12/30 start, a year-end blackjack table clip pointing to Google Play"><figcaption>Playdoit Casino 12/30 start, a year-end blackjack table clip pointing to Google Play · <a href="https://www.facebook.com/ads/library/?id=29704167105860635" target="_blank" rel="noopener">source</a></figcaption></figure></div>
+    </div>
+    <p class="tagnote">Click an image to enlarge. Cards are Ad Library screenshots as shown (1/2), with start date and ID in the image; only cards without real people were captured, so the Codere, teammexico and Winpot cards featuring people are not shown, and the two Big Bola cards are under Top 3 item 3 above. Verification record: <a href="evidence/w53-verification-2027-01-02.md">sources and verification record</a>.</p>
+  </section>
+  <section class="sec" id="voice">
+    <div class="sec-lbl">
+      <span class="chip">§06</span><span class="en">Voice &amp; Risk</span>
+      <h2>Player voice and competitor risk</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">This issue covers the regulatory lull, out-of-date terms and monitoring limits; social channels were not systematically sampled.</div>
+    <div class="impl-meth"><ul>
+        <li><b>No regulatory news this week (severity: low):</b>no new Mexican rule, enforcement action or reform story was found inside the window. The federal Congress is in recess and its next ordinary session is expected to open on 2027/2/1; there is still no primary source on whether the opinion passed by the Mexico City Congress on 12/11 has been received federally. <a href="https://www.congresocdmx.gob.mx/comsoc-legisladores-avalan-dictamen-prevenir-ludopatia-menores-edad-8205-1.html" target="_blank" rel="noopener">Mexico City Congress communiqué 12/17</a></li>
+        <li><b>Big Bola back in ads, permit status unknown (severity: medium):</b>the Ad Library went from empty to about 27 live ads. The <a href="https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf#page=1" target="_blank" rel="noopener">August DGJS list</a> recorded bigbola.mx as temporarily inactive; no newer official list was found; the site returns 403 from abroad. The reading establishes visible ads on the sampled account only; it does not establish permit status, cross-channel spending or scale of operations. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=MX&amp;view_all_page_id=172317295970677" target="_blank" rel="noopener">Big Bola Ad Library page</a></li>
+        <li><b>An expired date still on the page (severity: low):</b>Winpot's sports welcome terms run to 2026/12/31, and on 1/2 the page was still showing the same offer. The page does not say which terms apply to a player who claims it now. <a href="https://www.winpot.mx/promotions?modal=Promo&amp;promoId=welcome-bonus-sports-500-verification" target="_blank" rel="noopener">Winpot sports welcome page</a></li>
+        <li><b>Anti-money-laundering rules:</b>the new LFPIORPI general rules took general effect on 11/30, 33 days ago; no new supporting document or enforcement news appeared this week, and transition arrangements follow the DOF text. <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5795797" target="_blank" rel="noopener">DOF official text</a></li>
+        <li><b>Empty Meta accounts:</b>Brazino777, Jugabet, BC.Game, Megwin and Betcris have been empty on five signed-in reads in a row. An empty reading only means no live ads on the Meta accounts checked; it says nothing about other channels.</li>
+        <li><b>Monitoring limits:</b>the Strendus and Big Bola sites return 403; the Megwin, Novibet, Jugabet, Playdoit and Brazino777 sites were not opened this issue. These gaps mean the pages were not read, not that nothing changed.</li>
+        <li>⚠️ Single source: every item this issue comes from operator sites and the Ad Library, with no media report inside the window to cross-check; player-side reaction still to be added.</li>
+      </ul></div>
+  </section>
+
+
+  <section class="sec" id="strategic">
+    <div class="sec-lbl">
+      <span class="chip">§07</span><span class="en">Strategic Insight</span>
+      <h2>Strategic insight and next-week watch</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sec-deck">Watch points for next week (1/3-1/9).</div>
+    <div class="impl-meth"><ul>
+        <li>teammexico's Christmas tournament ends on 1/6 and pays out on 1/10; what follows it, and the final scores on the three tables.</li>
+        <li>Clausura 2027 kicks off on 1/8: whether the three Caliente accounts bring season-start creatives, and any sponsorship or season-start welcome announcement.</li>
+        <li>What Codere runs after the cashback ends on 1/3; whether the 12/31 brand cards stay live and the header grows; the Christmas leaderboard winner.</li>
+        <li>Whether Winpot's sports and casino welcome terms get 2027 dates.</li>
+        <li>Whether Big Bola keeps opening ads and whether the site yields terms for the 300% welcome offer; any change at the five empty accounts.</li>
+        <li>Ahead of the federal Congress opening on 2/1, any news of receipt or filing for the Mexico City opinion and the Segob draft; personnel at AIEJA.</li>
+      </ul></div>
+  </section>
+
+  <section class="sec" id="radar">
+    <div class="sec-lbl">
+      <span class="chip">App. A</span><span class="en">Capability Radar · 6 axes · 10 brands + baseline</span>
+      <h2>Six-axis capability radar (baseline Betroia + 10 brands)</h2>
+      <div class="rule"></div>
+    </div>
+    <details class="radar-fold"><summary>Expand the radar chart (six-axis capability radar, baseline kept at MX-W40)</summary>
+<div class="radar">
+      <div class="radar-formula">
+        <h6>Scoring formula (100 per axis, weighted sub-items)</h6>
+        <table><tr><td>BRAND</td><td><b>Market share (traffic rank) 45%</b> + endorsers / IP 20% + player mentions 25% + weekly PR 10%</td></tr><tr><td>UX</td><td>Site access 30% + sign-up / login 25% + payment / withdrawal signals 25% + UI clarity 20%</td></tr><tr><td>CONTENT</td><td>Exclusive games / IP 35% + localization 25% + events 25% + update cadence 15%</td></tr><tr><td>PRICING</td><td>Bonus appeal 30% + <b>compliance safety 30%</b> + terms clarity 25% + value players actually receive 15%</td></tr><tr><td>RETENTION</td><td>Ongoing promos 30% + VIP / win-back 25% + support / trust 25% + community 20%</td></tr><tr><td>REACH</td><td>TV / media 30% + social 25% + KOL / celebrities 20% + offline / payment touchpoints 15% + SEO / visibility 10%</td></tr></table>
+      </div>
+      <div class="radar-head">
+        <div>
+          <div class="lbl">Six-axis comparison (baseline + 10 brands)</div>
+          <div class="sub">Pick the baseline top right (default Betroia) and a competitor below.<br><em style="color:rgba(255,255,255,.6);font-style:normal;">MX-W53; scores follow the W40 frozen baseline.</em></div>
+        </div>
+        <div class="self-pick">
+          <span class="pick-lbl">Baseline</span>
+          <select class="vssel" id="selfsel" aria-label="Baseline"></select>
+        </div>
+      </div>
+      <div class="vsbtns" id="vsbtns" aria-label="vs"></div>
+      <div class="radar-body">
+        <div class="left">
+          <div class="grid" id="radarGrid"></div>
+          <div class="legend">
+            <span><i style="background:#fff3a6"></i><b id="legendSelf">Baseline · Betroia</b></span>
+            <span><i id="legendVsColor" style="background:#1E5E34"></i><b id="legendVs">Brazino777</b></span>
+          </div>
+        </div>
+        <svg viewbox="0 0 320 320" id="radarSvg" aria-label="6-axis capability radar">
+          <g id="rings"></g>
+          <g id="axes"></g>
+          <polygon id="polyVs" fill-opacity="0.35" stroke-width="2"></polygon>
+          <polygon id="polySelf" fill="#fff3a6" fill-opacity="0.42" stroke="#fff3a6" stroke-width="2.2"></polygon>
+          <g id="labels"></g>
+        </svg>
+      </div>
+      <div class="radar-note"><b>Disclaimer:</b> the six-axis scores are an internal relative model estimated from public information, the Meta Ad Library and site scouting; they indicate direction, not official operating data or market share. This issue (MX-W53) keeps the baseline frozen at MX-W40, unchanged; no new evidence this week was strong enough to move a score.</div>
+    </div>
+    </details>
+  </section>
+
+  <section class="sec" id="timeline">
+    <div class="sec-lbl">
+      <span class="chip">App. B</span><span class="en">Timeline · this week and historical tracking</span>
+      <h2>This week and historical tracking timeline (newest first)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="tl">
+      <div class="trow"><span class="d">12/31</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Codere</span><span class="desc">31 new ad cards in one day sharing the line "Hazlo épico", one of them on faster payouts with no fees; header ~460, flat on last issue</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">12/29</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Big Bola</span><span class="desc">Back in the Ad Library after four empty reads: 27 new cards from 12/28 to 12/30, mostly NFL, NBA and Premier League odds; header ~27</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">12/28</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Strendus</span><span class="desc">6 new cards promoting Gates of Olympus X-Mas 1000 and a 200% first deposit plus 30 spins; header ~42 → 23</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">1/2</span><span class="dot "></span><span class="cat">Promo</span><span class="br">teammexico</span><span class="desc">Christmas tournament after the 12/31 and 1/1 double-point days: sports leader at 2,203,600 points (1,665,900 on 12/26), slots leader at 9,229,200</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">1/1</span><span class="dot "></span><span class="cat">Promo</span><span class="br">teammexico</span><span class="desc">Validity of the $1,500 sports sign-up gift and $3,000 first deposit moved to 1/1–1/31, amounts and wagering unchanged; casino first-deposit page now dated to 1/31</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">1/1</span><span class="dot "></span><span class="cat">Promo</span><span class="br">Caliente</span><span class="desc">Casino launches "Año Nuevo, Premios Nuevos", a $2,000,000 pool paying $500,000 in each of four weeks; December's Gran Fin de Año and the Mercedes leaderboard come off the list</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">1/1</span><span class="dot "></span><span class="cat">Promo</span><span class="br">Codere</span><span class="desc">First-deposit-of-the-month offer (from $500, up to 500 FD each in sports and casino, to 1/15); 30% casino cashback extended to 1/3</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">1/1</span><span class="dot "></span><span class="cat">Industry</span><span class="br">AIEJA</span><span class="desc">President Miguel Ángel Ochoa's departure takes effect; no new statement from the association found this week</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">12/30</span><span class="dot "></span><span class="cat">Promo</span><span class="br">teammexico</span><span class="desc">Year-end reload goes live: deposit from $300 with code 2027 for a 40% sports bonus up to $4,000 plus 30 spins, to 1/3</span><span class="wk">MX-W53</span></div>
+      <div class="trow"><span class="d">12/23</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Casino Caliente</span><span class="desc">9 new cards of a New Year film, "12 uvas, 12 deseos", still pushing $1,000; header ~550 → 320</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/22</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Codere</span><span class="desc">12 new cards, mostly sign-up creatives for the welcome bonus of up to $7,000; 11 of all 15 cards this week point to Google Play; header ~480 → 460</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/21</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">teammexico</span><span class="desc">35 new cards in one day: 30 for the "30 spins" (code FICHA30) and 5 promoting the Christmas tournament for the first time; header ~520 → 350</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/26</span><span class="dot "></span><span class="cat">Promo</span><span class="br">teammexico</span><span class="desc">Christmas tournament after two double-point days: sports leader at 1,665,900 points (787,900 on 12/19), slots leader at 9,017,000</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/25</span><span class="dot "></span><span class="cat">Promo</span><span class="br">Codere</span><span class="desc">Cashback follows the Christmas leaderboard: 30% back on casino play, capped at 5,000 FD, 12/25–12/29</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/25</span><span class="dot "></span><span class="cat">People</span><span class="br">Novibet</span><span class="desc">Intergame: LatAm commercial planning director George S. Douzinas left on 12/23, citing a smaller role after changes in Brazil and Chile</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/24</span><span class="dot "></span><span class="cat">Promo</span><span class="br">Codere</span><span class="desc">Christmas leaderboard closes with the leader at 133,952 points; a single BMW for first place, winner due 12/26</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/22</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Mexican FA</span><span class="desc">Bans 10 players for betting-linked match-fixing, 100 years in total and 18 at most; files go to FIFA</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/21</span><span class="dot "></span><span class="cat">Industry</span><span class="br">AIEJA</span><span class="desc">President Miguel Ángel Ochoa steps down from 2027/1/1; Aurea Navarro becomes general director, details at the February assembly</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/17</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Mexico City Congress</span><span class="desc">Communiqué: opinion amending the federal gambling law passed 50-0 on 12/11, ending welcome bonuses and banning sports-betting ads; federal submission proposed, receipt unverified</span><span class="wk">MX-W52</span></div>
+      <div class="trow"><span class="d">12/19</span><span class="dot "></span><span class="cat">Promo</span><span class="br">Winpot</span><span class="desc">Two sets of $500 terms read on the site: casino winnings cannot be withdrawn and validity ends 8/9; the sports version has 12x wagering and a $3,000 winnings cap</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/19</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">DGJS</span><span class="desc">August list of authorised domains read line by line: 137 domains, 86 operating; brazino777.mx, bcgame.mx and bigbola.mx temporarily withdrawn</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/18</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Caliente Sports</span><span class="desc">26 new short videos in one day, all final creatives gone; header ~120 → 82</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/17</span><span class="dot "></span><span class="cat">Product</span><span class="br">Estadio Gana</span><span class="desc">Launches "Predictions", a fixed-odds prediction market under its existing permit</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/17</span><span class="dot "></span><span class="cat">Promo</span><span class="br">Codere</span><span class="desc">Christmas casino bonus campaign goes live, up to $20,000, until 12/24</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/16</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Casino Caliente</span><span class="desc">22 new cards including "Cuentas claras" with $1,000 no deposit; 223 cards from 12/11 still live, header ~520 → 550</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/15</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Congress</span><span class="desc">Ordinary session ends with no Segob betting bill filed; the next one opens 2027/2/1</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/14</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Strendus</span><span class="desc">No-deposit creatives now read $1,000 ($500 last issue), 17 new cards in the week; header ~11 → 40</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/13</span><span class="dot "></span><span class="cat">Industry</span><span class="br">Liga MX</span><span class="desc">Cruz Azul beat Chivas 5-4 on penalties for the title; second leg shown only on Prime Video</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot "></span><span class="cat">Market</span><span class="br">Caliente</span><span class="desc">EL PAÍS count of TV ads in the first leg of the final: 96 from betting brands, Caliente first with 33 (relayed by SBC Noticias 12/14)</span><span class="wk">MX-W51</span></div>
+      <div class="trow"><span class="d">12/11</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Casino Caliente</span><span class="desc">225 new casino short-video cards in one day with the $1,000 no-deposit gift; header ~320 → 520</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/11</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">CalienteCasino.mx</span><span class="desc">66 new cards in one day; header ~11 → 86</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/11</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Codere</span><span class="desc">12 new cards on the final, NFL and bingo; 18 more on 12/7 for an advent calendar and the BMW leaderboard; header ~470 → 510</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Winpot</span><span class="desc">47 new cards in one day and 91 since 12/7, pushing $500 with no deposit and app installs; header ~110</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Congress</span><span class="desc">La Voz: the Segob draft has still not reached the federal Congress and the ordinary session ends 12/15; the Mexico City bill has not been voted</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/10</span><span class="dot "></span><span class="cat">Market</span><span class="br">Blask</span><span class="desc">November brand-demand estimates updated: Caliente 32.2%, BetMexico 8.9%, Codere 5.1% (third-party model)</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/9</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Caliente Sports</span><span class="desc">Final creatives go live showing the 12/13 second leg and the $1,000 no-deposit gift; 34 new cards since 12/6, header ~190 → 120</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/7</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">teammexico</span><span class="desc">3 new return-visit cards linking through Criteo; the four promo codes from 12/3 still live, header ~570</span><span class="wk">MX-W50</span></div>
+      <div class="trow"><span class="d">12/4</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Caliente Sports</span><span class="desc">Semi-final second-leg creatives go live with the $1,000 no-deposit bonus; 123 new cards since 11/29, header ~100 → 190</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/3</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">teammexico</span><span class="desc">485 new cards in one day under four new promo codes; header ~140 → 560</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/3</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Casino Caliente</span><span class="desc">18 new cards (plus 17 on 12/2), "$1,000 no deposit" with slot wins; header ~320 (read signed in on 12/7)</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/3</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Winpot</span><span class="desc">9 new "$500 on entry" slot cards; header ~110 (read signed in on 12/7)</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/3</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Novibet</span><span class="desc">13 new cards in one day, first deposit doubled to $5,000 and 50 spins on a reload; header ~71 → 88</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/2</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Congress</span><span class="desc">SIPSE: the Segob bill has still not been filed; the ordinary session ends 12/15</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/1</span><span class="dot blue"></span><span class="cat">Promo</span><span class="br">Caliente</span><span class="desc">Casino launches Gran Fin de Año ($2,000,000) and the Mercedes leaderboard for December</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/1</span><span class="dot blue"></span><span class="cat">Promo</span><span class="br">teammexico</span><span class="desc">Sports no-deposit gift $2,000 → $1,500 and first-deposit gift $4,000 → $3,000, valid 12/1–12/31</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">12/1</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Mexico City Congress</span><span class="desc">Gaming Intelligence: a deputy explains his bill to ban betting ads around sport and require biometric checks</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">11/30</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">AML</span><span class="desc">New LFPIORPI rules take general effect</span><span class="wk">MX-W49</span></div>
+      <div class="trow"><span class="d">11/28</span><span class="dot "></span><span class="cat">Anomaly</span><span class="br">Winpot</span><span class="desc">No live ads in Meta's library (header ~110 and 34 new last week); home page still shows "500 GRATIS" [corrected 12/7: signed-out reading, does not hold]</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/27</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">teammexico</span><span class="desc">103 new ads in one day behind "deposit $200, get up to $2,000" and 30 sign-up spins; header ~6 → 140</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/27</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Codere</span><span class="desc">64 new ads in one day, Liguilla quarter-final second legs and the 7,000 welcome bonus</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/26</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Ganador Azteca</span><span class="desc">Yogonet: federal court voids Segob's suspension; the Bet365 / Betano permit is restored but blocked by insolvency proceedings</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/25</span><span class="dot blue"></span><span class="cat">Partnership</span><span class="br">Caliente</span><span class="desc">Concacaf announces renewal and adds exclusive sponsorship in Mexico for specified events</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/24</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Presidency</span><span class="desc">Sheinbaum says Segob has drafted an online betting and advertising bill, to go to Congress after a final review</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/24</span><span class="dot "></span><span class="cat">Tax</span><span class="br">Nuevo León</span><span class="desc">2027 budget package would lift the state casino tax from 6% to 10%</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/23</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Novibet</span><span class="desc">33 new ads in one day, "$10,000 + 300 giros" back in market; header ~15 → 71</span><span class="wk">MX-W48</span></div>
+      <div class="trow"><span class="d">11/21</span><span class="dot "></span><span class="cat">Anomaly</span><span class="br">Meta Ad Library</span><span class="desc">14 accounts with no live ads, incl. all four group-B brands and Casino Caliente (~280 last week) [corrected 12/7: signed-out reading, does not hold]</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/20</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Caliente Sports</span><span class="desc">35 new ads in one day (26 more on 11/19)</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/20</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Codere</span><span class="desc">iGaming.mx citing El CEO: Supreme Court on 11/18 denied Operadora Cantabria relief from posting a guarantee, MXN 546m at stake</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/18</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Chamber of Deputies</span><span class="desc">Two bills limiting TV gambling ad hours still without a vote; nothing in the DOF</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/18</span><span class="dot blue"></span><span class="cat">Industry</span><span class="br">SOFTSWISS</span><span class="desc">Joined Mexican gaming association AIEJA</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/17</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Winpot</span><span class="desc">17 new "$500 no-deposit" slot ads in one day</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/17</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Codere</span><span class="desc">12 new ads in one day, México City Game and Liga MX final round</span><span class="wk">MX-W47</span></div>
+      <div class="trow"><span class="d">11/14</span><span class="dot "></span><span class="cat">Anomaly</span><span class="br">Brazino777</span><span class="desc">Meta live header ~8 (~280 on 11/7); Betmaster ~660 (~1,600)</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/13</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Caliente Sports</span><span class="desc">35 new cards in one day (29 more on 11/12), landing on an app-install link</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/13</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Betway</span><span class="desc">2 Buen Fin cards: "$200,000 pesos en premios"</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/13</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">bet365 / Betano</span><span class="desc">El CEO: shut for a year; tribunal ruling posted 11/5, Segob can still appeal</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/12</span><span class="dot blue"></span><span class="cat">Earnings</span><span class="br">Codere</span><span class="desc">Q3 Mexico gaming win +39%, monthly actives -3% (SEC 6-K)</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/11</span><span class="dot "></span><span class="cat">Regulation</span><span class="br">Segob</span><span class="desc">Uniradio: gaming law still awaits the security cabinet; if sent after 12/15, debate may slip to Feb 2027</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/10</span><span class="dot blue"></span><span class="cat">Earnings</span><span class="br">Playtech</span><span class="desc">Raised 2026 EBITDA guidance; owns 30.8% of Caliente Interactive</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/9</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Novibet</span><span class="desc">48 Buen Fin cards in one day (28 more on 11/10)</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/9</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Casino Caliente</span><span class="desc">19 new cards in one day, "Martes de Giros Gratis"</span><span class="wk">MX-W46</span></div>
+      <div class="trow"><span class="d">11/7</span><span class="dot "></span><span class="cat">Anomaly</span><span class="br">BetMexico</span><span class="desc">Meta live header 0 (~58 on 10/31), page shows empty state</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/6</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Caliente Sports</span><span class="desc">31 cards opened in one day, '¡Bienvenidos al Juego!' $1,000 no-deposit creative</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/6</span><span class="dot blue"></span><span class="cat">Social</span><span class="br">Playdoit</span><span class="desc">X #ViernesDeBonosPlaydoit, two rounds of 5 bonuses, ~444 likes and 515 reposts</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/5</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Betmaster</span><span class="desc">38 cards in one day (window high), basketball, rugby and boxing themes</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/5</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Brazino777</span><span class="desc">25 cards in one day, live header ~280 (~70 last issue)</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/4</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Codere</span><span class="desc">28 cards in one day, 67 across 11/3-11/5</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/4</span><span class="dot "></span><span class="cat">Anomaly</span><span class="br">Michoacán</span><span class="desc">Yogonet: 97 slot machines seized, land-based, no direct online link</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/2</span><span class="dot blue"></span><span class="cat">Social</span><span class="br">Brazino777</span><span class="desc">X starts the 30-day daily 'Bonoviembre' promos</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">11/2</span><span class="dot blue"></span><span class="cat">Social</span><span class="br">Team México</span><span class="desc">X $10,000 freebet raffle (Barkley touchdown)</span><span class="wk">MX-W45</span></div>
+      <div class="trow"><span class="d">10/30</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Betmaster</span><span class="desc">54 new ad cards in one day, "100% up to $20,000 + 100 free spins"</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/30</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">teammexico</span><span class="desc">20 new in one day, American football theme, $2,000 for sports</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/29</span><span class="dot"></span><span class="cat">Supplier</span><span class="br">Pragmatic Play · Logrand</span><span class="desc">Yogonet: multi-brand deal signed (headline only)</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/27</span><span class="dot"></span><span class="cat">Budget</span><span class="br">Federal government</span><span class="desc">Senate passes the 2027 revenue law; reports give 74 to 33 and 79 to 34, without mentioning gambling (Expansión, Excélsior)</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/27</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Caliente Sports</span><span class="desc">76 new in one day, boxing-fight series</span><span class="wk">MX-W44</span></div>
+      <div class="trow"><span class="d">10/23</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Betmaster</span><span class="desc">Per the evening list of 10/24: 294 new ad cards 10/18-10/24, 141 on 10/22 and 63 on 10/23</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/23</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Caliente Sports</span><span class="desc">17 new ads in one day: Premier League and Liga MX odds cards with "MXN 1,000 on sign-up"</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/23</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Brazino777 · Jugabet · teammexico</span><span class="desc">9, 7 and 12 new ads the same day; 12 of Jugabet's 13 go through a tracking link</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/22</span><span class="dot"></span><span class="cat">Anomaly</span><span class="br">bet365 · Betano</span><span class="desc">Twenty-third collegiate tribunal rules for Ganador Azteca on the denied suspension against the site blocks; the ruling is not yet public and Segob has not complied; user balances stay frozen (per Expansión; El CEO does not mention it) (El CEO, Expansión 10/23)</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/21</span><span class="dot"></span><span class="cat">Anomaly</span><span class="br">bet365</span><span class="desc">Crónica: still blocked after almost a year, yet emailing users an inactivity fee of £2 or 5% of balance, first charge in 35 days; users say they complained to Profeco</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/21</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">Casino Caliente</span><span class="desc">25 new ads that day, "Empieza a jugar" casino videos; another 26 on 10/18</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/20</span><span class="dot blue"></span><span class="cat">Ads</span><span class="br">teammexico</span><span class="desc">24 new ads; another 15 on 10/18</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/15</span><span class="dot"></span><span class="cat">Budget</span><span class="br">Federal government</span><span class="desc">Chamber passes the 2027 revenue law 340 to 109 and sends it to the Senate (PorEsto); no gambling clause in the coverage</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/13</span><span class="dot"></span><span class="cat">Policy</span><span class="br">Segob</span><span class="desc">El Imparcial: Segob finished its internal review of the new gambling law and sent it to the Security Cabinet; nothing newer found</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/07</span><span class="dot"></span><span class="cat">Regulation</span><span class="br">UIF</span><span class="desc">idconline (body read): certification of vulnerable-activity operators will happen in 2027, not 2026</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">10/07</span><span class="dot"></span><span class="cat">Tax</span><span class="br">Federal government</span><span class="desc">Expansión: gambling IEPS stays at 50% for 2027; the 12/31 decree gives Lotería Nacional a 40% stimulus</span><span class="wk">MX-W43</span></div>
+      <div class="trow"><span class="d">08/05</span><span class="dot"></span><span class="cat">Policy</span><span class="br">Mexico City Congress</span><span class="desc">Martínez Urincho proposal to amend the federal gambling law: ban welcome bonuses and sports ads (text read, not in force)</span><span class="wk">MX-W43</span></div>
+    </div>
+    <div class="tl-legend">
+      <span><i style="background:#8a3a33"></i>Policy / permits / budget / tax</span>
+      <span><i style="background:#2A5FAA"></i>Offers / social / ads</span>
+      <span><i style="background:#c96442"></i>Anomaly</span>
+      <span><i style="background:#2f6b3b"></i>Sponsorship</span>
+    </div>
+  </section>
+
+  <section class="sec" id="implications">
+    <div class="sec-lbl">
+      <span class="chip">Appendix C</span><span class="en">Implications · Threats / Opportunities</span>
+      <h2>Implications (Betroia as incumbent)</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="impl-meth"><h6>Reference parameters: observations, schedule anchors and unverified scenarios listed separately</h6><ul>
+        <li><b>Observation · January welcome terms:</b>teammexico sports $1,500 (10x) and first deposit $3,000 (8x), valid 1/1–1/31; casino first deposit $200 for $2,000, page dated to 1/31; Caliente's list still shows the $1,000 no-deposit gift; Winpot's sports $500 terms are past their date with the page still up.</li>
+        <li><b>Observation · new ads:</b>since 12/27 Codere 32, Big Bola 27, Strendus 6, Playdoit Casino 5, Winpot 5, teammexico 4 (unit: cards, read signed in on 1/2); 82 across the 20 accounts, against 89 last issue.</li>
+        <li><b>Observation · rivals' January campaigns:</b>Caliente pool of $2,000,000, $500,000 in each of four weeks; teammexico leaders at 9,229,200, 4,710,200 and 2,203,600 points (1/2), ending 1/6; Codere casino cashback 30% capped at 5,000 FD (to 1/3) and first-deposit-of-the-month offer to 1/15.</li>
+        <li><b>Schedule anchor · sports calendar:</b>the Liga MX play-offs started on 11/25, 38 days ago; the final second leg was on 12/13, 20 days ago. The new season kicks off on 1/8.</li>
+        <li><b>Schedule anchor · anti-money-laundering rules:</b>the LFPIORPI rules took general effect on 11/30, 33 days ago; individual obligations have their own transition arrangements.</li>
+        <li><b>Schedule anchor · tax and budget:</b>the 50% IEPS on gambling has applied since 2026/01/01 and is now in week 53; the lower-house deadline for the revenue law, 10/20, passed 74 days ago.</li>
+      </ul></div>
+    <div class="impl">
+      <div class="col threat"><h5><span class="dot"></span>Threats</h5><ul>
+        <li><b>Rivals' welcome prices did not ease going into January.</b>teammexico extended its two sports welcome offers unchanged to 1/31; only the casino footer date was rechecked. Caliente still lists the $1,000 no-deposit gift first for new users; its terms were not re-read. <em>Unverified scenario: stress-test Betroia's own welcome cost assuming rivals hold these amounts to the end of January; not a forecast.</em></li>
+        <li><b>A rival is already advertising fast payouts.</b>One Codere card of 12/31 speaks directly of faster payouts with no fees, and the same batch of 31 cards went live a week before the season starts.</li>
+        <li><b>One more brand in the observed sports-ad sample.</b>Big Bola opened 27 cards in three days, mostly odds-led with an app-download call. <em>Unverified scenario: test the media mix with sports creative costs up by a tenth; not a forecast.</em></li>
+        <li><b>Monthly prize pools keep rolling.</b>Caliente has $2,000,000 in each of December and January, teammexico's tables run to 1/6 and Codere's cashback was extended to 1/3. There is no data yet on any effect on retention or acquisition cost.</li>
+      </ul></div>
+      <div class="col opp"><h5><span class="dot"></span>Opportunities</h5><ul>
+        <li><b>Plan a 1/15 payday offer.</b>Codere's first-deposit offer closes on 1/15 and teammexico used the month-end payday for a win-back; creatives for the mid-month date can be prepared now and the amount set once rivals' moves are clear.</li>
+        <li><b>Keep validity dates accurate.</b>Winpot still shows an expired date, and teammexico's casino first-deposit page carried an expired date for more than a month. Updating dates on time each month is a low-cost point of difference.</li>
+        <li><b>The week before the season.</b>The three Caliente accounts opened no cards this week, while the observed new sports creatives are concentrated in Codere and Big Bola; the week suits small tests of season-start creatives.</li>
+      </ul></div>
+    </div>
+  </section>
+
+
+
+  <div class="footer">
+    <div class="fcard">
+      <h5>Methodology + data sources</h5>
+      <p>Watchlist of 10 (Group A, three Caliente-family brands; Group B, four brands on the shared P-06 permit network; Group C, three same-channel or same-content brands) + Codere + 6 expanded-watch brands (Betcris, Big Bola, Betway, Novibet, Strendus, Megwin), 17 in all; Group D, offshore and crypto, is listed separately and observed without scoring. Client X = Betroia (incumbent operator). This is MX-W53; the radar keeps the MX-W40 baseline unchanged.</p>
+      <p><b>✅ Meta Ad Library:</b> read on 1/2 in Chrome signed in to Facebook, official advertiser IDs pinned, country Mexico, active ads, newest first. 20 sampled accounts: 12 for 9 of the baseline brands (no account sample for Sportiumbet), 1 for Codere, 6 for expanded-watch brands, 1 for Group D's BC.Game. Accounts were checked newest first against visible start dates; 122 cards were loaded for Codere and only the latest 30 for Casino Caliente (header ~300). Snapshot: snapshots/MX-W53/meta-adlib-2027-01-02.md.</p>
+      <p><b>✅ Sites read this time:</b> teammexico promotions list, Christmas tournament page and three tables, sports sign-up gift page, sports first-deposit page, casino first-deposit page and year-end reload page; Codere promotions list, Christmas leaderboard, casino cashback and first-deposit-of-the-month pages; Winpot sports welcome page with expanded terms; Caliente casino promotions list and January campaign page; Betcris promotions list. All read in a browser located outside Mexico, not signed in to any betting account. <a href="evidence/w53-verification-2027-01-02.md">Sources and verification record</a>.</p>
+      <p><b>✅ Regulation and news:</b> Spanish and English news search, plus a check of SBC Noticias's Mexico section and Yogonet's Mexico topic; no new Mexico story inside the window. Daily monitoring had limited Mexico coverage, and this issue relies on the weekly search to fill the gap.</p>
+      <p><b>⚠️ Not completed:</b> the Strendus site returns HTTP 403 and the Big Bola site 403 (CloudFront); the Megwin, Novibet, Jugabet, Playdoit and Brazino777 sites were not opened this issue; Winpot's casino welcome terms, Caliente's two no-deposit terms and the Mercedes leaderboard page were not re-read; collapsed terms on teammexico's year-end reload and three Codere pages were not read; Big Bola's 300% welcome offer appears only in an ad caption; the Codere leaderboard winner was not published on any of three reads; nothing new on federal receipt, the Segob draft or a DGJS list newer than August; on source canonicals, every new operator-site and Ad Library link in this issue is a page opened in the browser on 1/2, while external links carried over from earlier issues were not re-checked; official X, Instagram and TikTok accounts were not sampled.</p>
+      <p>Start dates for running counts (anchor table): IEPS 50% counted from 2026-01-01, now in week 53; LFPIORPI general effective date 11/30, 33 days ago (individual obligations have their own transition arrangements); revenue-law lower-house deadline 10/20, 74 days ago; Liguilla 11/25, 38 days ago; final second leg 12/13, 20 days ago. Data window 12/27-1/2 review, 1/3-1/9 outlook.</p>
+      <div class="srcs"><span><i class="ok"></i>Meta Ad Library 1/2<em>official IDs pinned; signed in</em></span><span><i class="ok"></i>teammexico · Codere · Winpot · Caliente · Betcris sites<em>read 1/2</em></span><span><i class="ok"></i>SBC Noticias · Yogonet Mexico sections<em>nothing new in window</em></span><span><i class="warn"></i>Strendus · Big Bola sites<em>403</em></span><span><i class="warn"></i>Megwin · Novibet · Jugabet · Playdoit · Brazino777 sites<em>not opened</em></span><span><i class="warn"></i>Official X · Instagram · TikTok<em>not done</em></span><span><i class="warn"></i>Source canonicals<em>carried-over links not re-checked</em></span></div>
+    </div>
+    <div class="fcard">
+      <h5>Watchlist for next issue (MX-W01 · 2027-01-09)</h5>
+      <ol><li><span class="n">1</span>teammexico tournament close on 1/6 and what follows</li><li><span class="n">2</span>Clausura 1/8 season-start creatives and sponsorships</li><li><span class="n">3</span>Codere after the cashback; whether the brand cards stay live</li><li><span class="n">4</span>Winpot term dates; Big Bola site and welcome terms</li><li><span class="n">5</span>Reform news ahead of the federal Congress opening</li></ol>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <span><b>COMPETITOR // BRIEF</b> · MX-W53 · MX iGaming · 10-brand watch list + offshore group · Client X = Betroia</span>
+    <span>Window 12/27-1/2 review · 1/3-1/9 outlook</span>
+  </div>
+
+</div>
+</div>
+
+<script>
+const RADAR_LABELS = ['BRAND','UX','CONTENT','PRICING','RETENTION','REACH'];
+const RADAR_LABELS_ZH = ['','','','','',''];
+
+const BRANDS = {
+  betroia:    { name:'Betroia (baseline)',  color:'#3B3B98', scores:[25,55,50,50,55,55] },
+  caliente:   { name:'Caliente',        color:'#D7192D', scores:[90,80,80,65,80,90] },
+  playdoit:   { name:'Playdoit',        color:'#6A2C91', scores:[60,70,70,65,70,70] },
+  winner:     { name:'Winner',          color:'#8C6D1F', scores:[35,65,55,60,55,55] },
+  brazino:    { name:'Brazino777',      color:'#1E5E34', scores:[65,65,60,60,60,70] },
+  betmaster:  { name:'Betmaster',       color:'#F26B21', scores:[55,65,60,55,55,75] },
+  betmexico:  { name:'BetMexico',       color:'#2E9E5B', scores:[55,65,55,50,55,50] },
+  jugabet:    { name:'Jugabet',         color:'#7B3FE4', scores:[40,55,50,50,50,50] },
+  winpot:     { name:'Winpot',          color:'#E0A800', scores:[45,65,60,60,60,55] },
+  teammexico: { name:'teammexico',      color:'#006847', scores:[40,60,55,55,50,55] },
+  sportium:   { name:'Sportiumbet',     color:'#0055A4', scores:[50,55,60,60,55,55] }
+};
+let selfId = 'betroia';
+let vsId = 'brazino';
+const cx=160, cy=160, R=130;
+const angle = i => (Math.PI*2*i)/6 - Math.PI/2;
+
+function ringPolygon(rr){
+  return Array.from({length:6},(_,i)=>`${cx+rr*Math.cos(angle(i))},${cy+rr*Math.sin(angle(i))}`).join(' ');
+}
+function polyPoints(values){
+  return values.map((v,i)=>{const r=(v/100)*R;return `${cx+r*Math.cos(angle(i))},${cy+r*Math.sin(angle(i))}`;}).join(' ');
+}
+function labelPos(i,off=22){
+  const x = cx + (R+off)*Math.cos(angle(i));
+  const y = cy + (R+off)*Math.sin(angle(i)) + 4;
+  return {x,y};
+}
+
+function initRadar(){
+  const ringsG = document.getElementById('rings');
+  [1,.75,.5,.25].forEach((s,i)=>{
+    const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    p.setAttribute('points',ringPolygon(R*s));
+    p.setAttribute('fill', i===0 ? 'rgba(255,255,255,.04)' : 'none');
+    p.setAttribute('stroke','rgba(255,255,255,.18)');
+    ringsG.appendChild(p);
+  });
+  const axesG = document.getElementById('axes');
+  for(let i=0;i<6;i++){
+    const x=cx+R*Math.cos(angle(i)), y=cy+R*Math.sin(angle(i));
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',x);l.setAttribute('y2',y);
+    l.setAttribute('stroke','rgba(255,255,255,.1)');
+    axesG.appendChild(l);
+  }
+  const labG = document.getElementById('labels');
+  RADAR_LABELS.forEach((lbl,i)=>{
+    const p=labelPos(i,18);
+    const t1=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t1.setAttribute('x',p.x);t1.setAttribute('y',p.y-6);t1.setAttribute('text-anchor','middle');
+    t1.setAttribute('fill','#fff');t1.setAttribute('font-size','11');t1.setAttribute('font-weight','800');
+    t1.textContent=lbl;
+    labG.appendChild(t1);
+    const t2=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t2.setAttribute('x',p.x);t2.setAttribute('y',p.y+6);t2.setAttribute('text-anchor','middle');
+    t2.setAttribute('fill','rgba(255,255,255,.6)');t2.setAttribute('font-size','9');
+    t2.textContent=RADAR_LABELS_ZH[i];
+    labG.appendChild(t2);
+  });
+  const selfSel = document.getElementById('selfsel');
+  Object.entries(BRANDS).forEach(([id,d])=>{
+    const opt = document.createElement('option');
+    opt.value = id; opt.textContent = d.name;
+    if(id===selfId) opt.selected = true;
+    selfSel.appendChild(opt);
+  });
+  selfSel.addEventListener('change', e => { selfId = e.target.value; render(); });
+
+  const vsbtns = document.getElementById('vsbtns');
+  Object.entries(BRANDS).forEach(([id,d])=>{
+    const b = document.createElement('button');
+    b.dataset.id = id;
+    b.innerHTML = `<i style="background:${d.color}"></i>${d.name}`;
+    if(id===vsId) b.classList.add('active');
+    b.onclick = () => {
+      vsId = id;
+      document.querySelectorAll('#vsbtns button').forEach(x => x.classList.toggle('active', x.dataset.id===id));
+      render();
+    };
+    vsbtns.appendChild(b);
+  });
+
+  render();
+}
+function render(){
+  const self = BRANDS[selfId];
+  const vs = BRANDS[vsId];
+  const polySelf = document.getElementById('polySelf');
+  const polyVs = document.getElementById('polyVs');
+  polySelf.setAttribute('points', self.closed ? '' : polyPoints(self.scores));
+  polyVs.setAttribute('points', vs.closed ? '' : polyPoints(vs.scores));
+  polyVs.setAttribute('fill', vs.closed ? 'none' : vs.color);
+  polyVs.setAttribute('stroke', vs.closed ? 'none' : vs.color);
+  document.getElementById('legendSelf').textContent='Baseline · '+self.name;
+  document.getElementById('legendVs').textContent=vs.name;
+  document.getElementById('legendVsColor').style.background=vs.closed?'#555':vs.color;
+  const grid = document.getElementById('radarGrid');
+  grid.innerHTML='';
+  RADAR_LABELS.forEach((lbl,i)=>{
+    const sv = self.closed ? 'N/A' : self.scores[i];
+    const vv = vs.closed ? 'N/A' : vs.scores[i];
+    const lead = (!self.closed && !vs.closed && vs.scores[i] > self.scores[i]);
+    grid.innerHTML += `<span>${lbl}</span><span>${sv}</span><span>vs</span><span style="color:${lead?'var(--neg)':'var(--pos)'}">${vv}</span>`;
+  });
+}
+initRadar();
+</script>
+<div id="lb"><img alt=""></div><script>(function(){var lb=document.getElementById("lb"),li=lb.querySelector("img");document.querySelectorAll("img.zoom").forEach(function(i){i.onclick=function(){li.src=i.src;lb.style.display="flex"}});lb.onclick=function(){lb.style.display="none"};})();</script>
+<script id="noorphan-js">(function(){
+var SEL='p,li,td,th,figcaption,.desc,.ax,h1,h2,h3,h4,h5,h6';
+var CJK=/[㐀-鿿＀-￯　-〿]/;
+function glue(el){
+  if(el.closest('svg')||el.querySelector('p,li,td,div,ul,ol,table,svg'))return;
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,pos=[];
+  while(n=w.nextNode()){if(n.parentElement&&n.parentElement.closest('script,style'))continue;for(var i=0;i<n.nodeValue.length;i++)pos.push([n,i]);}
+  var s=pos.map(function(p){return p[0].nodeValue[p[1]];}).join('');
+  var end=s.length;while(end>0&&/\s/.test(s[end-1]))end--;
+  if(end<5)return;
+  var tail=s.slice(Math.max(0,end-6),end),edits=[];
+  if(CJK.test(tail)){
+    var want=el.tagName==='TD'||el.tagName==='TH'?3:4,k=end-1,got=1;
+    while(k>0&&got<want){k--;if(!/\s/.test(s[k]))got++;}
+    for(var j=k;j<end-1;j++)edits.push(j);
+  }else{
+    var sp=s.lastIndexOf(' ',end-1);
+    if(sp>0&&end-sp<=24)edits.push(sp-1);
+    for(var h=Math.max(sp,0);h<end-1;h++){if(s[h]==='-')edits.push(h);}
+    edits.sort(function(a,b){return a-b;});
+  }
+  for(var e=edits.length-1;e>=0;e--){
+    var j=edits[e],p=pos[j],node=p[0],v=node.nodeValue,c=v[p[1]];
+    if(c===' '){node.nodeValue=v.slice(0,p[1])+' '+v.slice(p[1]+1);}
+    else if(j+1<pos.length&&s[j+1]===' '){var q=pos[j+1];q[0].nodeValue=q[0].nodeValue.slice(0,q[1])+' '+q[0].nodeValue.slice(q[1]+1);}
+    else{node.nodeValue=v.slice(0,p[1]+1)+'⁠'+v.slice(p[1]+1);}
+  }
+}
+function run(){document.querySelectorAll(SEL).forEach(glue);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</body>
+</html>
